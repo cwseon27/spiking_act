@@ -1,0 +1,12 @@
+# conda 사용자용. 의존성 목록은 pyproject.toml 하나만 관리한다.
+#   conda env create -f environment.yml      (저장소 루트에서 실행)
+#   conda activate snn-act
+# 팀원 B는 추가로: pip install -e ".[snn]"
+name: snn-act
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - -e .

@@ -1,0 +1,32 @@
+# ANN ACT 기본 하이퍼파라미터 (PLAN.md Phase 4-2). Phase 4에서 사용한다.
+seed: 0
+policy:
+  name: act
+  backbone: resnet18
+  encoder: transformer
+  decoder: transformer
+  head: linear
+  cvae_encoder: transformer
+  hidden_dim: 512
+  nheads: 8
+  dim_feedforward: 3200
+  enc_layers: 4
+  dec_layers: 1
+  latent_dim: 32
+  chunk_size: 40
+  dropout: 0.1
+  activation: relu        # make_activation(cfg) 로 생성
+  pretrained_backbone: true
+  freeze_backbone_bn: true
+train:
+  kl_weight: 10.0
+  lr: 1.0e-5
+  lr_backbone: 1.0e-5
+  weight_decay: 1.0e-4
+  batch_size: 8
+  num_steps: 30000
+  ckpt_every: 5000
+data:
+  episodes_dir: data/episodes
+  stats: dataset_stats.json
+  splits: splits.json

@@ -1,0 +1,22 @@
+# Python / 환경
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
+
+# 실험 산출물 (CLAUDE.md: git에 올리지 않음)
+data/episodes/
+runs/
+out/
+*.hdf5
+*.h5
+*.pt
+*.pth
+*.ckpt
+*.mp4
+*.gif
+*.webm
+MUJOCO_LOG.TXT

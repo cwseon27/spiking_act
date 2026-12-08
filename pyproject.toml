@@ -1,0 +1,37 @@
+[project]
+name = "snn-act"
+version = "0.1.0"
+description = "ACT baseline과 Spiking ACT의 성공률 대 추론 에너지 비교 (ROBOTIS FFW-SG2, MuJoCo)"
+readme = "CLAUDE.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mujoco>=3.2",
+    "torch>=2.7",
+    "torchvision>=0.22",
+    "h5py",
+    "numpy",
+    "pyyaml",
+    "imageio[ffmpeg]",
+    "tqdm",
+    "pytest",
+]
+
+[project.optional-dependencies]
+# 팀원 B (policy/spiking_act/, energy/)
+snn = ["spikingjelly"]
+# Phase 4-2 모듈별 FLOPs 표
+flops = ["fvcore"]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["sim*", "data*", "policy*", "energy*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+# ROS를 source한 셸은 PYTHONPATH에 /opt/ros/*/site-packages가 들어가 ROS의 pytest 플러그인
+# (launch_testing)이 자동 로드되며 실패한다. 이 프로젝트는 외부 pytest 플러그인을 쓰지 않는다.
+addopts = "--disable-plugin-autoload"

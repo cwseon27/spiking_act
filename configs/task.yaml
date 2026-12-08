@@ -1,0 +1,46 @@
+# 과제/환경 설정. ANN과 SNN이 공유하는 파일이다 (CLAUDE.md 인터페이스 계약).
+# Phase 0에서는 CLAUDE.md에 적힌 계약값과 제안값만 채웠다.
+# "잠정" 표시 항목은 Phase 1에서 reach_scan + 충돌 검사로 확정한다.
+interface_version: "0.1"
+
+model:
+  menagerie_dir: third_party/robotis_mujoco_menagerie
+  robot_xml: robotis_ffw/ffw_sg2.xml
+  menagerie_commit: d8344c0dbe7a00208d0301111523dde65efc174a
+
+control:
+  physics_timestep: 0.002
+  substeps: 25            # 0.002 * 25 = 0.05 s -> 20 Hz
+  control_hz: 20
+  max_steps: 300          # 15 s
+
+robot:
+  lift_joint: -0.30       # 잠정
+  gripper_ctrl_max: 1.1   # ctrl = 1.1 * action[7], state[7] = qpos / 1.1
+
+table:
+  top_z: 0.78             # 잠정
+
+cube:
+  size: 0.04
+  mass: 0.05
+  x_range: [0.35, 0.48]   # 잠정
+  y_range: [-0.35, -0.10] # 잠정
+  yaw_range_deg: [-45, 45]
+
+target:
+  radius: 0.04
+  min_dist_from_cube: 0.10
+
+success:
+  xy_tol: 0.03
+  hold_steps: 10
+
+cameras:
+  width: 320
+  height: 240
+  names: [wrist, third]
+
+seeds:
+  collect_range: [0, 99999]
+  eval_start: 100000
