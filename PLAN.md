@@ -28,7 +28,7 @@ Phase 0 환경 ─ Phase 1 장면/환경 ─ Phase 2 전문가 ─ Phase 3 수�
   third_party/robotis_mujoco_menagerie   (submodule)
   train.py, eval.py, pyproject.toml, .gitignore, HANDOFF.md
   ```
-- [x] submodule 추가 후 commit `d8344c0dbe7a00208d0301111523dde65efc174a`로 고정 (`26a3183 Phase 0: 환경 세팅`)
+- [x] submodule 추가 후 commit `d8344c0dbe7a00208d0301111523dde65efc174a`로 고정 (`ca5b0fa Phase 0: 환경 세팅`)
 - [x] 의존성 설치, `pytest`로 모델 로드 스모크 테스트 (`tests/test_smoke.py` 5개 통과)
   - 환경: uv(`uv sync`, `uv.lock`) 또는 conda(`environment.yml` → `pip install -e .`). 의존성은 `pyproject.toml`에서만 관리.
   - 확인한 버전 (uv): Python 3.11.14, mujoco 4.1.0, torch 2.15.0+cu132, torchvision 0.29.2, RTX 5090(sm_120)에서 CUDA matmul 동작.
