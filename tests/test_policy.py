@@ -323,9 +323,14 @@ def test_eval_episode_smoke(te):
 def test_eval_seeds_are_disjoint_from_collection():
     import eval as ev
 
-    seeds = ev.eval_seeds(ev.load_eval_config(), 50)
+    ecfg = ev.load_eval_config()
+    seeds = ev.eval_seeds(ecfg)                       # 공식: 기본 100개
+    dev = ev.eval_seeds(ecfg, seed_set="dev")         # 체크포인트 선택용 20개
+    assert seeds == list(range(100000, 100100)) and dev == list(range(200000, 200020))
+    assert ev.eval_seeds(ecfg, 50) == seeds[:50]      # 이전 공식 50개는 새 100개의 앞부분
     splits = json.loads((REPO / "data" / "splits.json").read_text())
-    assert min(seeds) >= 100000 and not set(seeds) & set(splits["train"] + splits["val"])
+    collect = set(splits["train"] + splits["val"])
+    assert min(seeds + dev) >= 100000 and not set(seeds) & collect and not set(dev) & collect and not set(seeds) & set(dev)
 
 
 def test_broken_snn_package_does_not_block_ann(tmp_path, monkeypatch):

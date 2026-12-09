@@ -23,6 +23,7 @@
 | 버전 | 날짜 | 변경 |
 |---|---|---|
 | 0.1 | 2026-12-09 | CLAUDE.md의 계약 그대로 (obs/action/20 Hz/300 step/Policy API). Phase 3~4-1에서 batch 형식(원시값, 아래 4절)과 평가 방식(`configs/eval.yaml`)을 구체화했다. 계약 자체는 바뀌지 않았다 |
+| 0.1 (버전 유지) | 2026-12-09 | **평가 시드 보강.** 공식 평가를 50개에서 **100개** (`configs/eval_seeds.json` `seeds` 100000~100099의 앞 100개, `official_episodes: 100`)로 늘렸다. 체크포인트 선택용 **dev 시드** 200000~200019 (`dev_seeds`, `eval.py --seed-set dev`)를 따로 두고, 공식 시드는 최종 보고에만 쓴다. 실행 방식(exec_horizon 20, ensembling 꺼짐)과 Policy API는 그대로라서 버전은 올리지 않았다. 이전 공식 50개는 새 100개의 앞부분이다 |
 
 계약(관측, 행동, 제어 주기, 데이터셋, Policy API, 평가 방식)을 바꿔야 하면 먼저 A와 상의한다.
 바꾸면 버전을 올리고 이 표에 적는다.
@@ -213,6 +214,8 @@ B = batch, D = hidden_dim (512), K = chunk_size (40), 이미지 토큰 N = 2 카
    - `data` 절(`stats`, `splits`)은 그대로 둔다.
    - `train` 절은 실험에 맞게 바꿔도 되지만, 바꾼 값은 결과와 함께 보고한다.
 6. 평가는 반드시 `eval.py`로 한다. `configs/eval.yaml`(시드, `exec_horizon` 20, temporal ensembling 꺼짐)을 바꾸지 않는다.
+   - 체크포인트 선택과 설정 결정은 **dev 시드** (`--seed-set dev`, 200000~200019)로만 한다.
+   - 공식 시드 100개 (`eval.py` 기본)는 고른 체크포인트 하나의 최종 보고에만 쓴다. ANN도 같은 절차를 따랐다.
 7. 산출물(`runs/`, `*.pt`, 동영상)은 git에 올리지 않는다 (`.gitignore`).
 
 ### 8.2 새 모듈 등록: 최소 예시
@@ -345,11 +348,15 @@ python train.py --config configs/act.yaml [--num-episodes {50,100,200}] [--steps
 
 ### eval.py
 ```bash
-python eval.py --policy act --ckpt runs/act/best.pt --episodes 50 [--save-video 3] [--dump-obs 64] [--out DIR]
+python eval.py --policy act --ckpt runs/act/best.pt [--save-video 3] [--dump-obs 64] [--out DIR]   # 공식 100 에피소드
+python eval.py --policy act --ckpt runs/act/step_010000.pt --seed-set dev                          # dev 20 에피소드 (체크포인트 선택)
 python eval.py --policy act --config configs/act.yaml --episodes 2     # 체크포인트 없이 (학습 안 된 정책)
 python eval.py --policy act --ckpt ... --seeds 0,1                     # 지정 시드 (비공식, results.json에 official_seeds false)
 ```
-- 시드: `configs/eval_seeds.json` (100000~100049)의 앞에서 `--episodes`개. 수집 시드(0~219)와 겹치지 않는다.
+- 시드: `configs/eval_seeds.json`. 수집 시드(0~99999)와 겹치지 않는다.
+  - `--seed-set official` (기본): `seeds` (100000~100099)의 앞에서 `--episodes`개, 기본 100개 (`configs/eval.yaml` `official_episodes`). **최종 보고 전용.**
+  - `--seed-set dev`: `dev_seeds` (200000~200019) 20개. 체크포인트 선택용. 출력 폴더 기본값에 `_dev`가 붙는다.
+  - `results.json`의 `seed_set`(`official` / `dev` / `custom`)과 `official_seeds`로 구분한다.
 - 실행 방식: `configs/eval.yaml` (`exec_horizon` 20, temporal ensembling 꺼짐). ANN/SNN 공통이다.
 - 출력 (`--out`, 기본 `<ckpt 폴더>/eval_<ckpt 이름>/`)
 
