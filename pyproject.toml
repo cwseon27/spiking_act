@@ -3,6 +3,7 @@ name = "snn-act"
 version = "0.1.0"
 description = "ACT baseline과 Spiking ACT의 성공률 대 추론 에너지 비교 (ROBOTIS FFW-SG2, MuJoCo)"
 readme = "CLAUDE.md"
+license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = [
     "mujoco>=3.2",

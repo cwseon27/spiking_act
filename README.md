@@ -248,6 +248,7 @@ spiking_act/
 ├── CLAUDE.md                     # 인터페이스 계약(절대 규칙 1~6), 로봇 모델에서 확인한 사실
 ├── PLAN.md                       # Phase별 작업, 완료 기준, 결과
 ├── HANDOFF.md                    # 팀원 인계: 설치, 데이터, batch/Policy 형식, 규칙
+├── LICENSE                       # MIT (submodule 제외)
 ├── pyproject.toml                # 의존성 (uv.lock, environment.yml도 이것 기준)
 ├── train.py                      # [공유] 학습 (정책 종류 무관)
 ├── eval.py                       # [공유] 평가: 시드, exec_horizon, results.json, forward 횟수
@@ -300,3 +301,7 @@ B는 **[B] 영역(`policy/spiking_act/`, `energy/`)만 수정한다**. 공유 �
   - https://github.com/ROBOTIS-GIT/robotis_mujoco_menagerie (Apache-2.0)
   - git submodule이고 commit `d8344c0dbe7a00208d0301111523dde65efc174a`로 고정했다. 원본 XML은 수정하지 않는다.
 - **연산 단가:** M. Horowitz, "Computing's Energy Problem (and What We Can Do About It)," ISSCC 2014. 45nm 공정 단가 E_MAC 4.6 pJ, E_AC 0.9 pJ의 출처다.
+
+## 10. 라이선스
+- 이 저장소의 코드와 문서는 [MIT License](LICENSE)를 따른다.
+- `third_party/robotis_mujoco_menagerie`(git submodule)는 이 라이선스에 포함되지 않는다. 원 저작자의 Apache-2.0을 따른다.
