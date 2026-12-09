@@ -28,5 +28,6 @@ train:
   ckpt_every: 5000
 data:
   episodes_dir: data/episodes
-  stats: dataset_stats.json
-  splits: splits.json
+  stats: data/dataset_stats.json   # train 200개로 한 번 계산 (data/prepare.py). 모든 실험 공용, 다시 만들지 않는다
+  splits: data/splits.json         # val 20개 고정, train 200개
+  num_episodes: 200                # train.py --num-episodes (50/100/200) = splits["train"][:N]

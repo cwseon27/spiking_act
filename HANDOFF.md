@@ -36,3 +36,14 @@ pytest -q
   앞에 온다. pytest는 `pyproject.toml`에서 플러그인 자동 로드를 꺼 두어 영향이 없지만, 다른 이상한
   import 오류가 나면 `unset PYTHONPATH` 후 다시 실행할 것.
 - conda는 `uv.lock`을 쓰지 않으므로 의존성 버전이 uv와 다를 수 있다. 결과 재현은 uv 기준.
+
+## 데이터 (Phase 3)
+- 에피소드: `data/episodes/episode_{seed:06d}.hdf5` 220개 (seed 0~219). git에는 없다.
+  `MUJOCO_GL=egl python -m data.collect --num 220 --workers 8`로 다시 만들 수 있다 (약 30 s). action/qpos는 같은 기계에서 비트 단위로 같다.
+- 분할 `data/splits.json` (val 20 고정 = seed 200~219, train 200 = seed 0~199)과 정규화 통계 `data/dataset_stats.json`
+  (train 200개로 계산)은 git에 있다. **ANN/SNN 모두 이 두 파일을 그대로 쓴다.** 다시 만들지 말 것.
+- `data.dataset.EpisodeDataset` / `make_datasets(K, num_episodes)`의 batch는 **원시값**이다:
+  `qpos (B, 8)`, `images (B, 2, 3, 240, 320) uint8 [wrist, third]`, `action (B, K, 8)`, `is_pad (B, K)`.
+  정규화는 정책 내부에서 `Normalizer(load_stats())`, `images_to_float()`로 한다 (계약 5). 평가 obs도 같은 원시 형식이다.
+- `/extras/phase`, `/extras/cube_pos`는 분석용이다. 정책 입력이나 학습 target으로 쓰지 않는다.
+

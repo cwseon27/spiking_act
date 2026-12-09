@@ -166,30 +166,53 @@ info: {"success", "cube_pos", "target_pos", "step"}
 
 ## Phase 3. 자동 수집 파이프라인 (`data/`)
 
-### 에피소드 파일 `data/episodes/episode_{id:06d}.hdf5`
+### 에피소드 파일 `data/episodes/episode_{id:06d}.hdf5` (id = seed)
 | 경로 | 모양 | dtype | 내용 |
 |---|---|---|---|
 | `/observations/qpos` | (T, 8) | float32 | 팔 7 + 그리퍼(0~1) |
-| `/observations/qvel` | (T, 8) | float32 | 팔 7 + 그리퍼 관절 속도 (입력에는 안 쓰지만 저장) |
-| `/observations/images/wrist` | (T, 240, 320, 3) | uint8 | gzip, 프레임 단위 chunk |
+| `/observations/qvel` | (T, 8) | float32 | 팔 7 + 그리퍼 관절 속도 (/1.1) (입력에는 안 쓰지만 저장) |
+| `/observations/images/wrist` | (T, 240, 320, 3) | uint8 | gzip(4), 프레임 단위 chunk |
 | `/observations/images/third` | (T, 240, 320, 3) | uint8 | 〃 |
 | `/action` | (T, 8) | float32 | step t에서 명령한 목표 |
-| attrs | | | `seed`, `success`, `cube_pos`, `target_pos`, `control_hz`, `interface_version`, `menagerie_commit` |
+| `/extras/phase` | (T,) | bytes(S16) | **분석용**: step t의 전문가 구간 이름. 정책 입력/학습 target으로 쓰지 않는다 |
+| `/extras/cube_pos` | (T, 3) | float32 | **분석용**: obs[t] 시점 큐브 중심 world 위치. 정책 입력/학습 target으로 쓰지 않는다 |
+| attrs | | | `seed`, `success`, `cube_pos`(초기), `cube_yaw`, `target_pos`, `final_cube_pos`, `final_xy_err`, `num_steps`, `control_hz`, `interface_version`, `menagerie_commit`, `expert_params`(JSON) |
 
-`obs[t]`를 보고 `action[t]`를 낸 쌍이 같은 인덱스에 들어간다.
+`obs[t]`를 보고 `action[t]`를 낸 쌍이 같은 인덱스에 들어간다. T는 성공 판정이 난 step 수 (146~228).
 
-- [ ] `data/collect.py`: `--num N --workers W --start-seed S`. 워커마다 env를 따로 만들고, **성공한 에피소드만** 저장. 실패 시드는 로그에 남긴다. 중단 후 재개 가능.
-- [ ] `data/validate.py`: 모양/dtype, NaN, action이 ctrlrange 안인지, 길이 분포, 큐브/목표 위치 분포 요약, 무작위 프레임 썸네일 시트 저장.
-- [ ] `data/replay.py`: 저장된 seed로 reset 후 기록된 action을 그대로 재생했을 때 성공하는지 확인 (action 의미와 결정성 검증).
-- [ ] `dataset_stats.json`: qpos, action의 mean/std (train 분할만으로 계산). `splits.json`: train 90% / val 10% 에피소드 id.
-- [ ] `data/dataset.py`: 에피소드에서 임의 시점 t를 뽑아 `state[t]`, `images[t]`, `action[t : t+K]`(끝은 패딩 + `is_pad` 마스크)를 반환. 이미지 float 변환과 ImageNet 정규화 포함.
+- [x] `data/collect.py`: `--num N --workers W --start-seed S`. 워커마다 env를 따로 만들고, **성공한 에피소드만** 저장. 실패 시드는 로그에 남긴다. 중단 후 재개 가능.
+  → `collect_log.jsonl`에 seed별 결과. `.tmp`에 쓰고 rename. 결과는 항상 "start_seed부터 성공한 처음 N개 seed"이고 더 돌린 seed는 지운다.
+    5개 → 220개로 재개해 확인했다. 0~99999 밖의 seed는 거부한다.
+- [x] `data/validate.py`: 모양/dtype, NaN, action이 ctrlrange 안인지, 길이 분포, 큐브/목표 위치 분포 요약, 무작위 프레임 썸네일 시트 저장.
+  → 추가 검사: attrs/extras, qpos[0] = home 정착 상태, interface_version·menagerie_commit·control_hz.
+    그림: `out/validate_distributions.png` (큐브 xy, 큐브 yaw, 목표 xy, 길이), `out/validate_thumbs.png` (24장, 구간 이름 표시).
+- [x] `data/replay.py`: 저장된 seed로 reset 후 기록된 action을 그대로 재생했을 때 성공하는지 확인 (action 의미와 결정성 검증).
+  → 성공 여부, 기록과 같은 step에 성공하는지, 재생 state와 기록 qpos의 차이를 본다.
+- [x] `dataset_stats.json`: qpos, action의 mean/std (train 분할만으로 계산). `splits.json`: ~~train 90% / val 10%~~ → **val 20개 고정 / train 200개** 에피소드 id.
+  → `python -m data.prepare`가 한 번만 만든다 (있으면 덮어쓰기 거부, `--force`). 두 파일은 git에 올린다.
+    - `data/splits.json`: id 오름차순. 마지막 20개(seed 200~219)가 val, 앞 200개(seed 0~199)가 train.
+    - `--num-episodes N` (50/100/200)은 `train[:N]`이고, val은 항상 같다 (`train_val_ids`).
+    - `data/dataset_stats.json`: train 200개 전체 36,439 step으로 계산. std 하한 1e-2.
+      모든 실험(--num-episodes 값, ANN/SNN 무관)이 이 파일을 쓴다.
+- [x] `data/dataset.py`: 에피소드에서 임의 시점 t를 뽑아 `state[t]`, `images[t]`, `action[t : t+K]`(끝은 패딩 + `is_pad` 마스크)를 반환. ~~이미지 float 변환과 ImageNet 정규화 포함.~~
+  → `EpisodeDataset`은 모든 (에피소드, t)를 한 번씩 덮는다. 패딩은 마지막 action이고 `is_pad` = True.
+  → **변경**: Dataset은 원시값을 돌려준다 (qpos/action float32, 이미지 uint8 `(2, 3, 240, 320)` [wrist, third]).
+    CLAUDE.md 계약 5(정규화/역정규화는 정책 내부)에 맞추고, 학습 batch와 평가 obs의 형식을 같게 하기 위해서다.
+    정책은 공용 도구 `Normalizer`(stats)와 `images_to_float`(/255 + ImageNet 정규화)를 쓴다.
+    가변 길이 처리는 `tests/test_dataset.py`로 확인했다 (K보다 짧은/같은/긴 에피소드, 모든 t에서 패딩 위치와 값).
 
 **완료 기준**
-- 성공 에피소드 100개 수집 (부족하면 200까지 늘릴 수 있게 재개 가능).
-- `validate` 통과, `replay` 성공률 95% 이상.
-- 전체 용량과 수집 소요 시간 보고.
+- [x] 성공 에피소드 ~~100개~~ **220개** 수집 (부족하면 200까지 늘릴 수 있게 재개 가능).
+  → seed 0~219, 실패 seed 0개. 처음 5개 → validate/replay 통과 → 220개로 재개.
+- [x] `validate` 통과, `replay` 성공률 95% 이상.
+  → validate 220개 오류 0. **replay 220/220 = 100%**, 모두 기록과 같은 step에 성공, 재생 state와 기록 qpos 차이 0 (비트 단위 일치).
+- [x] 전체 용량과 수집 소요 시간 보고.
+  → **1.90 GB, 에피소드당 평균 8.7 MB**. 처음부터 220개 수집에 **30.0 s** (8 워커, EGL, RTX 5090).
+    DataLoader (batch 8, train 200, 페이지 캐시에 올라간 상태): 워커 0 / 2 / 4 / 8개에서 1324 / 2098 / 3813 / 6017 샘플/s.
+    같은 seed를 두 번 수집하면 action/qpos는 220개 모두 동일하다. 이미지는 GPU 렌더링 비결정성으로 일부 픽셀이 ±1 다르다
+    (프레임당 다른 픽셀 비율 < 0.001%).
 
-> 프롬프트: `PLAN.md의 Phase 3을 수행해. 먼저 5개만 수집해서 validate와 replay를 통과시킨 다음 100개를 수집해.`
+> 프롬프트: `PLAN.md의 Phase 3을 수행해. 먼저 5개만 수집해서 validate와 replay를 통과시킨 다음 100개를 수집해.` (실제로는 220개)
 
 ---
 
@@ -225,6 +248,9 @@ info: {"success", "cube_pos", "target_pos", "step"}
 | backbone | ResNet18 ImageNet 사전학습, BatchNorm 고정 | |
 | 학습량 | 30k step부터 시작, 5k마다 체크포인트 | val L1과 롤아웃으로 선택 |
 
+- 데이터 (Phase 3에서 정함): `train.py --num-episodes {50,100,200}` = `data.dataset.make_datasets(K, N)` (train[:N], val 20개 고정).
+  정규화 통계는 항상 `data/dataset_stats.json` (train 200개 기준, N과 무관). batch는 원시값이므로 정책의 `forward`와
+  `predict_chunk`가 같은 `Normalizer` / `images_to_float`로 내부에서 정규화한다.
 - [ ] 한 에피소드 과적합 테스트: L1이 0 근처로 떨어지는지
 - [ ] 전체 학습, train/val 곡선 저장
 - [ ] 모듈별 파라미터 수와 FLOPs 표 (`fvcore` 또는 `thop`). 팀원이 어느 모듈을 바꿀지 정하는 근거가 된다.
@@ -243,6 +269,10 @@ info: {"success", "cube_pos", "target_pos", "step"}
   - 시드는 `configs/eval_seeds.json` (100000부터, 수집 시드와 겹치지 않음)
   - 실행 방식 (config, ANN/SNN 공통): `exec_horizon = 20` (chunk 40개 중 20개 실행 후 재추론), temporal ensembling 꺼짐
   - 출력 `results.json`: 성공률, 에피소드별 성공/길이/**forward 횟수**, 설정 전체
+  - `results.json`에 에피소드별 **최종 큐브-목표 xy 거리**를 기록하고, 성공률을 두 기준으로 보고한다:
+    **3 cm 기준(공식, env 성공 판정)**과 **1.5 cm 기준(참고)**. 1.5 cm 기준 = 공식 성공 + 종료 시점의 최종 큐브-목표
+    xy 거리 ≤ 1.5 cm (성공 시 에피소드가 끝나므로 종료 시점 거리로 본다). 전문가는 데이터 220개에서 최종 거리 최대 3.2 mm였다.
+    (Phase 2 허용 오차 실험: 파지가 닫힘 수직 축으로 25 mm 어긋나도 3 cm 기준으로는 성공하므로 참고 기준을 같이 둔다.)
   - `--save-video N`: 앞의 N개 에피소드 동영상
   - `--dump-obs N`: 정책 입력 배치 N개를 `.pt`로 저장 (팀원의 에너지 측정용 실제 입력)
 - [ ] 체크포인트 선택: 저장된 체크포인트들을 20 에피소드로 훑고, 최고 체크포인트를 50 에피소드로 확정

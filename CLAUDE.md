@@ -113,8 +113,11 @@ python tools/grasp_clearance.py                # 파지 높이 손끝-테이블 
 python tools/expert_eval.py rate --seeds 1000-1049   # 전문가 성공률, 실패 유형, 성공 시점, action 매끄러움
 python tools/expert_eval.py tolerance               # 파지 위치/yaw 오프셋별 성공률 (seed 2000~2049)
 python tools/expert_eval.py videos                  # 성공 3개 + 실패 영상 (out/expert_*.mp4)
-python -m data.collect --num 100 --workers 4   # 자동 수집
-python -m data.validate data/episodes          # 데이터 검증
+MUJOCO_GL=egl python -m data.collect --num 220 --workers 8   # 자동 수집 (seed 0~219, 약 30 s, 1.9 GB, 재개 가능)
+python -m data.validate data/episodes          # 데이터 검증 + out/validate_*.png
+python -m data.replay data/episodes            # 기록 action 재생 (결정성)
+python -m data.prepare                         # splits.json / dataset_stats.json (한 번만, 이미 git에 있음)
+python -m data.dataset bench                   # DataLoader 초당 샘플 수
 python train.py --config configs/act.yaml
 python eval.py --policy act --ckpt runs/act/best.pt --episodes 50
 pytest -q
