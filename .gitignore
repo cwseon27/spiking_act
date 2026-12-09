@@ -18,5 +18,7 @@ out/
 *.ckpt
 *.mp4
 *.gif
+# README 그림만 예외
+!docs/assets/*.gif
 *.webm
 MUJOCO_LOG.TXT
