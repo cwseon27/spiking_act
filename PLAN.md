@@ -219,8 +219,15 @@ info: {"success", "cube_pos", "target_pos", "step"}
 ## Phase 4. ACT 구현과 학습 (`policy/act/`, `train.py`)
 
 ### 4-1. 뼈대 (팀원 인계 1차 대상)
-- [ ] `policy/base.py`의 `Policy`, `policy/registry.py`, `policy/common.py`(`make_activation`, 위치 임베딩)
-- [ ] 모듈 경계와 텐서 모양 (B=배치, D=hidden_dim, K=chunk_size, S=토큰 수)
+- [x] `policy/base.py`의 `Policy`, `policy/registry.py`, `policy/common.py`(`make_activation`, 위치 임베딩)
+  → 추가:
+    - `make_norm` (LayerNorm/BatchNorm 교체 지점), 직접 구현 `MultiHeadAttention`, `StatsNormalizer` (통계를 buffer로)
+    - `obs_to_batch` (env obs → 학습 batch와 같은 형식), `policy/checkpoint.py`
+  → registry 종류: policy/backbone/encoder/decoder/head/cvae_encoder/activation/norm.
+    config 값은 문자열 또는 `{name, 인자}` dict다. `policy.spiking_act`는 자동 import하고, 실패하면 경고만 낸다.
+  → ResNet18은 torchvision과 같은 파라미터 이름으로 직접 구현했다 (활성화/BN을 팩토리로 만들기 위해서).
+    torchvision과 출력이 같다 (테스트).
+- [x] 모듈 경계와 텐서 모양 (B=배치, D=hidden_dim, K=chunk_size, S=토큰 수)
 
 | 모듈 | 입력 | 출력 | 비고 |
 |---|---|---|---|
@@ -230,8 +237,18 @@ info: {"success", "cube_pos", "target_pos", "step"}
 | `head` | `(B, K, D)` | `(B, K, 8)` | Linear |
 | `cvae_encoder` | `[CLS, state, action 시퀀스]` | `mu, logvar (B, 32)` | 학습 때만 사용. 추론 때는 z = 0 |
 
-- [ ] 모양 단위 테스트, 더미 입력으로 `forward`와 `predict_chunk` 동작 확인
-- [ ] `v0.1-interface` 태그 + `HANDOFF.md` 초안
+  → 구현 기준으로 보충하면 다음과 같다.
+    - S = 2 + 160 = 162다.
+    - decoder 층은 DETR과 같이 self-attn + cross-attn + FFN이다 (×1).
+    - backbone 입력은 ImageNet 정규화된 float이고, pos는 (1, N, D)다.
+    - 정확한 signature는 `HANDOFF.md` 6절에 있다.
+- [x] 모양 단위 테스트, 더미 입력으로 `forward`와 `predict_chunk` 동작 확인
+  → `tests/test_policy.py` 20개. 모양, 패딩 무시, 역정규화, 더미 encoder/decoder를 config 문자열로 교체, 금지 모듈 없음,
+    활성화/정규화 전부 팩토리 경유, attention·ResNet이 torch 구현과 같음, obs_to_batch = 데이터 샘플,
+    train/eval 스모크, spiking_act import 실패 시 ANN 유지.
+- [x] `v0.1-interface` 태그 + `HANDOFF.md` 초안
+  → HANDOFF는 팀원 기준으로 작성했다: 설치, 데이터 압축 파일(sha256), batch/Policy/모듈 경계, 등록 예시, 규칙, 에너지 비교 규칙, 정밀도.
+    데이터 압축 파일은 `dist/snn-act_episodes_v0.1.tar` (1,903,667,200 B, sha256 `8ab1a93b…f0a6`)다.
 
 ### 4-2. 학습
 기본 하이퍼파라미터 (`configs/act.yaml`):
@@ -251,9 +268,16 @@ info: {"success", "cube_pos", "target_pos", "step"}
 - 데이터 (Phase 3에서 정함): `train.py --num-episodes {50,100,200}` = `data.dataset.make_datasets(K, N)` (train[:N], val 20개 고정).
   정규화 통계는 항상 `data/dataset_stats.json` (train 200개 기준, N과 무관). batch는 원시값이므로 정책의 `forward`와
   `predict_chunk`가 같은 `Normalizer` / `images_to_float`로 내부에서 정규화한다.
-- [ ] 한 에피소드 과적합 테스트: L1이 0 근처로 떨어지는지
+- [x] 한 에피소드 과적합 테스트: L1이 0 근처로 떨어지는지
+  → `train.py --num-episodes 1 --steps 10000` (seed 0, act.yaml 그대로, 약 3분).
+    - train L1(정규화, dropout 포함) 0.41 → 0.031.
+    - 추론 경로(z = 0) L1 0.032 (팔 0.0065 rad).
+    - `eval.py --seeds 0` 롤아웃 **성공** (179 step, 최종 xy 3.9 mm).
 - [ ] 전체 학습, train/val 곡선 저장
-- [ ] 모듈별 파라미터 수와 FLOPs 표 (`fvcore` 또는 `thop`). 팀원이 어느 모듈을 바꿀지 정하는 근거가 된다.
+  → `train.py`는 구현했다 (metrics.jsonl, step/best/last 체크포인트, --resume). 전체 학습은 아직 하지 않았다.
+- [x] 모듈별 파라미터 수와 FLOPs 표. 팀원이 어느 모듈을 바꿀지 정하는 근거가 된다.
+  → ~~`fvcore` 또는 `thop`~~ torch 내장 `FlopCounterMode`를 썼다 (`tools/profile_modules.py`, 의존성 추가 없음).
+    추론 8.88 GMAC 중 backbone 64%, encoder 33%다. 표는 `HANDOFF.md` 7절에 있다.
 
 **완료 기준**
 - 단위 테스트 통과, 과적합 테스트 통과, val L1이 수렴.
@@ -266,6 +290,8 @@ info: {"success", "cube_pos", "target_pos", "step"}
 
 ## Phase 5. 평가 (`eval.py`)
 - [ ] `python eval.py --policy <name> --ckpt <path> --episodes 50`
+  → 4-1에서 구현했다 (`configs/eval.yaml`, 아래 사양 전부, `--seeds` 비공식 평가 추가).
+    학습 안 된 정책 2 에피소드와 과적합 정책 seed 0으로 동작만 확인했다. 완료 기준(학습된 정책 50 에피소드)은 미검증이다.
   - 시드는 `configs/eval_seeds.json` (100000부터, 수집 시드와 겹치지 않음)
   - 실행 방식 (config, ANN/SNN 공통): `exec_horizon = 20` (chunk 40개 중 20개 실행 후 재추론), temporal ensembling 꺼짐
   - 출력 `results.json`: 성공률, 에피소드별 성공/길이/**forward 횟수**, 설정 전체

@@ -35,7 +35,7 @@ ACT(Action Chunking with Transformers)로 학습하고, 일부 모듈을 SNN으�
   attention은 q/k/v `nn.Linear` + matmul + softmax로 직접 구현한다. (팀원이 중간에 스파이킹 뉴런을
   끼워 넣어야 하기 때문)
 - 모든 활성화 함수는 `policy/common.py`의 `make_activation(cfg)`를 통해 만든다. (ReLU ↔ LIF 교체 지점)
-- 공유 파일(`sim/`, `data/`, `eval.py`, `policy/base.py`, `configs/task.yaml`)은 정책 구현 때문에
+- 공유 파일(`sim/`, `data/`, `eval.py`, `policy/base.py`, `configs/task.yaml`, `configs/eval.yaml`)은 정책 구현 때문에
   수정하지 않는다. SNN 코드는 `policy/spiking_act/`와 `energy/` 안에만 둔다.
 - 설정은 `configs/*.yaml`, 난수는 전부 시드로 재현 가능하게. 학습 시드와 평가 시드는 겹치지 않는다
   (수집: 0 ~ 99999, 평가: 100000 이상).
@@ -118,7 +118,11 @@ python -m data.validate data/episodes          # 데이터 검증 + out/validate
 python -m data.replay data/episodes            # 기록 action 재생 (결정성)
 python -m data.prepare                         # splits.json / dataset_stats.json (한 번만, 이미 git에 있음)
 python -m data.dataset bench                   # DataLoader 초당 샘플 수
-python train.py --config configs/act.yaml
-python eval.py --policy act --ckpt runs/act/best.pt --episodes 50
+python train.py --config configs/act.yaml [--num-episodes N] [--steps S] [--out runs/x]   # 과적합: --num-episodes 1 --steps 10000
+python eval.py --policy act --ckpt runs/act/best.pt --episodes 50 [--save-video 3] [--dump-obs 64]
+python eval.py --policy act --config configs/act.yaml --episodes 2   # 학습 안 된 정책으로 경로 확인
+python eval.py --policy act --ckpt runs/x/last.pt --seeds 0         # 지정 시드 (비공식)
+python tools/profile_modules.py [--ckpt ...]   # 모듈별 파라미터 / MAC / 활성화 원소 수 (HANDOFF.md 7절)
+tar --sort=name --owner=0 --group=0 --numeric-owner --mtime='2026-12-09 00:00:00Z' -cf dist/snn-act_episodes_v0.1.tar -C data episodes
 pytest -q
 ```

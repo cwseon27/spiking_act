@@ -1,0 +1,6 @@
+# 평가 실행 방식 (CLAUDE.md 계약 6, PLAN.md Phase 5). ANN/SNN 공통: 정책 때문에 바꾸지 않는다.
+seeds_file: configs/eval_seeds.json   # 100000부터. --episodes N = 앞에서 N개
+exec_horizon: 20                      # chunk K개 중 앞의 20개를 실행한 뒤 다시 추론
+temporal_ensembling: false            # true면 매 step 추론하고 겹치는 chunk를 exp(-k*i) 가중 평균 (exec_horizon 무시)
+temporal_ensembling_k: 0.01
+success_ref_tol: 0.015                # 참고 기준: 공식 성공 + 종료 시점 큐브-목표 xy 거리 <= 1.5 cm

@@ -20,8 +20,6 @@ dependencies = [
 [project.optional-dependencies]
 # 팀원 B (policy/spiking_act/, energy/)
 snn = ["spikingjelly"]
-# Phase 4-2 모듈별 FLOPs 표
-flops = ["fvcore"]
 
 [build-system]
 requires = ["setuptools>=64"]

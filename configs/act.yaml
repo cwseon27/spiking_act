@@ -1,4 +1,6 @@
-# ANN ACT 기본 하이퍼파라미터 (PLAN.md Phase 4-2). Phase 4에서 사용한다.
+# ANN ACT 기본 하이퍼파라미터 (PLAN.md Phase 4-2).
+# 모듈 이름(backbone/encoder/decoder/head/cvae_encoder, activation, norm)은 policy/registry.py에 등록된 문자열이다.
+# 문자열 대신 {name: ..., 인자: 값} dict도 된다 (나머지 키는 builder의 keyword 인자).
 seed: 0
 policy:
   name: act
@@ -15,9 +17,10 @@ policy:
   latent_dim: 32
   chunk_size: 40
   dropout: 0.1
-  activation: relu        # make_activation(cfg) 로 생성
-  pretrained_backbone: true
-  freeze_backbone_bn: true
+  activation: relu                    # policy.common.make_activation (encoder/decoder FFN, backbone ResNet)
+  norm: layernorm                     # policy.common.make_norm (encoder/decoder/cvae)
+  backbone_norm: frozen_batchnorm2d   # ResNet BatchNorm 고정 (DETR/ACT 방식)
+  pretrained_backbone: true           # torchvision ResNet18 IMAGENET1K_V1
 train:
   kl_weight: 10.0
   lr: 1.0e-5
@@ -26,6 +29,10 @@ train:
   batch_size: 8
   num_steps: 30000
   ckpt_every: 5000
+  log_every: 100
+  val_every: 1000
+  val_batches: 50         # val 표본 = 50 x batch_size (seed 고정)
+  num_workers: 8
 data:
   episodes_dir: data/episodes
   stats: data/dataset_stats.json   # train 200개로 한 번 계산 (data/prepare.py). 모든 실험 공용, 다시 만들지 않는다
