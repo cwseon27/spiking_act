@@ -1,11 +1,9 @@
 # 과제/환경 설정. ANN과 SNN이 공유하는 파일이다 (CLAUDE.md 인터페이스 계약).
-# Phase 0에서는 CLAUDE.md에 적힌 계약값과 제안값만 채웠다.
-# "잠정" 표시 항목은 Phase 1에서 reach_scan + 충돌 검사로 확정한다.
 interface_version: "0.1"
 
 model:
   menagerie_dir: third_party/robotis_mujoco_menagerie
-  robot_xml: robotis_ffw/ffw_sg2.xml
+  scene_xml: robotis_ffw/scene_ffw_sg2.xml
   menagerie_commit: d8344c0dbe7a00208d0301111523dde65efc174a
 
 control:
@@ -13,33 +11,88 @@ control:
   substeps: 25            # 0.002 * 25 = 0.05 s -> 20 Hz
   control_hz: 20
   max_steps: 300          # 15 s
+  terminate_on_success: true
 
 robot:
-  lift_joint: -0.30       # 잠정
+  base_z: 0.0             # freejoint 삭제, 바닥에 고정
+  lift_cmd: -0.171        # 스캔(tools/scene_scan.py)이 검증한 실제 lift 값. gravcomp로 처짐이 없어 명령 = 실제
+  gravcomp_root: lift_link  # 이 body 아래 전체(arm_base_link, head, 양팔, 양 그리퍼)에 gravcomp
+  gravcomp: 1.0
+  settle_time: 2.0        # reset 시 로봇만 미리 정착시키는 시간 (s). 결과는 캐시
   gripper_ctrl_max: 1.1   # ctrl = 1.1 * action[7], state[7] = qpos / 1.1
+  tcp_in_link7: [0.0, 0.0, -0.1994]  # 안쪽 간격 4 cm 파지 상태의 패드 중앙 (tools/measure_gripper.py)
+  # 고정 ctrl (과제 중 바뀌지 않음)
+  fixed_ctrl:
+    left_wheel_steer: 0.0
+    right_wheel_steer: 0.0
+    rear_wheel_steer: 0.0
+    left_wheel_drive: 0.0
+    right_wheel_drive: 0.0
+    rear_wheel_drive: 0.0
+    head_joint1: 0.0
+    head_joint2: 0.0
+    arm_l_joint1: 0.0
+    arm_l_joint2: 0.15
+    arm_l_joint3: 0.0
+    arm_l_joint4: 0.0
+    arm_l_joint5: 0.0
+    arm_l_joint6: 0.0
+    arm_l_joint7: 0.0
+    gripper_l_joint1: 0.0
+  # 오른팔 home 명령값 (arm_r_joint1~7, rad) + 그리퍼 0(열림)
+  home_q: [-1.6398, -0.9444, 1.8984, -1.8519, 0.6259, -1.1056, 0.9288]  # TCP (0.36, -0.22, 상판+0.22), yaw_ref, q_ref branch
+
+ik:
+  yaw_ref_deg: -60        # 파지 yaw = 큐브 yaw + k*90° 중 이 값에 가장 가까운 것
+  q_ref: [-1.46, -0.90, 1.85, -1.54, 1.26, -1.17, 0.35]   # nullspace 기준 자세 (팔꿈치 아래)
+  damping: 1.0e-4
+  nullspace_gain: 0.1
+
+grasp:
+  gripper_action: 0.695   # 안쪽 간격 4 cm (gripper_r_joint1 = 0.7645 rad)
+  tcp_above_table: 0.0335 # 파지 TCP 높이 = 상판 + 완전 닫힘 손끝(TCP 아래 2.35 cm) + 10 mm
+  pregrasp_height: 0.10
 
 table:
-  top_z: 0.78             # 잠정
+  top_z: 0.72
+  thickness: 0.03
+  x_range: [0.25, 0.85]
+  y_range: [-0.65, 0.35]
+  friction: [1.0, 0.005, 0.0001]
 
 cube:
   size: 0.04
   mass: 0.05
-  x_range: [0.35, 0.48]   # 잠정
-  y_range: [-0.35, -0.10] # 잠정
+  friction: [1.0, 0.005, 0.0001]
+  condim: 4
+  x_range: [0.35, 0.48]
+  y_range: [-0.42, -0.18]
   yaw_range_deg: [-45, 45]
 
 target:
   radius: 0.04
+  x_range: [0.35, 0.48]
+  y_range: [-0.42, -0.18]
   min_dist_from_cube: 0.10
 
 success:
   xy_tol: 0.03
+  z_tol: 0.005            # 큐브 중심 z가 상판 + size/2 ± z_tol
+  gripper_open_max: 0.5   # state[7] (0=열림) 이 값 이하면 열림으로 본다
   hold_steps: 10
 
 cameras:
   width: 320
   height: 240
-  names: [wrist, third]
+  wrist:                  # arm_r_link7 좌표계. +x쪽 손목 카메라 하우징(box geom) 위치에서 그리퍼 축 쪽으로 기울여 봄
+    pos: [0.11, 0.0, -0.08]
+    lookat: [0.0, 0.0, -0.30]
+    up: [1.0, 0.0, 0.0]
+    fovy: 70
+  third:                  # world 좌표계. 작업 영역 정면(방위 +10°) 고각 50°, 거리 0.70 (tools/third_camera.py, out/third_cand_*.png 비교)
+    pos: [0.824, -0.217, 1.431]   # 큐브 폭 >= 15 px, 생성 영역 + 전문가 에피소드 동안 그리퍼 전체가 화면 안. 로봇 상체는 일부만 보임
+    lookat: [0.381, -0.295, 0.895]
+    fovy: 40
 
 seeds:
   collect_range: [0, 99999]

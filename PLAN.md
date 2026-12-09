@@ -28,7 +28,7 @@ Phase 0 환경 ─ Phase 1 장면/환경 ─ Phase 2 전문가 ─ Phase 3 수�
   third_party/robotis_mujoco_menagerie   (submodule)
   train.py, eval.py, pyproject.toml, .gitignore, HANDOFF.md
   ```
-- [x] submodule 추가 후 commit `d8344c0dbe7a00208d0301111523dde65efc174a`로 고정 (staged, 아직 commit 안 함)
+- [x] submodule 추가 후 commit `d8344c0dbe7a00208d0301111523dde65efc174a`로 고정 (`26a3183 Phase 0: 환경 세팅`)
 - [x] 의존성 설치, `pytest`로 모델 로드 스모크 테스트 (`tests/test_smoke.py` 5개 통과)
   - 환경: uv(`uv sync`, `uv.lock`) 또는 conda(`environment.yml` → `pip install -e .`). 의존성은 `pyproject.toml`에서만 관리.
   - 확인한 버전 (uv): Python 3.11.14, mujoco 4.1.0, torch 2.15.0+cu132, torchvision 0.29.2, RTX 5090(sm_120)에서 CUDA matmul 동작.
@@ -48,17 +48,37 @@ Phase 0 환경 ─ Phase 1 장면/환경 ─ Phase 2 전문가 ─ Phase 3 수�
 ## Phase 1. 장면과 환경 (`sim/scene_builder.py`, `sim/env.py`)
 
 ### 장면 구성 (MjSpec으로 원본 XML을 불러와 가공)
-- [ ] 베이스 고정: `floating_base` freejoint 제거(또는 world에 weld). 5초간 시뮬레이션해도 베이스가 움직이지 않아야 한다.
-- [ ] 고정 자세: `lift_joint = -0.30`, 휠/머리/왼팔/왼 그리퍼는 고정 ctrl. 왼팔은 테이블과 카메라 시야를 가리지 않는 자세로.
-- [ ] 테이블: 상판 z ≈ 0.78 (config). 로봇 베이스/리프트와 충돌하지 않는 위치.
-- [ ] 큐브: 한 변 4 cm, 질량 약 50 g, freejoint, 눈에 띄는 색(빨강). 마찰은 파지가 되는 값으로 조정.
-- [ ] 목표 지점: 테이블 위 평평한 색 패치(초록, 충돌 없음, 반지름 4 cm 정도).
-- [ ] EE site `tcp_r`: `arm_r_link7` 좌표계 `(0, 0, -0.19)` 근방. 손가락 패드 중앙이 되도록 실제 형상으로 보정.
-- [ ] 카메라 2대
+- [x] 베이스 고정: `floating_base` freejoint 제거(또는 world에 weld). 5초간 시뮬레이션해도 베이스가 움직이지 않아야 한다.
+  → freejoint **삭제**, `base_link` z = 0 (바닥; 원본은 z 0.15로 15 cm 떠 있음), 바퀴 충돌 끔. `test_base_does_not_move` (5 s, xpos/xquat 완전 동일) 통과.
+- [x] 고정 자세: `lift_joint = -0.30`, 휠/머리/왼팔/왼 그리퍼는 고정 ctrl. 왼팔은 테이블과 카메라 시야를 가리지 않는 자세로.
+  → 바닥 기준으로 바뀌어 `lift_cmd = -0.171` (스캔이 검증한 실제값; gravcomp로 명령 = 실제, 오차 0.04 mm 이하). 휠/머리 0, 왼팔 j2 = 0.15 나머지 0 (옆으로 늘어뜨림), 왼 그리퍼 열림.
+    out/ 이미지에서 왼팔이 테이블/작업 영역을 가리지 않음을 육안 확인.
+- [x] (추가) 모델 수준 중력 보상: `lift_link` 아래 body 25개(arm_base_link, head, 양팔, 양 그리퍼)에 gravcomp = 1 (`robot.gravcomp_root`).
+  → `tools/actuator_sag.py` (seed 0~9, 피드포워드 없음, 정지 1 s 후): TCP 오차 home 0.00 / pre-grasp 0.56 / grasp 0.57 mm 이하,
+    관절 오차 4.2e-4 rad 이하, lift 편차 0.033 mm / 변동폭 0.044 mm (목표 TCP ≤ 2 mm, lift ≤ 1 mm 통과). `test_gravcomp_no_sag` 통과.
+- [x] 테이블: 상판 z ≈ 0.78 (config). 로봇 베이스/리프트와 충돌하지 않는 위치.
+  → 상판 z **0.72** (스캔으로 확정, 아래 완료 기준 참고), x 0.25~0.85, y -0.65~0.35. home에서 테이블-로봇 geom 최소 거리 4.3 cm (다리-왼 앞바퀴, `mj_geomDistance`).
+- [x] 큐브: 한 변 4 cm, 질량 약 50 g, freejoint, 눈에 띄는 색(빨강). 마찰은 파지가 되는 값으로 조정.
+  → 4 cm, 50 g, 빨강, condim 4, 마찰 (1.0, 0.005, 0.0001). **파지가 되는지는 미검증** (Phase 2에서 실제 파지로 조정).
+- [x] 목표 지점: 테이블 위 평평한 색 패치(초록, 충돌 없음, 반지름 4 cm 정도). → mocap body `target`, 원판 r 4 cm, contype 0.
+- [x] EE site `tcp_r`: `arm_r_link7` 좌표계 `(0, 0, -0.19)` 근방. 손가락 패드 중앙이 되도록 실제 형상으로 보정.
+  → 안쪽 간격 4 cm 파지 상태(gripper 0.7645 rad, action 0.695)의 패드 안쪽 면 중앙 `(0, 0, -0.1994)` (`tools/measure_gripper.py`).
+    닫히면서 손끝이 2.6 cm 내려가고, 완전 닫힘 손끝은 TCP 아래 2.35 cm → 파지 TCP 높이 = 상판 + **0.0335** (손끝 +10 mm).
+    `tools/grasp_clearance.py` (seed 0~4): 빈 자리에서 완전히 닫으면 손끝 상판 위 +10.3~10.5 mm, 테이블 접촉 없음.
+    큐브를 쥔 상태에서 패드 안쪽 면 상판 위 12.0~54.6 mm, 큐브 0~39.4 mm → 겹침 27.3~27.5 mm (큐브 높이의 약 69%).
+- [x] 카메라 2대 (이미지 저장 후 육안으로 조정. `out/third_candidates*.png` 후보 비교)
   - `wrist`: `arm_r_link7`에 부착. 그리퍼 끝과 그 아래 테이블이 함께 보이도록 위치/각도 조정.
-  - `third`: world 고정. 로봇 정면 대각선 위에서 테이블 전체, 큐브, 목표, 오른팔이 보이도록.
+  - `third`: world 고정. ~~로봇 정면 대각선 위에서 테이블 전체, 큐브, 목표, 오른팔이 보이도록.~~
+    → (수정) 작업 영역 위주: reset 큐브 폭 ≥ 15 px, 큐브/목표 생성 영역 전체와 home → grasp → place 동안 그리퍼가 화면 안. 상체는 안 보여도 됨.
   - 해상도 320×240 (`<visual><global offwidth/offheight>` 설정 포함).
-- [ ] home 자세: 오른팔이 테이블 위에서 팔꿈치를 굽힌 준비 자세. keyframe 또는 config로 저장.
+  → wrist: link7 (0.11, 0, -0.08) (손목 카메라 하우징 위치), (0, 0, -0.30)을 바라봄, fovy 70.
+    third: (0.824, -0.217, 1.431) → (0.381, -0.295, 0.895), fovy 40 (작업 영역 정면 방위 +10°, 고각 50°, 거리 0.70).
+    `tools/third_camera.py`: 큐브 폭 최소 17 px (seed 0~49), 영역 꼭짓점 x yaw 0/45° 최소 19 px, 생성 영역 화면 안,
+    전문가 에피소드 20개 동안 그리퍼 mesh 정점 전부 화면 안 (가장자리 여유 4 px, 투영 u 60~250 / v 16~228).
+    카메라 resolution 320×240, offwidth/offheight 640×480.
+- [x] home 자세: 오른팔이 테이블 위에서 팔꿈치를 굽힌 준비 자세. keyframe 또는 config로 저장.
+  → `configs/task.yaml`의 `robot.home_q` (TCP (0.36, -0.22, 상판 + 0.22), 그리퍼 아래, yaw -60°). IK nullspace 기준 자세 `ik.q_ref`와
+    같은 branch. reset은 home 명령값으로 2 s 정착시킨 상태(처짐 반영)를 캐시해서 쓴다.
 
 ### 환경 API
 ```python
@@ -69,19 +89,35 @@ env.is_success() -> bool
 info: {"success", "cube_pos", "target_pos", "step"}
 ```
 - 랜덤화 (config): 큐브 xy (x 0.35~0.48, y -0.35~-0.10), 큐브 yaw ±45°, 목표 xy (같은 영역, 큐브와 10 cm 이상 떨어지게).
+  → **y -0.42~-0.18로 변경** (y -0.10 쪽은 j2가 상한 0에 붙어 관절 여유 0.3을 못 맞춤). 구현 완료, `test_task_sampling_ranges` 통과.
 - 성공 판정: 큐브 중심과 목표의 xy 거리 < 3 cm, 큐브가 테이블 위에 놓임, 그리퍼가 열려 있고 큐브와 접촉 없음, 이 상태가 10 step 유지.
-- `action`은 클리핑 후 ctrl에 기록: 팔 7개는 ctrlrange, 그리퍼는 `1.1 * clip(a, 0, 1)`.
+  → 구현 (테이블 위 = 큐브 중심 z가 상판 + 2 cm ± 5 mm, 열림 = state[7] ≤ 0.5). `test_success_detection` 통과 (큐브를 목표에 옮겨 놓는 방식).
+    Phase 1 초안 스크립트 전문가(`sim/expert.py`)로 실제 pick-and-place에서도 성공 판정 동작 확인 (seed 0~9, 20~22 성공;
+    성공률 90% 기준 검증은 Phase 2).
+- `action`은 클리핑 후 ctrl에 기록: 팔 7개는 ctrlrange, 그리퍼는 `1.1 * clip(a, 0, 1)`. → `test_action_clipping` 통과.
 
 **완료 기준**
-- `python -m sim.demo --save-images out/`가 reset 직후의 wrist/third 이미지를 저장하고, 두 이미지 모두에 큐브가 보인다 (wrist는 home 자세에서 안 보여도 되지만 pre-grasp 자세에서는 보여야 한다).
-- 베이스 드리프트 테스트, 그리퍼 개폐 방향 테스트(0=열림), obs/action 모양과 dtype 테스트가 `pytest`로 통과한다.
-- `tools/reach_scan.py` 결과와 충돌 검사를 근거로 테이블 높이, lift 값, 큐브 생성 영역을 확정해 `configs/task.yaml`에 기록한다.
+- [x] `python -m sim.demo --save-images out/`가 reset 직후의 wrist/third 이미지를 저장하고, 두 이미지 모두에 큐브가 보인다 (wrist는 home 자세에서 안 보여도 되지만 pre-grasp 자세에서는 보여야 한다).
+  → `out/reset_{wrist,third}.png`, `out/pregrasp_{wrist,third}.png`, `out/demo_montage.png` (seed 0, 수정된 third 카메라). 네 장 모두 큐브가 보임을 육안 확인.
+    pre-grasp는 스크립트 전문가 approach 구간 끝 (IK warm start = 직전 명령값). 데모 영상 `out/collect_demo.mp4` (seed 0, 11.6 s, wrist | third).
+    `test_third_camera_sees_cube` (큐브 폭 ≥ 15 px), `test_wrist_camera_sees_cube_at_pregrasp` (빨간 픽셀 수)도 통과.
+- [x] 베이스 드리프트 테스트, 그리퍼 개폐 방향 테스트(0=열림), obs/action 모양과 dtype 테스트가 `pytest`로 통과한다.
+  → `tests/test_env.py` 14개 + 기존 5개, `pytest -q` 19 passed (uv, 2026-12-09).
+- [x] `tools/reach_scan.py` 결과와 충돌 검사를 근거로 테이블 높이, lift 값, 큐브 생성 영역을 확정해 `configs/task.yaml`에 기록한다.
+  → `tools/scene_scan.py` (테이블 0.70~0.78 x lift 0~-0.15 x 기준 yaw, 충돌 포함, 실제 정착 lift에서 IK):
+    **상판 0.72, lift 실제 -0.171 (스캔 당시 명령 -0.15), 큐브/목표 x 0.35~0.48 y -0.42~-0.18 (영역 변경 승인), 기준 yaw -60°**.
+    기준 ④(팔꿈치)는 폐기 (사용자 결정).
+    gravcomp/lift -0.171/파지 높이 +33.5 mm 반영 후 config 값으로 재평가 (`python tools/scene_scan.py --check-config`):
+    80개 경우 모두 충돌 없음, home에서 연속, 관절 여유 최소 0.322 rad (j6; j5/j7 0.629) → 유지됨.
 
 > 프롬프트: `PLAN.md의 Phase 1을 수행해. 카메라 시야는 이미지를 저장해서 직접 확인하고, 내가 볼 수 있게 out/에 남겨줘.`
 
 ---
 
 ## Phase 2. IK와 스크립트 전문가 (`sim/ik.py`, `sim/expert.py`)
+> Phase 1에서 카메라/처짐 확인과 데모 영상용 초안을 만들어 둠: `sim/ik.py` (DLS + nullspace 기준 자세),
+> `sim/expert.py` `ScriptedExpert` (waypoint + smoothstep 보간, IK warm start = 직전 명령값, 난수 없음).
+> 아래 체크박스와 완료 기준(50 seed 90%, 동영상, 실패 유형)은 아직 검증하지 않았다.
 - [ ] IK: 오른팔 7 DoF만 사용하는 damped least squares. 위치 + 자세(그리퍼 수직 아래, yaw는 큐브 yaw에 맞춤) 오차. 관절 한계 클리핑. `mj_jac`으로 `tcp_r` 자코비안 계산. 실제 시뮬레이션 상태를 건드리지 않도록 별도 `MjData`에서 계산.
 - [ ] 전문가: Cartesian waypoint 상태 기계
   `home → 큐브 위(+10 cm) → 하강 → 닫기(대기) → 들어올리기 → 목표 위 → 하강 → 열기(대기) → 후퇴 → home`

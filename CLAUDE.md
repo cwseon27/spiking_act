@@ -54,30 +54,59 @@ ACT(Action Chunking with Transformers)로 학습하고, 일부 모듈을 SNN으�
 ## SG2 MuJoCo 모델에서 확인된 사실 (2026-12-09, 위 commit, mujoco 4.1.0)
 - 파일: `robotis_ffw/ffw_sg2.xml` (+ 바닥만 있는 `scene_ffw_sg2.xml`)
 - nq 38 / nv 37 / nu 25, timestep 0.002, integrator implicitfast, cone elliptic, impratio 10
-- **카메라, site, keyframe이 하나도 없다.** 전부 직접 추가해야 한다.
-- 베이스가 freejoint `floating_base`다. 고정해야 한다 (freejoint 제거 또는 weld).
+- **카메라, site, keyframe이 하나도 없다.** 전부 직접 추가해야 한다. (Phase 1에서 `tcp_r`, `wrist`, `third` 추가)
+- 베이스가 freejoint `floating_base`이고, 원본은 `base_link`를 **z = 0.15에 둔다 (바퀴 아랫면 z 0.147, 바닥에서 15 cm 뜸)**.
+  이 저장소의 장면은 freejoint를 **삭제**하고 `base_link`를 **z = 0 (바닥)** 에 둔다. 바퀴 geom 충돌은 끈다
+  (바닥에 3 mm 파묻히므로). 가공 후 nq 38 / nv 37 / nu 25 (freejoint 대신 큐브 freejoint).
+  아래 수치는 모두 **바닥 기준**이다. 원본 XML(z 0.15) 기준 수치를 바닥 기준으로 바꾸려면 lift에 +0.15.
 - 오른팔: 관절 `arm_r_joint1` ~ `arm_r_joint7`, 같은 이름의 position 액추에이터
   (kp 600, joint7만 200). 범위는 모델의 `jnt_range` / `ctrlrange`를 읽어 쓸 것.
+  부호: j1(축 y) 음수 = 팔 앞으로, j2(축 x, 범위 [-3.14, 0]) 음수 = 바깥으로 벌림(0이 상한),
+  j4(축 y) 음수 = 팔꿈치 앞으로 굽힘, j6(축 y, ±1.57) 음수 = 손목 앞으로. 전부 0이면 팔이 수직으로 늘어지고 그리퍼가 아래.
 - 오른 그리퍼: 액추에이터 `gripper_r_joint1` 하나 (ctrlrange [0, 1.1] rad, kp 50, forcerange ±3.5).
-  `gripper_r_joint2~4`는 equality로 따라 움직인다.
-  **0 rad = 완전히 열림(안쪽 간격 약 10.6 cm), 1.1 rad = 닫힘(간격 약 0.2 cm).**
+  `gripper_r_joint2~4`는 equality로 따라 움직인다 (j2 = j3 = -j1, j4 = +j1).
+  **0 rad = 완전히 열림(안쪽 간격 10.69 cm), 1.1 rad = 닫힘(간격 0.22 cm).**
   따라서 `ctrl = 1.1 * action[7]`, `state[7] = qpos(gripper_r_joint1) / 1.1`.
+  힘 한계 때문에 약 0.79 rad/s로 움직인다: 완전히 닫는 데 약 1.5 s, 4 cm 파지 각까지 약 1 s.
 - 손목 body `arm_r_link7`. 그리퍼는 link7의 **-z 방향**으로 뻗고, 손가락은 link7의 **y축 방향**으로 닫힌다.
-  손가락 끝 패드는 link7 좌표계 z = -0.14 ~ -0.22 구간. 파지 중심(TCP)은 대략 `(0, 0, -0.19)`.
+  link7 +x 쪽 box geom (0.108, 0, -0.066)은 손목 카메라 하우징으로 보인다 (`wrist` 카메라를 여기 둠).
+  안쪽 간격 4 cm (`gripper_r_joint1` = 0.7645 rad, action 0.695)에서 패드 안쪽 면은 link7 z -0.2207 ~ -0.1781,
+  **TCP(`tcp_r`) = 패드 중앙 `(0, 0, -0.1994)`**. 손끝은 열림 -0.1945 → 4 cm 파지 -0.2207 → 완전 닫힘 -0.2229
+  (닫히면서 약 2.6 cm 내려감). 완전 닫힘 손끝은 TCP보다 2.35 cm 아래. `tools/measure_gripper.py`로 재현.
+  파지 TCP 높이 = 상판 + 33.5 mm → 완전히 닫아도 손끝이 상판 위 약 10 mm. 큐브(4 cm)를 쥔 상태에서 패드 안쪽 면은
+  상판 위 12~55 mm, 큐브와 겹치는 높이 약 27.5 mm (`tools/grasp_clearance.py`).
 - 그 외 관절: 스워브 휠 6개, `lift_joint`(범위 [-0.5, 0]), `head_joint1/2`, 왼팔 7 + 왼 그리퍼.
   이 과제에서는 전부 고정 목표값으로 유지한다.
-- 도달 범위 (기구학만, 충돌 미검사, TCP 근사): 그리퍼가 수직 아래를 향한 자세 기준으로
-  `lift_joint = 0`이면 테이블 높이(z 0.75~0.85)에 거의 닿지 않는다.
-  `lift_joint = -0.30`이면 TCP z = 0.85에서 x 0.25~0.50, y -0.45~+0.05 영역에 닿는다.
-  기본값 제안: `lift_joint = -0.30`, 테이블 상판 z ≈ 0.78, 큐브 생성 영역 x 0.35~0.48, y -0.35~-0.10.
-  `tools/reach_scan.py`로 재현할 수 있다. Phase 1에서 충돌 포함해 다시 확인할 것.
+- **액추에이터 처짐과 중력 보상** (`tools/actuator_sag.py`):
+  - 원본 모델(gravcomp 없음)은 lift가 명령값보다 약 25~29 mm 내려가고 (ctrl 0, 4 s → -0.0259; frictionloss 100 /
+    kp 10000 ≈ 1 cm라 자세·이력에 따라 수 mm 흔들림), 오른팔은 j1이 약 0.03 rad 처져 TCP가 23~29 mm 어긋난다.
+  - 이 저장소의 장면은 `lift_link` 아래 body 전체(`arm_base_link`, head, 양팔, 양 그리퍼, 25개)에 **gravcomp = 1**을 준다
+    (`robot.gravcomp_root`). 피드포워드 없이 IK 관절값을 그대로 명령해도 정지 후 TCP 오차 0.6 mm 이하(IK 허용오차 수준),
+    관절 오차 4e-4 rad 이하, lift는 명령값 ±0.04 mm. 따라서 **lift 명령 = 실제 = -0.171**.
+  - 이동 중에는 관절 damping 때문에 명령 대비 지연이 있다 (스크립트 전문가 기준 하강/상승 약 12 mm, 빠른 이동 최대 약 5 cm).
+  - IK는 lift 등 팔 이외는 실제 qpos, 팔 관절은 **직전 명령값**에서 warm start (`sim/expert.py`).
+- 도달 범위와 장면 수치 (바닥 기준, 충돌 포함, `tools/scene_scan.py`): 테이블 0.70~0.78 x lift 0~-0.15 스캔 결과
+  **상판 z 0.72, 실제 lift -0.171 (스캔 당시 gravcomp 없이 명령 -0.15), 큐브/목표 영역 x 0.35~0.48, y -0.42~-0.18,
+  기준 yaw -60°** 에서 큐브 영역 x 큐브 yaw ±45° 전체가 충돌 없이, home에서 같은 IK branch로 연속 도달하고, 관절 한계 여유
+  0.3 rad 이상. 현재 config(gravcomp, lift -0.171, 파지 TCP 상판 + 33.5 mm)로 재평가(`--check-config`): 80/80 충돌 없음·연속,
+  여유 최소 0.322 rad (j6; j2 0.337, j5/j7 0.629 이상). 팔꿈치는 기준 자세에서 어깨보다 3.5 cm 아래, 최악 사례에서 1.6 cm
+  위 (그리퍼 수직 + 이 높이에서는 관절 여유와 팔꿈치 높이가 상충; 팔꿈치 기준은 폐기됨).
+  큐브 y를 -0.35~-0.10 (몸 쪽)으로 두면 j2가 상한 0에 붙어 여유 0.3을 만족하지 못한다.
+  `tools/reach_scan.py`는 원본 XML(z 0.15) 기준의 순수 기구학 스캔이다.
 
 ## 자주 쓰는 명령 (구현 후 채울 것)
 환경은 uv(`uv sync` 후 `uv run <명령>`) 또는 conda(`conda env create -f environment.yml`,
 `conda activate snn-act`) 중 하나. 의존성은 `pyproject.toml`에서만 관리한다. 자세한 내용은 `HANDOFF.md`.
 ```
 uv run python tools/inspect_model.py third_party/robotis_mujoco_menagerie/robotis_ffw/scene_ffw_sg2.xml
-python -m sim.demo --save-images out/          # 장면/카메라 확인
+python -m sim.demo --save-images out/          # 장면/카메라 확인 (reset, pre-grasp의 wrist/third)
+python -m sim.demo --video out/collect_demo.mp4  # 스크립트 전문가 에피소드 영상 (wrist | third)
+python tools/scene_scan.py --workers 16        # 테이블 x lift x 기준 yaw 스캔 (충돌 포함, 약 6분)
+python tools/scene_scan.py --check-config      # config 값으로 80개 경우 재평가 (충돌, 연속, 관절 여유)
+python tools/actuator_sag.py                   # 명령 대비 TCP/lift 오차 (gravcomp, 목표 TCP <= 2 mm, lift <= 1 mm)
+python tools/third_camera.py [--search]        # third 카메라 조건 검사 (큐브 폭, 영역/그리퍼 화면 안) / 후보 탐색
+python tools/measure_gripper.py                # 4 cm 파지 각, TCP, 손끝 높이
+python tools/grasp_clearance.py                # 파지 높이 손끝-테이블 간격, 패드-큐브 겹침
 python -m data.collect --num 100 --workers 4   # 자동 수집
 python -m data.validate data/episodes          # 데이터 검증
 python train.py --config configs/act.yaml
