@@ -302,6 +302,7 @@ info: {"success", "cube_pos", "target_pos", "step"}
   - `--save-video N`: 앞의 N개 에피소드 동영상
   - `--dump-obs N`: 정책 입력 배치 N개를 `.pt`로 저장 (팀원의 에너지 측정용 실제 입력)
 - [ ] 체크포인트 선택: 저장된 체크포인트들을 20 에피소드로 훑고, 최고 체크포인트를 50 에피소드로 확정
+- [ ] README의 결과 표와 진행 상황을 갱신한다 (`README.md` 2절, 6절)
 
 **완료 기준**
 - 평가 시드 50개에서 성공률 80% 이상. 못 미치면 원인 분석 후 조치 (데이터 200개로 증량, 학습량 증가, chunk/exec_horizon 조정 순).
@@ -320,5 +321,6 @@ info: {"success", "cube_pos", "target_pos", "step"}
   - 팀원 작업 규칙: `policy/spiking_act/`와 `energy/`만 수정, registry에 `spiking_*` 이름으로 등록, `reset()`에서 뉴런 상태 초기화, 타임스텝 T는 config로
   - 에너지 비교 규칙: ANN과 SNN을 **같은 추정기**로, `--dump-obs`로 뽑은 실제 관측값을 입력으로, 결과는 (forward 1회 에너지) × (에피소드당 forward 횟수)로 환산. 추정기 종류, 연산당 비용, T, 발화율을 함께 보고.
 - [ ] (선택) 공정한 비교를 위한 작은 ANN: hidden 256 / feedforward 1024 설정으로 한 번 더 학습해 성공률과 FLOPs 기록
+- [ ] README의 결과 표와 진행 상황을 갱신한다 (`README.md` 2절, 6절, 태그 `v1.0-act-baseline`)
 
 > 프롬프트: `PLAN.md의 Phase 6을 수행해. HANDOFF.md는 이 저장소를 처음 보는 팀원이 그것만 읽고 Spiking ACT 작업을 시작할 수 있게 써줘.`
