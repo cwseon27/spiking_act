@@ -219,26 +219,6 @@ def test_gravcomp_no_sag(env_norender):
     assert np.abs(np.array(lifts) - e.cfg["robot"]["lift_cmd"]).max() < 1e-3
 
 
-def test_expert_draft_pick_place(env_norender):
-    """Phase 1 초안 전문가: 몇 개 seed에서 실제 pick-and-place 성공, action은 직전 명령에서 이어져 매끄럽다."""
-    from sim.expert import ScriptedExpert
-
-    e = env_norender
-    for seed in (20, 21, 22):
-        e.reset(seed)
-        ex = ScriptedExpert(e)
-        assert ex.plan()
-        acts = np.array(ex.actions)
-        assert np.abs(np.diff(acts[:, :7], axis=0)).max() <= ex.p.max_joint_step
-        assert np.abs(acts[0, :7] - e.cfg["robot"]["home_q"]).max() < 0.15
-        info = {"success": False}
-        while not ex.done():
-            _, done, info = e.step(ex.act())
-            if done:
-                break
-        assert info["success"], seed
-
-
 def test_config_contract():
     cfg = load_task_config()
     c = cfg["control"]

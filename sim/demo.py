@@ -58,7 +58,7 @@ def save_images(out: Path, seed: int) -> None:
     imgs = [obs["images"]["wrist"], obs["images"]["third"]]
     for cam in ("wrist", "third"):
         iio.imwrite(out / f"reset_{cam}.png", obs["images"][cam])
-    ex = ScriptedExpert(env)
+    ex = ScriptedExpert(env, seed=seed)
     if not ex.plan():
         raise SystemExit("전문가 계획(IK) 실패")
     obs = run_until(env, ex, "approach", hold=20)
@@ -83,7 +83,7 @@ def save_video(path: Path, seed: int, episodes: int, scale: int = 2) -> None:
     for ep in range(episodes):
         s = seed + ep
         obs = env.reset(s)
-        ex = ScriptedExpert(env)
+        ex = ScriptedExpert(env, seed=s)
         if not ex.plan():
             print(f"seed {s}: 전문가 계획 실패, 건너뜀")
             continue

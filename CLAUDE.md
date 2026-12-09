@@ -85,6 +85,9 @@ ACT(Action Chunking with Transformers)로 학습하고, 일부 모듈을 SNN으�
     관절 오차 4e-4 rad 이하, lift는 명령값 ±0.04 mm. 따라서 **lift 명령 = 실제 = -0.171**.
   - 이동 중에는 관절 damping 때문에 명령 대비 지연이 있다 (스크립트 전문가 기준 하강/상승 약 12 mm, 빠른 이동 최대 약 5 cm).
   - IK는 lift 등 팔 이외는 실제 qpos, 팔 관절은 **직전 명령값**에서 warm start (`sim/expert.py`).
+- **손목 기구학**: j7 축은 수평이라 그리퍼 yaw를 혼자 돌리지 못한다. 파지 yaw가 기준(-60°)에서 멀면 (-15° ~ -25°)
+  j5와 j7이 서로 반대로 약 1.5~2 rad 도는 손목 재배치가 필요하다. 전문가는 approach/home을 관절 공간 보간 +
+  관절 최고 속도 1.0 rad/s로 처리한다 (Cartesian 직선이면 j5 변화가 경로 일부에 몰려 느려지거나 점프 판정에 걸림).
 - 도달 범위와 장면 수치 (바닥 기준, 충돌 포함, `tools/scene_scan.py`): 테이블 0.70~0.78 x lift 0~-0.15 스캔 결과
   **상판 z 0.72, 실제 lift -0.171 (스캔 당시 gravcomp 없이 명령 -0.15), 큐브/목표 영역 x 0.35~0.48, y -0.42~-0.18,
   기준 yaw -60°** 에서 큐브 영역 x 큐브 yaw ±45° 전체가 충돌 없이, home에서 같은 IK branch로 연속 도달하고, 관절 한계 여유
@@ -107,6 +110,9 @@ python tools/actuator_sag.py                   # 명령 대비 TCP/lift 오차 (
 python tools/third_camera.py [--search]        # third 카메라 조건 검사 (큐브 폭, 영역/그리퍼 화면 안) / 후보 탐색
 python tools/measure_gripper.py                # 4 cm 파지 각, TCP, 손끝 높이
 python tools/grasp_clearance.py                # 파지 높이 손끝-테이블 간격, 패드-큐브 겹침
+python tools/expert_eval.py rate --seeds 1000-1049   # 전문가 성공률, 실패 유형, 성공 시점, action 매끄러움
+python tools/expert_eval.py tolerance               # 파지 위치/yaw 오프셋별 성공률 (seed 2000~2049)
+python tools/expert_eval.py videos                  # 성공 3개 + 실패 영상 (out/expert_*.mp4)
 python -m data.collect --num 100 --workers 4   # 자동 수집
 python -m data.validate data/episodes          # 데이터 검증
 python train.py --config configs/act.yaml

@@ -59,7 +59,7 @@ Phase 0 환경 ─ Phase 1 장면/환경 ─ Phase 2 전문가 ─ Phase 3 수�
 - [x] 테이블: 상판 z ≈ 0.78 (config). 로봇 베이스/리프트와 충돌하지 않는 위치.
   → 상판 z **0.72** (스캔으로 확정, 아래 완료 기준 참고), x 0.25~0.85, y -0.65~0.35. home에서 테이블-로봇 geom 최소 거리 4.3 cm (다리-왼 앞바퀴, `mj_geomDistance`).
 - [x] 큐브: 한 변 4 cm, 질량 약 50 g, freejoint, 눈에 띄는 색(빨강). 마찰은 파지가 되는 값으로 조정.
-  → 4 cm, 50 g, 빨강, condim 4, 마찰 (1.0, 0.005, 0.0001). **파지가 되는지는 미검증** (Phase 2에서 실제 파지로 조정).
+  → 4 cm, 50 g, 빨강, condim 4, 마찰 (1.0, 0.005, 0.0001). → Phase 2에서 확인: 이 값 그대로 seed 1000개 파지·운반 실패 0.
 - [x] 목표 지점: 테이블 위 평평한 색 패치(초록, 충돌 없음, 반지름 4 cm 정도). → mocap body `target`, 원판 r 4 cm, contype 0.
 - [x] EE site `tcp_r`: `arm_r_link7` 좌표계 `(0, 0, -0.19)` 근방. 손가락 패드 중앙이 되도록 실제 형상으로 보정.
   → 안쪽 간격 4 cm 파지 상태(gripper 0.7645 rad, action 0.695)의 패드 안쪽 면 중앙 `(0, 0, -0.1994)` (`tools/measure_gripper.py`).
@@ -115,21 +115,50 @@ info: {"success", "cube_pos", "target_pos", "step"}
 ---
 
 ## Phase 2. IK와 스크립트 전문가 (`sim/ik.py`, `sim/expert.py`)
-> Phase 1에서 카메라/처짐 확인과 데모 영상용 초안을 만들어 둠: `sim/ik.py` (DLS + nullspace 기준 자세),
-> `sim/expert.py` `ScriptedExpert` (waypoint + smoothstep 보간, IK warm start = 직전 명령값, 난수 없음).
-> 아래 체크박스와 완료 기준(50 seed 90%, 동영상, 실패 유형)은 아직 검증하지 않았다.
-- [ ] IK: 오른팔 7 DoF만 사용하는 damped least squares. 위치 + 자세(그리퍼 수직 아래, yaw는 큐브 yaw에 맞춤) 오차. 관절 한계 클리핑. `mj_jac`으로 `tcp_r` 자코비안 계산. 실제 시뮬레이션 상태를 건드리지 않도록 별도 `MjData`에서 계산.
-- [ ] 전문가: Cartesian waypoint 상태 기계
+- [x] IK: 오른팔 7 DoF만 사용하는 damped least squares. 위치 + 자세(그리퍼 수직 아래, yaw는 큐브 yaw에 맞춤) 오차. 관절 한계 클리핑. `mj_jac`으로 `tcp_r` 자코비안 계산. 실제 시뮬레이션 상태를 건드리지 않도록 별도 `MjData`에서 계산.
+  → `sim/ik.py` `ArmIK` (`mj_jacSite`, damping 1e-4, nullspace 기준 자세 `ik.q_ref`, 별도 MjData). 파지 yaw = 큐브 yaw + k·90° 중 기준 yaw -60°에 가장 가까운 값.
+- [x] 전문가: Cartesian waypoint 상태 기계
   `home → 큐브 위(+10 cm) → 하강 → 닫기(대기) → 들어올리기 → 목표 위 → 하강 → 열기(대기) → 후퇴 → home`
   - waypoint 사이는 속도 제한을 둔 보간. 한 에피소드가 대략 150~250 step.
   - 매 제어 step마다 `action = [IK로 구한 관절 목표 7개, 그리퍼 명령]`을 반환. **기록되는 action은 측정값이 아니라 이 목표값**이다.
   - 다양성: waypoint 높이/속도/대기 시간에 작은 난수, 접근 중 xy에 ±5 mm 노이즈. (한 가지 궤적만 외우지 않도록)
-- [ ] 파지가 불안정할 때의 대응 순서: (1) 큐브/손가락 마찰과 `condim` 조정 → (2) 닫기 대기 시간, 그리퍼 명령값 조정 → (3) 손가락 끝에 box 패드 geom 추가.
+  → `sim/expert.py` `ScriptedExpert(env, seed=...)`. 계획은 reset 직후 한 번에 세우고 `act()`가 step마다 action을 낸다.
+    - 보간과 IK
+      - 구간은 smoothstep 보간이다. 최고 속도 제한: Cartesian 0.20 m/s(하강·상승 0.10), yaw 60°/s, **관절 1.0 rad/s**.
+      - approach와 home 복귀(자유 공간)는 끝 자세만 경로 추종 IK로 구하고, 명령은 관절 공간 보간이다.
+      - IK warm start는 직전 명령값에서 한다.
+    - 궤적 난수 (`sample_params`, `default_rng([seed, 0x5E7])`, 같은 seed면 같은 궤적)
+      - 속도 배율 0.9~1.1
+      - pre-grasp/들어올리기/후퇴 높이 8~12 cm
+      - 닫기 대기 1.0~1.3 s, 열기 대기 0.6~0.9 s
+      - 놓는 높이 +1~4 mm
+      - 큐브 위·목표 위 접근 waypoint xy ±5 mm. 최종 파지/놓는 위치에는 노이즈가 없다.
+    - 성공 시점: seed 1000~1049에서 147 / 180 / 210 step(최소/중앙/최대), seed 0~999에서 146 / 182 / 232.
+      계획 전체(home 복귀 포함)는 최대 305 step이지만 성공하면 에피소드가 끝난다.
+    - action 매끄러움 (seed 1000~1049): 연속 step 관절 변화 최대 0.0499 rad, 중앙 0.0098, 99% 0.0489.
+      구간 경계 앞뒤 최대 0.018로 튀지 않는다. 그리퍼 명령은 닫기/열기 시점에 한 step에 0↔1로 바뀐다.
+- [x] 파지가 불안정할 때의 대응 순서: (1) 큐브/손가락 마찰과 `condim` 조정 → (2) 닫기 대기 시간, 그리퍼 명령값 조정 → (3) 손가락 끝에 box 패드 geom 추가.
+  → 대응 불필요: Phase 1 값(마찰 1.0, condim 4, 닫기 명령 1.0)으로 seed 1000개 중 파지 실패·낙하 0.
 
 **완료 기준**
-- 무작위 시드 50개에서 전문가 성공률 90% 이상 (헤드리스).
-- 성공/실패 에피소드 각 1개 이상의 third-view 동영상을 `out/`에 저장.
-- 실패 원인(도달 불가, 미끄러짐 등)을 유형별로 세어 보고.
+- [x] 무작위 시드 50개에서 전문가 성공률 90% 이상 (헤드리스).
+  → `python tools/expert_eval.py rate` (seed 1000~1049): **50/50 = 100%**, 성공 판정 250 step 이내 (2026-12-09).
+    추가로 seed 0~999에서 1000/1000 성공했다.
+    - 첫 버전(Cartesian approach)은 seed 0~999에서 973/1000이었다. 실패는 IK 25(관절 속도 재시도 소진), 시간 초과 2였다.
+    - 원인은 파지 yaw가 -60°에서 먼 경우의 손목 재배치였다. approach/home을 관절 공간 보간으로 바꿔서 고쳤다.
+- [x] 성공/실패 에피소드 각 1개 이상의 third-view 동영상을 `out/`에 저장.
+  → 성공: `out/expert_success_seed{1000,1001,1002}.mp4`.
+    기본 전문가는 실패가 없어서, 실패 영상은 어긋난 파지에서 나온 것을 저장했다.
+    - `expert_fail_grasp_offset_world_p0_p30mm_seed2006.mp4`
+    - `expert_fail_drop_offset_world_m30_p0mm_seed2003.mp4`
+    - `expert_fail_place_offset_world_p0_p30mm_seed2007.mp4`
+    모두 wrist | third 영상이다.
+- [x] 실패 원인(도달 불가, 미끄러짐 등)을 유형별로 세어 보고.
+  → 유형은 ik / grasp / drop / place / timeout으로 나눠 세고, 기본 전문가는 모두 0이다.
+    파지 허용 오차 (seed 2000~2049, `tools/expert_eval.py tolerance`):
+    - world x/y ±5~±25 mm와 yaw ±10~±45°에서 100%.
+    - 그리퍼 좌표계로 보면 닫힘 수직 축은 ±25 mm까지 100%이고 ±30 mm에서 0%(파지 실패)다. 닫힘 축은 ±30 mm까지 100%다.
+    - 표는 `reports/20261209_1350_phase2_expert.md`에 있다.
 
 > 프롬프트: `PLAN.md의 Phase 2를 수행해. 성공률 90%를 못 넘으면 실패 유형을 분석해서 고치고, 고친 내용을 요약해줘.`
 

@@ -59,7 +59,7 @@ def episode_points(env, seeds) -> np.ndarray:
     pts = []
     for s in seeds:
         env.reset(s)
-        ex = ScriptedExpert(env)
+        ex = ScriptedExpert(env, seed=s)  # 궤적 난수 포함
         assert ex.plan(), s
         k = 0
         while not ex.done():
@@ -162,7 +162,7 @@ def check(cfg, seeds_pts, seeds_px, save=None):
         imgs = []
         for s in seeds_pts[:4]:
             env.reset(s)
-            ex = ScriptedExpert(env)
+            ex = ScriptedExpert(env, seed=s)
             ex.plan()
             row = [env.render("third")]
             while not ex.done():
