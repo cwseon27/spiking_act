@@ -1,0 +1,122 @@
+{
+  "selected_step": 30000,
+  "selected_sha256": "e647e19fa0b2e74865c66f41c19aaa43eb4fb5ff1fe4019a3d544c6d6fff9907",
+  "candidates": [
+    {
+      "ckpt": "runs/b_t4/encoder/step_005000.pt",
+      "step": 5000,
+      "sha256": "614b7f2e26e99848cc198ea2d5a294c98b67154fb99b39e7461eacac2ebead72",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 0.8,
+        "success_rate_ref_1p5cm": 0.65,
+        "num_success": 16,
+        "num_success_ref_1p5cm": 13,
+        "num_forward_mean": 11.05,
+        "num_forward_total": 221,
+        "steps_mean": 213.05,
+        "final_xy_dist_mean": 0.02988319266562185,
+        "final_xy_dist_median": 0.011495106918688502,
+        "forward_ms_mean": 24.580674020845272,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4/encoder/step_010000.pt",
+      "step": 10000,
+      "sha256": "0f7471b828bd86cdd5e8d146e15ab5e58ab51642a1aea86c336be84f800fd31a",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 0.95,
+        "success_rate_ref_1p5cm": 0.55,
+        "num_success": 19,
+        "num_success_ref_1p5cm": 11,
+        "num_forward_mean": 10.2,
+        "num_forward_total": 204,
+        "steps_mean": 191.65,
+        "final_xy_dist_mean": 0.012643934085508412,
+        "final_xy_dist_median": 0.011689579146580677,
+        "forward_ms_mean": 23.941859700081135,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4/encoder/step_015000.pt",
+      "step": 15000,
+      "sha256": "b1431b66935a9f377065d08d610814133dfb9a562f47ba49863f397eebe58681",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 0.95,
+        "success_rate_ref_1p5cm": 0.8,
+        "num_success": 19,
+        "num_success_ref_1p5cm": 16,
+        "num_forward_mean": 9.8,
+        "num_forward_total": 196,
+        "steps_mean": 187.45,
+        "final_xy_dist_mean": 0.018988929198782555,
+        "final_xy_dist_median": 0.009050315763222464,
+        "forward_ms_mean": 24.55308316314209,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4/encoder/step_020000.pt",
+      "step": 20000,
+      "sha256": "66ad843312df1303eea1d35b9a3da5e5b5fbf7979f681c151e6ba245c7dfbfba",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 0.95,
+        "success_rate_ref_1p5cm": 0.9,
+        "num_success": 19,
+        "num_success_ref_1p5cm": 18,
+        "num_forward_mean": 10.05,
+        "num_forward_total": 201,
+        "steps_mean": 192.35,
+        "final_xy_dist_mean": 0.018064067899980864,
+        "final_xy_dist_median": 0.009067446573198305,
+        "forward_ms_mean": 24.529206267396496,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4/encoder/step_025000.pt",
+      "step": 25000,
+      "sha256": "e9a1eb0e99af8e2d92f3dec276c280b08d470045e33ad4a102c843d19335cb1e",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 1.0,
+        "success_rate_ref_1p5cm": 0.7,
+        "num_success": 20,
+        "num_success_ref_1p5cm": 14,
+        "num_forward_mean": 10.2,
+        "num_forward_total": 204,
+        "steps_mean": 194.8,
+        "final_xy_dist_mean": 0.012642744216312932,
+        "final_xy_dist_median": 0.010581176210934923,
+        "forward_ms_mean": 24.380247607168926,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4/encoder/step_030000.pt",
+      "step": 30000,
+      "sha256": "e647e19fa0b2e74865c66f41c19aaa43eb4fb5ff1fe4019a3d544c6d6fff9907",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 1.0,
+        "success_rate_ref_1p5cm": 0.75,
+        "num_success": 20,
+        "num_success_ref_1p5cm": 15,
+        "num_forward_mean": 10.05,
+        "num_forward_total": 201,
+        "steps_mean": 190.95,
+        "final_xy_dist_mean": 0.009824274785971334,
+        "final_xy_dist_median": 0.007277649496411878,
+        "forward_ms_mean": 24.339152328045703,
+        "success_ref_tol": 0.015
+      }
+    }
+  ],
+  "rule": "dev success rate descending, final xy median ascending, step ascending",
+  "official_used_for_selection": false
+}

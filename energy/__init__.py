@@ -1,1 +1,1 @@
-"""추론 에너지 추정 (팀원 B 담당). Phase 0에서는 빈 패키지."""
+"""Inference operation counting and 45 nm arithmetic energy estimation."""
