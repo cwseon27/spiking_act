@@ -319,7 +319,22 @@ def test_eval_episode_smoke(te):
     assert len(dump.qpos) == 2 and dump.step == [0, 1 if te else 4]
     assert 0 <= r["final_xy_dist"] < 1
     assert r["failure_type"] == "grasp" and not r["lifted"]          # 13 step 동안 큐브를 들지 못함
-    assert ev.summarize([r], ecfg)["failure_counts"] == {"grasp": 1, "drop": 0, "place": 0, "timeout": 0}
+    sm = ev.summarize([r], ecfg)
+    assert sm["failure_counts"] == {"grasp": 1, "drop": 0, "place": 0, "timeout": 0}
+    assert r["region"] in ("hard", "easy") and sm[f"region_{r['region']}"]["episodes"] == 1
+
+
+def test_grasp_yaw_region():
+    """영역 정의: 파지 yaw(전문가와 같은 grasp_yaw)가 기준 -60°에서 35° 이상 = hard. dev seed 200009 (큐브 yaw -15.5°)는 hard."""
+    import eval as ev
+    from sim.env import PickPlaceEnv
+
+    env = PickPlaceEnv(render=False)
+    ecfg = ev.load_eval_config()
+    offs = {s: ev.grasp_yaw_offset_deg(env, s) for s in range(100000, 100100)}
+    assert all(0 <= o <= 45 + 1e-6 for o in offs.values())
+    assert sum(ev.region_of(o, ecfg) == "hard" for o in offs.values()) == 28     # 공식 100개 중 28개 (v1.0 보고서 4.2절)
+    assert ev.region_of(ev.grasp_yaw_offset_deg(env, 200009), ecfg) == "hard"
 
 
 def test_eval_seeds_are_disjoint_from_collection():
@@ -327,8 +342,8 @@ def test_eval_seeds_are_disjoint_from_collection():
 
     ecfg = ev.load_eval_config()
     seeds = ev.eval_seeds(ecfg)                       # 공식: 기본 100개
-    dev = ev.eval_seeds(ecfg, seed_set="dev")         # 체크포인트 선택용 20개
-    assert seeds == list(range(100000, 100100)) and dev == list(range(200000, 200020))
+    dev = ev.eval_seeds(ecfg, seed_set="dev")         # 체크포인트 선택용 100개 (v1.1, 앞 20개는 v1.0과 같다)
+    assert seeds == list(range(100000, 100100)) and dev == list(range(200000, 200100))
     assert ev.eval_seeds(ecfg, 50) == seeds[:50]      # 이전 공식 50개는 새 100개의 앞부분
     splits = json.loads((REPO / "data" / "splits.json").read_text())
     collect = set(splits["train"] + splits["val"])
@@ -349,3 +364,16 @@ def test_broken_snn_package_does_not_block_ann(tmp_path, monkeypatch):
     assert isinstance(build_policy(tiny_cfg()), Policy)
     with pytest.raises(KeyError, match="spikingjelly_not_installed_xyz"):
         build_policy(tiny_cfg(encoder="spiking_transformer"))
+
+
+def test_select_ckpt_rank_rule():
+    """v1.1 선택 규칙: 3 cm -> 1.5 cm -> xy 중앙값 -> 앞 step."""
+    sys.path.insert(0, str(REPO / "tools"))
+    from select_ckpt import rank_key
+
+    rows = [{"step": 10, "success_rate": 0.95, "success_rate_ref_1p5cm": 0.90, "final_xy_dist_median": 0.004},
+            {"step": 20, "success_rate": 0.97, "success_rate_ref_1p5cm": 0.80, "final_xy_dist_median": 0.009},
+            {"step": 30, "success_rate": 0.97, "success_rate_ref_1p5cm": 0.85, "final_xy_dist_median": 0.009},
+            {"step": 40, "success_rate": 0.97, "success_rate_ref_1p5cm": 0.85, "final_xy_dist_median": 0.007},
+            {"step": 50, "success_rate": 0.97, "success_rate_ref_1p5cm": 0.85, "final_xy_dist_median": 0.007}]
+    assert min(rows, key=rank_key)["step"] == 40

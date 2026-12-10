@@ -2,9 +2,11 @@
 
 python tools/select_ckpt.py runs/act_n200_s0 [--jobs 5] [--every 10000]
 
-- 각 체크포인트: `eval.py --seed-set dev` (dev 시드 200000~200019, 공식 시드는 쓰지 않음) -> <run>/eval_step_XXXXXX_dev/
-  이미 results.json이 있으면 다시 돌리지 않는다.
-- 선택 기준: dev 3 cm 성공률 최대 -> 동률이면 dev 최종 xy 거리 중앙값 최소 -> 그래도 같으면 앞 step.
+- 각 체크포인트: `eval.py --seed-set dev` (dev 시드 200000~200099 100개, 공식 시드는 쓰지 않음) -> <run>/eval_step_XXXXXX_dev/
+  이미 results.json이 있고 시드가 현재 dev 시드와 같으면 다시 돌리지 않는다. 시드가 다르면(예: v1.0의 dev 20개) 멈춘다:
+  옛 결과를 옮긴 뒤 다시 실행한다.
+- 선택 기준 (v1.1): dev 3 cm 성공률 최대 -> 1.5 cm 성공률 최대 -> 최종 xy 거리 중앙값 최소 -> 앞 step.
+  (v1.0은 3 cm -> xy 중앙값 -> 앞 step, dev 20개였다.)
 - 출력
     <run>/ckpt_selection.json   step별 dev 결과, val l1_infer, 선택된 step
     <run>/ckpt_selection.png    step별 dev 성공률 (3 cm, 1.5 cm)과 val l1_infer 곡선 (그림 2개, 같은 x축)
@@ -22,9 +24,18 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 
 
-def dev_eval(run: Path, ckpt: Path, policy: str) -> dict:
+RULE = "dev 3 cm 성공률 최대 -> 1.5 cm 성공률 최대 -> 최종 xy 거리 중앙값 최소 -> 앞 step"
+
+
+def rank_key(r: dict) -> tuple:
+    return (-r["success_rate"], -r["success_rate_ref_1p5cm"], r["final_xy_dist_median"], r["step"])
+
+
+def dev_eval(run: Path, ckpt: Path, policy: str, dev_seeds: list[int]) -> dict:
     out = run / f"eval_{ckpt.stem}_dev"
     res = out / "results.json"
+    if res.exists() and json.loads(res.read_text())["seeds"] != dev_seeds:
+        raise SystemExit(f"{res}: 현재 dev 시드와 다른 결과 (옛 규칙?). 폴더를 옮긴 뒤 다시 실행한다")
     if not res.exists():
         log = run / f"eval_{ckpt.stem}_dev.log"
         cmd = [sys.executable, str(REPO / "eval.py"), "--policy", policy, "--ckpt", str(ckpt), "--seed-set", "dev",
@@ -67,7 +78,7 @@ def plot(run: Path, sel: dict, val: list[dict], path: Path) -> None:
             label="1.5 cm (참고 기준)")
     ax.set_ylim(-3, 103)
     ax.set_ylabel("dev 성공률 (%)", color=ink)
-    ax.set_title(f"{run.name}: dev 시드 20개 성공률 (선택 step {sel['selected_step']:,})", color=ink, fontsize=11, loc="left")
+    ax.set_title(f"{run.name}: dev 시드 {len(sel['dev_seeds'])}개 성공률 (선택 step {sel['selected_step']:,})", color=ink, fontsize=11, loc="left")
     ax.legend(frameon=False, fontsize=9, loc="lower right", labelcolor=ink)
     i = steps.index(sel["selected_step"])
     ax.annotate(f"{s3[i]:.0f}%", (steps[i], s3[i]), textcoords="offset points", xytext=(0, 9), ha="center", fontsize=9,
@@ -107,8 +118,12 @@ def main():
     ckpts = sorted(p for p in run.glob("step_*.pt") if int(p.stem.split("_")[1]) % args.every == 0)
     if not ckpts:
         raise SystemExit(f"{run}에 step_*.pt가 없다")
+    sys.path.insert(0, str(REPO))
+    from eval import eval_seeds, load_eval_config
+
+    dev_seeds = eval_seeds(load_eval_config(), seed_set="dev")
     with ThreadPoolExecutor(args.jobs) as ex:
-        results = list(ex.map(lambda c: dev_eval(run, c, policy), ckpts))
+        results = list(ex.map(lambda c: dev_eval(run, c, policy, dev_seeds), ckpts))
     val = val_curve(run)
     val_at = {r["step"]: r["l1_infer"] for r in val}
     rows = []
@@ -118,9 +133,10 @@ def main():
         rows.append({"step": int(c.stem.split("_")[1]), "ckpt": c.name, "success_rate": s["success_rate"],
                      "success_rate_ref_1p5cm": s["success_rate_ref_1p5cm"],
                      "final_xy_dist_median": s["final_xy_dist_median"], "num_forward_mean": s["num_forward_mean"],
-                     "failure_counts": s.get("failure_counts"), "val_l1_infer": val_at.get(int(c.stem.split("_")[1]))})
-    best = min(rows, key=lambda r: (-r["success_rate"], r["final_xy_dist_median"], r["step"]))
-    sel = {"run": str(run), "rule": "dev 3 cm 성공률 최대 -> dev 최종 xy 거리 중앙값 최소 -> 앞 step",
+                     "failure_counts": s.get("failure_counts"), "region_hard": s.get("region_hard"),
+                     "region_easy": s.get("region_easy"), "val_l1_infer": val_at.get(int(c.stem.split("_")[1]))})
+    best = min(rows, key=rank_key)
+    sel = {"run": str(run), "rule": RULE,
            "dev_seeds": results[0]["seeds"], "selected_step": best["step"], "selected_ckpt": best["ckpt"],
            "checkpoints": rows}
     (run / "ckpt_selection.json").write_text(json.dumps(sel, indent=2, ensure_ascii=False))

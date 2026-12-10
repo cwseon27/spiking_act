@@ -120,7 +120,7 @@ python -m data.prepare                         # splits.json / dataset_stats.jso
 python -m data.dataset bench                   # DataLoader 초당 샘플 수
 python train.py --config configs/act.yaml [--num-episodes N] [--steps S] [--out runs/x]   # 과적합: --num-episodes 1 --steps 10000
 python eval.py --policy act --ckpt runs/x/step_070000.pt [--save-success 3] [--save-fail-per-type 1] [--dump-obs 200]  # 공식 100개 (최종 보고만)
-python eval.py --policy act --ckpt runs/x/step_010000.pt --seed-set dev   # dev 20개 (체크포인트 선택)
+python eval.py --policy act --ckpt runs/x/step_010000.pt --seed-set dev   # dev 100개 (체크포인트 선택)
 python tools/select_ckpt.py runs/x                 # step_*0000.pt 전부 dev 평가 -> ckpt_selection.{json,png}, selected.pt
 python tools/summarize_runs.py                     # 실행별 요약 표 (HANDOFF.md 13절)
 python eval.py --policy act --config configs/act.yaml --episodes 2   # 학습 안 된 정책으로 경로 확인

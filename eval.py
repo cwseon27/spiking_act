@@ -7,7 +7,9 @@ python eval.py --policy act --ckpt ... --seeds 0                        # 지정
 
 - 시드 (configs/eval.yaml의 seeds_file = configs/eval_seeds.json)
     --seed-set official (기본): "seeds" (100000~) 앞에서 --episodes개 (기본 official_episodes = 100). 최종 보고에만 쓴다.
-    --seed-set dev            : "dev_seeds" (200000~200019) 20개. 체크포인트 선택, 설정 결정용.
+    --seed-set dev            : "dev_seeds" (200000~200099) 100개. 체크포인트 선택, 설정 결정용.
+- 영역 (분석용): 파지 yaw = sim.ik.grasp_yaw(큐브 yaw, ik.yaw_ref_deg)가 기준 yaw에서 hard_region_deg(35°) 이상 떨어진
+  시드 = "hard" (손목 재배치가 큰 영역), 나머지 = "easy". 에피소드별 grasp_yaw_offset_deg / region, summary의 region_* 에 기록.
 - 실행: exec_horizon개 실행 후 재추론 (기본 20), temporal ensembling 꺼짐. 에피소드 시작마다 policy.reset().
 - 실패 유형 (FailureTracker, 큐브 궤적과 그리퍼 명령으로만 판정. 정책 종류와 무관)
     grasp    파지 실패: 큐브가 한 번도 들리지 않음 (그리퍼와 접촉한 채 바닥이 상판 + 3 cm 위로 올라간 적 없음)
@@ -137,6 +139,19 @@ class FailureTracker:
                 "final_contact": bool(env.cube_gripper_contact())}
 
 
+def grasp_yaw_offset_deg(env: PickPlaceEnv, seed: int) -> float:
+    """seed의 파지 yaw(전문가와 같은 sim.ik.grasp_yaw)가 기준 yaw에서 떨어진 각도 (0 ~ 45°). 정책 입력에 쓰지 않는다."""
+    from sim.ik import grasp_yaw
+
+    ref = np.deg2rad(float(env.cfg["ik"]["yaw_ref_deg"]))
+    gy = grasp_yaw(env.sample_task(seed)["cube_yaw"], ref)
+    return float(abs(np.rad2deg(gy - ref)))
+
+
+def region_of(offset_deg: float, ecfg: dict) -> str:
+    return "hard" if offset_deg >= float(ecfg.get("hard_region_deg", 35.0)) else "easy"
+
+
 def _frame(obs: dict, text: str) -> np.ndarray:
     from sim.demo import _label
 
@@ -189,7 +204,9 @@ def run_episode(env: PickPlaceEnv, policy: Policy, seed: int, ecfg: dict, frames
             frames.append(_frame(obs, f"seed {seed} step {step} fwd {n_fwd}"))
     xy = float(np.linalg.norm(info["cube_pos"][:2] - info["target_pos"][:2]))
     success = bool(info["success"])
+    off = grasp_yaw_offset_deg(env, seed)
     return {"seed": int(seed), "success": success, "success_ref": success and xy <= float(ecfg["success_ref_tol"]),
+            "grasp_yaw_offset_deg": off, "region": region_of(off, ecfg),
             "steps": int(step), "num_forward": int(n_fwd), "final_xy_dist": xy,
             "forward_ms_mean": 1000.0 * fwd_time / max(n_fwd, 1), **tracker.classify(success)}
 
@@ -207,7 +224,19 @@ def summarize(eps: list[dict], ecfg: dict) -> dict:
             "final_xy_dist_median": float(np.median(f("final_xy_dist"))),
             "forward_ms_mean": float(np.mean(f("forward_ms_mean"))),
             "failure_counts": {t: sum(e.get("failure_type") == t for e in eps) for t in FAILURE_TYPES},
+            **region_summary(eps),
             "success_ref_tol": float(ecfg["success_ref_tol"])}
+
+
+def region_summary(eps: list[dict]) -> dict:
+    """영역(hard / easy)별 에피소드 수, 3 cm / 1.5 cm 성공률."""
+    out = {}
+    for reg in ("hard", "easy"):
+        sub = [e for e in eps if e.get("region") == reg]
+        out[f"region_{reg}"] = {"episodes": len(sub),
+                                "success_rate": sum(e["success"] for e in sub) / len(sub) if sub else None,
+                                "success_rate_ref_1p5cm": sum(e["success_ref"] for e in sub) / len(sub) if sub else None}
+    return out
 
 
 def main():
@@ -215,7 +244,7 @@ def main():
     ap.add_argument("--policy", required=True, help="registry의 정책 이름 (체크포인트 config와 같아야 함)")
     ap.add_argument("--ckpt", default=None)
     ap.add_argument("--config", default=None, help="--ckpt가 없을 때 학습 안 된 정책을 만들 config")
-    ap.add_argument("--episodes", type=int, default=None, help="시드 집합 앞에서 N개 (기본: official 100, dev 20)")
+    ap.add_argument("--episodes", type=int, default=None, help="시드 집합 앞에서 N개 (기본: official 100, dev 100)")
     ap.add_argument("--seed-set", choices=list(SEED_SETS), default="official",
                     help="official: 공식 시드 (최종 보고용), dev: 체크포인트 선택용 시드")
     ap.add_argument("--seeds", default=None, help="쉼표로 구분한 시드 (비공식 평가). 지정하면 --episodes, --seed-set 무시")

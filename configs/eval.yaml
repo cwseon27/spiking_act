@@ -1,8 +1,9 @@
 # 평가 실행 방식 (CLAUDE.md 계약 6, PLAN.md Phase 5). ANN/SNN 공통: 정책 때문에 바꾸지 않는다.
-seeds_file: configs/eval_seeds.json   # "seeds": 공식 100000~100099, "dev_seeds": 체크포인트 선택용 200000~200019
+seeds_file: configs/eval_seeds.json   # "seeds": 공식 100000~100099, "dev_seeds": 체크포인트 선택용 200000~200099 (v1.1에서 20 -> 100개)
 official_episodes: 100                # 공식 평가 = seeds 앞 100개. 최종 보고에만 쓴다 (체크포인트 선택에 쓰지 않는다)
-# dev 평가 (--seed-set dev) = dev_seeds 20개 전부. 체크포인트 선택, 하이퍼파라미터 결정은 이것으로만 한다
+# dev 평가 (--seed-set dev) = dev_seeds 100개 전부. 체크포인트 선택, 하이퍼파라미터 결정은 이것으로만 한다
 exec_horizon: 20                      # chunk K개 중 앞의 20개를 실행한 뒤 다시 추론
 temporal_ensembling: false            # true면 매 step 추론하고 겹치는 chunk를 exp(-k*i) 가중 평균 (exec_horizon 무시)
 temporal_ensembling_k: 0.01
 success_ref_tol: 0.015                # 참고 기준: 공식 성공 + 종료 시점 큐브-목표 xy 거리 <= 1.5 cm
+hard_region_deg: 35                   # 영역별 성공률: 파지 yaw가 기준 yaw(task.yaml ik.yaw_ref_deg)에서 이 각도 이상 떨어지면 어려운 영역
