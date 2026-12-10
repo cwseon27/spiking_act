@@ -9,9 +9,15 @@ python eval.py --policy act --ckpt ... --seeds 0                        # 지정
     --seed-set official (기본): "seeds" (100000~) 앞에서 --episodes개 (기본 official_episodes = 100). 최종 보고에만 쓴다.
     --seed-set dev            : "dev_seeds" (200000~200019) 20개. 체크포인트 선택, 설정 결정용.
 - 실행: exec_horizon개 실행 후 재추론 (기본 20), temporal ensembling 꺼짐. 에피소드 시작마다 policy.reset().
+- 실패 유형 (FailureTracker, 큐브 궤적과 그리퍼 명령으로만 판정. 정책 종류와 무관)
+    grasp    파지 실패: 큐브가 한 번도 들리지 않음 (그리퍼와 접촉한 채 바닥이 상판 + 3 cm 위로 올라간 적 없음)
+    drop     운반 중 낙하: 마지막으로 큐브를 놓친 순간 그리퍼 명령이 닫힘 (미끄러져 빠짐)
+    place    놓은 위치 오차: 그리퍼를 열어 놓았는데 큐브가 목표에서 3 cm 이상 (또는 테이블 위에 바로 놓이지 않음)
+    timeout  시간 초과: 300 step 끝에 아직 쥐고 있거나, 목표 3 cm 안에 놓였지만 성공 판정(10 step 유지)이 나지 않음
 - 출력 (--out, 기본 <ckpt 폴더>/eval_<ckpt 이름>/, dev면 eval_<ckpt 이름>_dev/)
     results.json   summary (성공률 3 cm 공식 / 1.5 cm 참고, forward 횟수, 최종 xy 거리), 에피소드별 기록, 설정 전체
     video_*.mp4    --save-video N: 앞의 N개 에피소드 (wrist | third, 20 fps)
+                   --save-success N: 처음 성공한 N개, --save-fail-per-type N: 실패 유형마다 처음 N개
     obs_dump.pt    --dump-obs N: predict_chunk에 실제로 들어간 obs batch N개 (에피소드 순서대로, 팀원 에너지 측정 입력)
                    {"qpos" (N, 8) float32, "images" (N, 2, 3, 240, 320) uint8, "seed" (N,), "step" (N,), ...}
 """
@@ -74,6 +80,63 @@ class ObsDump:
                     "seed": torch.tensor(self.seed), "step": torch.tensor(self.step), **meta}, path)
 
 
+LIFT_MIN = 0.03        # 큐브 바닥이 상판보다 이만큼 위 + 그리퍼 접촉 = 들림 (tools/expert_eval.py와 같은 기준)
+RELEASE_STEPS = 3      # 들린 뒤 접촉이 이만큼 연속으로 없으면 놓친(놓은) 것으로 본다
+FAILURE_TYPES = ("grasp", "drop", "place", "timeout")
+
+
+class FailureTracker:
+    """매 step 큐브 높이, 그리퍼 접촉, 그리퍼 명령을 보고 실패 유형을 정한다 (분석용, 정책 입력에 쓰지 않음)."""
+
+    def __init__(self, env: PickPlaceEnv):
+        self.env = env
+        self.lifted, self.max_lift, self.held, self.no_contact = False, 0.0, False, 0
+        self.cmd_hist: list[float] = []
+        self.releases: list[dict] = []    # 들린 뒤 접촉을 잃은 순간들
+
+    def update(self, step: int, action: np.ndarray) -> None:
+        env = self.env
+        cp, tp = env.cube_pos(), env.target_pos()
+        h = float(cp[2] - env.table_top - env.cube_half)
+        c = env.cube_gripper_contact()
+        self.cmd_hist.append(float(action[7]))
+        self.max_lift = max(self.max_lift, h)
+        if c and h > LIFT_MIN:
+            self.lifted = self.held = True
+        if self.held:
+            self.no_contact = 0 if c else self.no_contact + 1
+            if self.no_contact >= RELEASE_STEPS:
+                k = step - RELEASE_STEPS + 1           # 접촉을 처음 잃은 step
+                cmd = float(np.mean(self.cmd_hist[max(0, k - RELEASE_STEPS):k]))
+                self.releases.append({"step": k, "gripper_cmd": cmd, "closed": cmd >= 0.5,
+                                      "xy_to_target": float(np.linalg.norm(cp[:2] - tp[:2]))})
+                self.held, self.no_contact = False, 0
+
+    def classify(self, success: bool) -> dict:
+        env = self.env
+        cp, tp = env.cube_pos(), env.target_pos()
+        xy = float(np.linalg.norm(cp[:2] - tp[:2]))
+        z_err = float(cp[2] - env.table_top - env.cube_half)
+        s = env.cfg["success"]
+        on_target = xy < s["xy_tol"] and abs(z_err) <= s["z_tol"]
+        if success:
+            ftype = None
+        elif not self.lifted:
+            ftype = "grasp"
+        elif self.held:                                   # 끝날 때까지 쥐고 있음 (놓지 못함)
+            ftype = "timeout"
+        elif self.releases[-1]["closed"]:
+            ftype = "drop"
+        elif on_target:
+            ftype = "timeout"
+        else:
+            ftype = "place"
+        return {"failure_type": ftype, "lifted": self.lifted, "max_lift": self.max_lift, "held_at_end": self.held,
+                "num_releases": len(self.releases), "last_release": self.releases[-1] if self.releases else None,
+                "final_cube_z_err": z_err, "final_gripper_state": float(env.get_state()[7]),
+                "final_contact": bool(env.cube_gripper_contact())}
+
+
 def _frame(obs: dict, text: str) -> np.ndarray:
     from sim.demo import _label
 
@@ -90,6 +153,7 @@ def run_episode(env: PickPlaceEnv, policy: Policy, seed: int, ecfg: dict, frames
         raise ValueError(f"exec_horizon {H}는 1 ~ chunk_size {K}")
     policy.reset()
     obs = env.reset(seed)
+    tracker = FailureTracker(env)
     n_fwd, fwd_time, queue, history = 0, 0.0, [], []
     dev = policy.device
     info, done, step = {"success": False}, False, 0
@@ -120,13 +184,14 @@ def run_episode(env: PickPlaceEnv, policy: Policy, seed: int, ecfg: dict, frames
         a = np.asarray(queue.pop(0), np.float32)
         obs, done, info = env.step(a)
         step += 1
+        tracker.update(step, a)
         if frames is not None:
             frames.append(_frame(obs, f"seed {seed} step {step} fwd {n_fwd}"))
     xy = float(np.linalg.norm(info["cube_pos"][:2] - info["target_pos"][:2]))
     success = bool(info["success"])
     return {"seed": int(seed), "success": success, "success_ref": success and xy <= float(ecfg["success_ref_tol"]),
             "steps": int(step), "num_forward": int(n_fwd), "final_xy_dist": xy,
-            "forward_ms_mean": 1000.0 * fwd_time / max(n_fwd, 1)}
+            "forward_ms_mean": 1000.0 * fwd_time / max(n_fwd, 1), **tracker.classify(success)}
 
 
 def summarize(eps: list[dict], ecfg: dict) -> dict:
@@ -141,6 +206,7 @@ def summarize(eps: list[dict], ecfg: dict) -> dict:
             "final_xy_dist_mean": float(np.mean(f("final_xy_dist"))),
             "final_xy_dist_median": float(np.median(f("final_xy_dist"))),
             "forward_ms_mean": float(np.mean(f("forward_ms_mean"))),
+            "failure_counts": {t: sum(e.get("failure_type") == t for e in eps) for t in FAILURE_TYPES},
             "success_ref_tol": float(ecfg["success_ref_tol"])}
 
 
@@ -154,7 +220,9 @@ def main():
                     help="official: 공식 시드 (최종 보고용), dev: 체크포인트 선택용 시드")
     ap.add_argument("--seeds", default=None, help="쉼표로 구분한 시드 (비공식 평가). 지정하면 --episodes, --seed-set 무시")
     ap.add_argument("--eval-config", default=EVAL_CFG)
-    ap.add_argument("--save-video", type=int, default=0)
+    ap.add_argument("--save-video", type=int, default=0, help="앞의 N개 에피소드 영상")
+    ap.add_argument("--save-success", type=int, default=0, help="처음 성공한 N개 에피소드 영상")
+    ap.add_argument("--save-fail-per-type", type=int, default=0, help="실패 유형(grasp/drop/place/timeout)마다 처음 N개 영상")
     ap.add_argument("--dump-obs", type=int, default=0)
     ap.add_argument("--out", default=None)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
@@ -183,17 +251,28 @@ def main():
     env = PickPlaceEnv(render=True)
     policy.predict_chunk(obs_to_batch(env.reset(seeds[0])))   # 워밍업 (CUDA 초기화 시간이 forward 시간에 섞이지 않게)
     dump = ObsDump(args.dump_obs) if args.dump_obs > 0 else None
-    eps = []
+    eps, n_succ_vid, n_fail_vid = [], 0, {t: 0 for t in FAILURE_TYPES}
     for i, seed in enumerate(seeds):
-        frames = [] if i < args.save_video else None
+        want = (i < args.save_video or n_succ_vid < args.save_success
+                or any(n < args.save_fail_per_type for n in n_fail_vid.values()))
+        frames = [] if want else None
         r = run_episode(env, policy, seed, ecfg, frames, dump)
         eps.append(r)
-        print(f"[{i + 1}/{len(seeds)}] seed {seed}: {'성공' if r['success'] else '실패'} steps {r['steps']} "
+        ft = r["failure_type"]
+        print(f"[{i + 1}/{len(seeds)}] seed {seed}: {'성공' if r['success'] else '실패 (' + ft + ')'} steps {r['steps']} "
               f"forward {r['num_forward']} xy {r['final_xy_dist'] * 100:.2f} cm ({r['forward_ms_mean']:.1f} ms/forward)")
-        if frames is not None:
+        save = frames is not None and (i < args.save_video
+                                       or (r["success"] and n_succ_vid < args.save_success)
+                                       or (ft is not None and n_fail_vid[ft] < args.save_fail_per_type))
+        if r["success"] and save and n_succ_vid < args.save_success:
+            n_succ_vid += 1
+        if ft is not None and save and n_fail_vid[ft] < args.save_fail_per_type:
+            n_fail_vid[ft] += 1
+        if save:
             import imageio.v3 as iio
 
-            iio.imwrite(out / f"video_seed{seed}_{'success' if r['success'] else 'fail'}.mp4", np.stack(frames),
+            tag = "success" if r["success"] else f"fail_{ft}"
+            iio.imwrite(out / f"video_seed{seed}_{tag}.mp4", np.stack(frames),
                         fps=int(env.cfg["control"]["control_hz"]), codec="libx264")
     env.close()
 
@@ -208,7 +287,7 @@ def main():
         dump.save(out / "obs_dump.pt", {"policy": args.policy, "ckpt": args.ckpt, "interface_version": interface_version(),
                                         "note": "eval.py --dump-obs: predict_chunk 입력 (obs_to_batch 형식, B=1씩 쌓음)"})
     print(f"성공률 {summary['success_rate'] * 100:.1f}% (3 cm), {summary['success_rate_ref_1p5cm'] * 100:.1f}% (1.5 cm), "
-          f"에피소드당 forward {summary['num_forward_mean']:.1f}회 -> {out / 'results.json'}")
+          f"에피소드당 forward {summary['num_forward_mean']:.1f}회, 실패 {summary['failure_counts']} -> {out / 'results.json'}")
 
 
 if __name__ == "__main__":

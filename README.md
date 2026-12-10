@@ -32,14 +32,14 @@
 | 2 | IK와 스크립트 전문가 | ✅ 완료 |
 | 3 | 자동 데이터 수집 (220 에피소드) | ✅ 완료 |
 | 4-1 | ACT 뼈대, registry, 교체 가능성 검증, 인계 준비 | ✅ 완료 (`v0.1-interface`) |
-| 4-2 | ANN ACT 전체 학습 | ⏳ 과적합 테스트만 완료, 전체 학습 [예정] |
-| 5 | 평가 (50 시드, 성공률 80% 목표) | ⏳ `eval.py` 구현 완료, 학습된 정책 평가 [예정] |
-| 6 | 인계 정리, 작은 ANN | [예정] (`v1.0-act-baseline`) |
+| 4-2 | ANN ACT 전체 학습 (100k step, 6개 실행) | ✅ 완료 |
+| 5 | 평가 (공식 100 시드, dev 20 시드로 체크포인트 선택, 성공률 80% 목표) | ✅ 완료 (seed 0 99%) |
+| 6 | 인계 정리, 작은 ANN | ✅ 완료 (`v1.0-act-baseline`) |
 | B | Spiking ACT, 에너지 추정 (`policy/spiking_act/`, `energy/`) | [예정] |
 
 - **태그:**
   - `v0.1-interface` (2026-12-09): 팀원 인계 1차. 데이터와 인터페이스 뼈대가 들어 있다.
-  - `v1.0-act-baseline`: [예정]. ANN 체크포인트와 평가 결과를 담는다.
+  - `v1.0-act-baseline` (2026-12-10): ANN 학습/평가 결과. 체크포인트와 `obs_dump.pt`는 인계 파일로 따로 전달한다 ([HANDOFF.md 14절](HANDOFF.md#14-인계-파일-a--b)).
 - **담당**
   - A: 시뮬레이션 환경, 데이터, ANN ACT, 평가
   - B: Spiking ACT, 에너지 추정
@@ -204,14 +204,16 @@ yaw 오프셋은 ±45°까지 100%다. 출처: [Phase 2 보고서](reports/20261
 - ANN과 SNN에 같은 추정기와 같은 실제 관측 입력(`eval.py --dump-obs`)을 쓰는 규칙은 [HANDOFF.md 10절](HANDOFF.md#10-에너지-비교-규칙)에 있다.
 
 ## 6. 결과 (Phase 4-2 이후)
-**[예정]** 아직 학습과 평가를 하지 않았다. 공식 평가는 시드 100000~100099 (100개), 체크포인트 선택은 dev 시드 200000~200019 (20개), `exec_horizon` 20으로 한다.
+**[측정]** 공식 평가 시드 100000~100099 (100개), `exec_horizon` 20. 체크포인트는 dev 시드 200000~200019 (20개)로 골랐다.
+에너지는 **[추정]** 4.6 pJ/MAC × GMAC × forward 횟수 (5절). 실행별 상세와 재현 명령은 [HANDOFF.md 13절](HANDOFF.md#13-ann-act-결과-v10-act-baseline-2026-12-10).
 
 | 모델 | 3 cm 성공률 | 1.5 cm 성공률 | xy 거리 중앙값 | forward/에피소드 | GMAC/forward | 추정 에너지/에피소드 |
 |---|---|---|---|---|---|---|
-| ANN ACT (200 ep, seed 3개) | [예정] | [예정] | [예정] | [예정] | [예정] | [예정] |
-| ANN ACT (50 ep) | [예정] | [예정] | [예정] | [예정] | [예정] | [예정] |
-| ANN ACT (100 ep) | [예정] | [예정] | [예정] | [예정] | [예정] | [예정] |
-| 작은 ANN ACT | [예정] | [예정] | [예정] | [예정] | [예정] | [예정] |
+| ANN ACT (200 ep, seed 3개 평균 [최소, 최대]) | 96.3% [92, 99] | 83.7% [70, 92] | 8.3 mm [6.2, 12.1] | 9.96 [9.69, 10.23] | 8.875 | 407 mJ [396, 418] |
+| ANN ACT (200 ep, seed 0, 대표) | 99% | 89% | 6.5 mm | 9.96 | 8.875 | 407 mJ |
+| ANN ACT (50 ep) | 78% | 50% | 15.5 mm | 11.34 | 8.875 | 463 mJ |
+| ANN ACT (100 ep) | 97% | 82% | 8.9 mm | 10.36 | 8.875 | 423 mJ |
+| 작은 ANN ACT (D 256, ff 1024) | 98% | 90% | 6.1 mm | 9.72 | 6.282 | 281 mJ |
 | Spiking ACT (encoder) | [예정] | [예정] | [예정] | [예정] | [예정] | [예정] |
 | Spiking ACT (encoder + backbone) | [예정] | [예정] | [예정] | [예정] | [예정] | [예정] |
 
@@ -234,8 +236,9 @@ uv run python -m data.validate data/episodes         # "validate 통과"
 uv run python train.py --config configs/act.yaml --num-episodes 1 --steps 10000 --out runs/overfit_ep1   # 과적합 테스트
 uv run python eval.py --policy act --ckpt runs/overfit_ep1/last.pt --seeds 0 --save-video 1
 uv run python eval.py --policy act --config configs/act.yaml --episodes 2     # 학습 안 된 정책으로 평가 경로 확인
-uv run python train.py --config configs/act.yaml                              # 전체 학습 (30k step)
-uv run python eval.py --policy act --ckpt runs/act_n200/best.pt --episodes 50 --save-video 3 --dump-obs 64
+uv run python train.py --config configs/act.yaml --steps 100000 --ckpt-every 10000 --seed 0 --out runs/act_n200_s0   # 본 학습
+uv run python tools/select_ckpt.py runs/act_n200_s0                          # dev 20개로 체크포인트 선택
+uv run python eval.py --policy act --ckpt runs/act_n200_s0/step_070000.pt --out runs/act_n200_s0/eval_official --save-success 3 --save-fail-per-type 1 --dump-obs 200   # 공식 100개
 uv run python tools/profile_modules.py                                        # 모듈별 파라미터 / MAC
 ```
 - 데이터는 다시 수집하지 말고 압축 파일을 받는다. 다른 기계에서의 수집 재현성을 검증하지 않았고, 비교 실험은 같은 데이터 파일을 써야 한다.
@@ -256,7 +259,8 @@ spiking_act/
 │   ├── task.yaml                 # [공유] 과제/환경 설정 (계약)
 │   ├── eval.yaml                 # [공유] 평가 실행 방식 (계약 6)
 │   ├── eval_seeds.json           # [공유] 공식 평가 시드 100000~100099, dev 200000~200019
-│   └── act.yaml                  # [A] ANN ACT 하이퍼파라미터
+│   ├── act.yaml                  # [A] ANN ACT 하이퍼파라미터
+│   └── act_small.yaml            # [A] 작은 ANN (hidden 256, ff 1024)
 ├── sim/                          # [공유] 장면, 환경, IK, 스크립트 전문가
 │   ├── env.py                    # PickPlaceEnv (reset/step/is_success)
 │   ├── expert.py                 # 스크립트 전문가 (데이터 생성)

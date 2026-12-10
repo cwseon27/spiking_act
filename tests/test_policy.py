@@ -318,6 +318,8 @@ def test_eval_episode_smoke(te):
     assert len(frames) == 14 and frames[0].shape == (H, 2 * W, 3)
     assert len(dump.qpos) == 2 and dump.step == [0, 1 if te else 4]
     assert 0 <= r["final_xy_dist"] < 1
+    assert r["failure_type"] == "grasp" and not r["lifted"]          # 13 step 동안 큐브를 들지 못함
+    assert ev.summarize([r], ecfg)["failure_counts"] == {"grasp": 1, "drop": 0, "place": 0, "timeout": 0}
 
 
 def test_eval_seeds_are_disjoint_from_collection():

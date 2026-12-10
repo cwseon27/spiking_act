@@ -1,4 +1,4 @@
-# HANDOFF: Spiking ACT 작업 시작 안내 (`v0.1-interface`)
+# HANDOFF: Spiking ACT 작업 시작 안내 (`v1.0-act-baseline`)
 
 이 문서는 저장소를 처음 받는 팀원 B를 위한 것이다. 이 문서만 읽고 Spiking ACT 작업을 시작할 수 있게 썼다.
 배경과 전체 계획은 `CLAUDE.md`(인터페이스 계약)와 `PLAN.md`(단계별 계획)에 있다.
@@ -8,10 +8,12 @@
 - B는 ACT의 일부 모듈을 SNN으로 바꾼 Spiking ACT를 만든다.
 - 두 정책을 **같은 평가(성공률)와 같은 에너지 추정기**로 비교한다.
 
-**지금 상태 (v0.1-interface, 2026-12-09)**
-- 있는 것: 데이터 220 에피소드, ACT 구현, `train.py`, `eval.py`, 모듈별 연산량 표, 과적합 테스트 통과.
-- 없는 것: ACT 전체 학습과 평가 결과. 이것은 A가 Phase 4-2와 5에서 하고 `v1.0-act-baseline`으로 넘긴다.
-- B는 ANN 결과를 기다리지 않고 지금 시작하면 된다.
+**지금 상태 (v1.0-act-baseline, 2026-12-10)**
+- 있는 것: 데이터 220 에피소드, ACT 구현, `train.py`, `eval.py`, 모듈별 연산량 표, **학습된 ANN ACT와 공식 평가 결과**.
+- ANN 기준선 (공식 시드 100개): 본 학습 seed 0 **3 cm 99% / 1.5 cm 89%**, seed 3개 평균 3 cm 96.3% [92, 99].
+  forward 1회 8.875 GMAC, 에피소드당 forward 9.96회 → 추정 407 mJ/에피소드 (13절).
+- 팀원에게 줄 파일: 대표 체크포인트, `obs_dump.pt` (에너지 측정 입력 200개), `results.json` (14절).
+- (`v0.1-interface`에서 바뀐 것: 공식 평가 100개 + dev 시드 (1절), 실패 유형 분류와 영상 옵션 (9절), 13~14절 추가.)
 
 ---
 
@@ -192,6 +194,22 @@ B = batch, D = hidden_dim (512), K = chunk_size (40), 이미지 토큰 N = 2 카
 - **cvae_encoder는 학습 때만 쓰인다.** 추론에서는 z = 0이고 이 모듈은 불리지 않는다 (`profile_modules.py`가 확인).
   - 그래서 **추론 에너지에 포함하지 않는다.** SNN에서 이 모듈을 바꿀 필요도 없다.
 - 측정값: RTX 5090에서 B = 1 forward 약 3 ms (eval 로그의 `forward_ms_mean`). 에너지 추정의 근거로 쓰지는 않는다.
+  - 공식 평가 results.json의 `forward_ms_mean` 6~7 ms는 평가 6개를 동시에 돌린 값이라 단독 측정보다 크다.
+
+**작은 ANN** (`configs/act_small.yaml`: hidden 256, feedforward 1024, 나머지 동일. `tools/profile_modules.py --ckpt runs/act_small_n200_s0/step_100000.pt`)
+
+| 모듈 | 파라미터 (M) | MAC (G) | 비율 | conv | linear | attn matmul | 활성화 원소 수 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| backbone | 11.298 | 5.6566 | 90.0% | 5.6566 | 0 | 0 | 7,086,080 |
+| encoder | 3.159 | 0.5634 | 9.0% | 0 | 0.5096 | 0.0537 | 663,552 |
+| decoder | 1.054 | 0.0621 | 1.0% | 0 | 0.0579 | 0.0041 | 40,960 |
+| head | 0.002 | 0.0001 | 0.0% | 0 | 0.0001 | 0 | 0 |
+| glue | 0.022 | 0.0000 | 0.0% | 0 | 0.0000 | 0 | 0 |
+| **추론 합계** | **15.535** | **6.2821** | 100% | 5.6566 | 0.5676 | 0.0579 | 7,790,592 |
+| cvae_encoder (학습 전용) | 3.180 | 0.1358 | - | 0 | 0.1322 | 0.0036 | 172,032 |
+
+- transformer 쪽 MAC은 3.20 → 0.63 G로 1/5이 됐지만, backbone(ResNet18, 1×1 conv만 512 → 256)은 거의 그대로라 전체는 8.88 → 6.28 G (71%)다.
+- 성공률은 기본과 같은 수준이다 (13절, 3 cm 98%). 즉 이 과제에서 transformer 폭은 성능의 병목이 아니고, **연산은 backbone이 지배한다**.
 
 ## 8. Spiking ACT 작업 시작
 
@@ -363,7 +381,7 @@ python eval.py --policy act --ckpt ... --seeds 0,1                     # 지정 
 | 파일 | 내용 |
 |---|---|
 | `results.json` | 아래 항목 |
-| `video_seed<seed>_<success\|fail>.mp4` | `--save-video N`: 앞의 N개 에피소드. wrist \| third, 20 fps |
+| `video_seed<seed>_<success\|fail_유형>.mp4` | wrist \| third, 20 fps. `--save-video N`: 앞의 N개 에피소드, `--save-success N`: 처음 성공한 N개, `--save-fail-per-type N`: 실패 유형마다 처음 N개 |
 | `obs_dump.pt` | `--dump-obs N`: `predict_chunk`에 실제로 들어간 obs batch 앞에서 N개 (에피소드 순서) |
 
 - `results.json`
@@ -371,18 +389,40 @@ python eval.py --policy act --ckpt ... --seeds 0,1                     # 지정 
     - `success_rate`: 3 cm 기준. 공식 성공률이고 env 성공 판정과 같다
     - `success_rate_ref_1p5cm`: 공식 성공이면서 종료 시점 큐브-목표 xy 거리 ≤ 1.5 cm
     - `num_forward_mean`, `num_forward_total`, `steps_mean`, `final_xy_dist_mean/median`, `forward_ms_mean`
-  - `episodes[]`: `seed`, `success`, `success_ref`, `steps`, `num_forward`, `final_xy_dist` (m), `forward_ms_mean`
+    - `failure_counts`: 실패 유형별 개수 (아래)
+  - `episodes[]`: `seed`, `success`, `success_ref`, `steps`, `num_forward`, `final_xy_dist` (m), `forward_ms_mean`,
+    `failure_type` (성공이면 null), 진단값 `lifted`, `max_lift`, `held_at_end`, `num_releases`, `last_release`,
+    `final_cube_z_err`, `final_gripper_state`, `final_contact`
   - 설정 전체: `eval`, `config`, `interface_version`, `ckpt`, `ckpt_step`
 - `obs_dump.pt` 형식: `{"qpos": (N, 8) float32, "images": (N, 2, 3, 240, 320) uint8, "seed": (N,), "step": (N,), "policy", "ckpt", "interface_version", "note"}`.
   - `obs_to_batch` 형식 그대로다. 그래서 `policy.predict_chunk({"qpos": d["qpos"][i:j], "images": d["images"][i:j]})`로 바로 넣을 수 있다.
 - 학습 안 된 정책 2 에피소드 확인 (2026-12-09): 두 에피소드 모두 300 step 실패, forward 15회. results.json, 동영상 2개, obs_dump.pt(20개)가 저장됐다.
+- **실패 유형** (`eval.FailureTracker`, 큐브 위치/그리퍼 접촉/그리퍼 명령만으로 판정해서 정책 종류와 무관하다)
+
+| 유형 | 판정 |
+|---|---|
+| `grasp` (파지 실패) | 큐브가 한 번도 들리지 않았다 (그리퍼와 접촉한 채 큐브 바닥이 상판 + 3 cm 위로 올라간 적 없음) |
+| `drop` (운반 중 낙하) | 마지막으로 큐브와 접촉을 잃은(3 step 연속) 순간 그리퍼 명령이 닫힘(≥ 0.5)이었다 |
+| `place` (놓은 위치 오차) | 그리퍼를 열어 놓았는데 큐브가 목표에서 3 cm 이상이거나 테이블 위에 바로 놓이지 않았다 |
+| `timeout` (시간 초과) | 300 step 끝에 아직 쥐고 있거나, 3 cm 안에 놓였지만 성공 판정(10 step 유지)이 나지 않았다 |
+
+  - Phase 2 전문가의 구간 기반 분류(`tools/expert_eval.py`)와 같은 에피소드(오프셋 파지 실패 12개: grasp 9, drop 1, place 2)에서 12/12 일치했다.
+    `timeout`은 실제 정책 롤아웃(dev seed 200019, 끝까지 쥐고 있음)에서만 확인했다.
+
+### tools/select_ckpt.py, tools/summarize_runs.py
+```bash
+python tools/select_ckpt.py runs/act_n200_s0 [--jobs 5]   # step_*0000.pt를 dev 20개로 평가 -> ckpt_selection.json/.png, selected.pt
+python tools/summarize_runs.py                            # 13절 표 (실행별 eval_official/results.json + 선택된 체크포인트 MAC)
+```
+- 선택 규칙: dev 3 cm 성공률 최대 → dev 최종 xy 거리 중앙값 최소 → 앞 step. 이미 있는 dev 결과는 다시 돌리지 않는다.
+- SNN도 같은 절차로 고른다: dev로 선택 → 선택된 체크포인트 하나만 공식 100개.
 
 ## 10. 에너지 비교 규칙
 1. **같은 추정기**로 ANN과 SNN을 잰다. 연산당 비용(예: MAC, AC의 pJ)과 공정 가정을 양쪽에 똑같이 쓴다.
    - 원소 연산(정규화, softmax, 활성화)을 셀지도 양쪽에 똑같이 정한다.
    - `tools/profile_modules.py`는 conv/linear/matmul만 센다.
 2. **입력은 `eval.py --dump-obs`로 뽑은 실제 관측**을 쓴다.
-   - ANN과 SNN에 **같은 `obs_dump.pt` 파일**을 넣는다 (예: ANN 최종 체크포인트 평가에서 뽑은 것).
+   - ANN과 SNN에 **같은 `obs_dump.pt` 파일**을 넣는다: 14절의 `obs_dump.pt` (ANN 대표 체크포인트 공식 평가에서 뽑은 200개).
    - SNN의 발화율은 입력에 따라 달라지므로 무작위 입력을 쓰지 않는다.
 3. 에피소드당 에너지 = (forward 1회 에너지, dump 전체 평균) × (그 정책의 `results.json` `summary.num_forward_mean`).
    - 실행 방식(`exec_horizon` 20)이 같으므로 forward 횟수 차이는 에피소드 길이(성공 시 조기 종료) 차이에서만 나온다.
@@ -420,6 +460,94 @@ python eval.py --policy act --ckpt ... --seeds 0,1                     # 지정 
 | `energy/` | 에너지 추정 | **B** |
 | `train.py`, `eval.py` | 학습, 평가 (정책 종류 무관) | A |
 | `configs/task.yaml`, `configs/eval.yaml`, `configs/eval_seeds.json` | 과제, 평가 방식 (공유 계약) | 상의 후 |
-| `configs/act.yaml` | ANN ACT 설정 | A |
+| `configs/act.yaml`, `configs/act_small.yaml` | ANN ACT 설정 (기본 / 작은 ANN) | A |
 | `tools/profile_modules.py` | 모듈별 파라미터/MAC/활성화 수 | A |
+| `tools/select_ckpt.py`, `tools/summarize_runs.py` | dev 체크포인트 선택, 실행별 요약 표 | A |
 | `tests/` | `pytest -q` | 각자 |
+
+## 13. ANN ACT 결과 (`v1.0-act-baseline`, 2026-12-10)
+공식 평가 = 공식 시드 100000~100099 (100개), `exec_horizon` 20, temporal ensembling 꺼짐.
+체크포인트는 실행마다 10k 간격 10개를 **dev 시드 20개**로 평가해 골랐다 (9절 선택 규칙). 공식 시드는 고른 체크포인트 하나에만 썼다.
+추정 에너지/에피소드 = 4.6 pJ/MAC × (GMAC/forward) × (에피소드당 forward 횟수). conv/linear/attention matmul만 센 이론값이다 (10절).
+
+| 실행 | 선택 step | 3 cm | 1.5 cm | xy 거리 중앙값 (mm) | forward/에피소드 | GMAC/forward | 추정 에너지 (mJ/에피소드) | 실패 파지/낙하/위치/시간 |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| ANN ACT 200 ep, seed 0 (**대표**) | 70k | 99% | 89% | 6.5 | 9.96 | 8.875 | 407 | 1/0/0/0 |
+| ANN ACT 200 ep, seed 1 | 80k | 98% | 92% | 6.2 | 9.69 | 8.875 | 396 | 2/0/0/0 |
+| ANN ACT 200 ep, seed 2 | 10k | 92% | 70% | 12.1 | 10.23 | 8.875 | 418 | 7/0/1/0 |
+| **ANN ACT 200 ep, seed 3개 평균 [최소, 최대]** | - | **96.3%** [92, 99] | 83.7% [70, 92] | 8.3 [6.2, 12.1] | 9.96 [9.69, 10.23] | 8.875 | 407 [396, 418] | - |
+| ANN ACT 50 ep, seed 0 | 30k | 78% | 50% | 15.5 | 11.34 | 8.875 | 463 | 16/0/6/0 |
+| ANN ACT 100 ep, seed 0 | 80k | 97% | 82% | 8.9 | 10.36 | 8.875 | 423 | 3/0/0/0 |
+| 작은 ANN ACT (D 256, ff 1024) 200 ep, seed 0 | 100k | 98% | 90% | 6.1 | 9.72 | 6.282 | 281 | 0/0/2/0 |
+
+읽는 법
+- 3 cm는 공식 성공률이고, 1.5 cm는 공식 성공 + 최종 xy ≤ 1.5 cm인 참고값이다. 전문가 데이터의 최종 거리는 중앙 1.6 mm, 최대 3.2 mm다.
+- forward 횟수는 성공하면 에피소드가 끝나서 줄어든다 (실패 에피소드는 300 step = 15회). 그래서 에너지는 성공률과도 엮여 있다.
+- **seed 2는 dev 20개가 포화돼서 10k 체크포인트가 뽑혔다** (dev 100%). 규칙대로 공식 결과를 보고 다시 고르지 않았다.
+  dev 시드 200009 하나가 60개 dev 평가 실패의 34회(대부분 파지 실패)를 차지해서, 선택이 사실상 이 시드 하나에 좌우된다.
+- 파지 실패는 **큐브 yaw -25° ~ -7°** (파지 yaw가 기준 -60°에서 35° 이상 떨어져 손목 재배치가 큰 경우)에 몰린다.
+  200 ep 3개 실행의 파지 실패 10개는 모두 이 영역이다 (공식 시드의 28%). 손가락이 큐브 옆에서 닫히고, 다시 잡지 않고 빈 그리퍼로 목표까지 간다.
+- SNN 결과도 같은 표 형식(같은 공식 시드, dev 선택, 같은 에너지 단가)으로 보고하면 바로 비교된다.
+
+재현 명령 (uv 기준, `uv run` 생략. 데이터는 3절의 압축 파일을 쓴다)
+```bash
+# 데이터 (참고: 재수집 대신 압축 파일 사용을 권장, 3절)
+MUJOCO_GL=egl python -m data.collect --num 220 --workers 8
+python -m data.validate data/episodes
+
+# 학습: act.yaml 그대로 + CLI로 100k step, 10k마다 체크포인트 (실행당 RTX 5090에서 약 30분, 2개 동시면 약 55분)
+python train.py --config configs/act.yaml --num-episodes 200 --steps 100000 --ckpt-every 10000 --seed 0 --out runs/act_n200_s0
+python train.py --config configs/act.yaml --num-episodes 200 --steps 100000 --ckpt-every 10000 --seed 1 --out runs/act_n200_s1
+python train.py --config configs/act.yaml --num-episodes 200 --steps 100000 --ckpt-every 10000 --seed 2 --out runs/act_n200_s2
+python train.py --config configs/act.yaml --num-episodes 50  --steps 100000 --ckpt-every 10000 --seed 0 --out runs/act_n50_s0
+python train.py --config configs/act.yaml --num-episodes 100 --steps 100000 --ckpt-every 10000 --seed 0 --out runs/act_n100_s0
+python train.py --config configs/act_small.yaml --num-episodes 200 --steps 100000 --ckpt-every 10000 --seed 0 --out runs/act_small_n200_s0
+
+# 체크포인트 선택 (dev 20개) -> runs/<실행>/ckpt_selection.{json,png}, selected.pt
+python tools/select_ckpt.py runs/act_n200_s0
+
+# 공식 평가 (선택된 step 파일을 직접 지정. 대표 실행만 --dump-obs 200)
+python eval.py --policy act --ckpt runs/act_n200_s0/step_070000.pt --out runs/act_n200_s0/eval_official \
+    --save-success 3 --save-fail-per-type 1 --dump-obs 200
+
+# 연산량, 요약 표
+python tools/profile_modules.py --ckpt runs/act_small_n200_s0/step_100000.pt
+python tools/summarize_runs.py
+```
+- 학습은 GPU 비결정성 때문에 같은 seed로 다시 돌려도 수치가 조금 다를 수 있다 (재현성은 확인하지 않았다).
+- **평가도 비트 단위로 재현되지 않는다.** 같은 체크포인트, 같은 seed 100000을 다시 돌리면 188 → 187 step, 최종 xy 1.5 → 1.8 mm로 조금 달랐다
+  (렌더링 ±1 픽셀과 GPU 연산 차이로 추정). 성공/실패가 경계에 있는 에피소드는 뒤집힐 수 있으므로 1~2%p 차이는 잡음으로 본다.
+
+## 14. 인계 파일 (A → B)
+`dist/snn-act_act_baseline_v1.0.tar` 하나로 전달한다 (데이터 압축 파일은 3절, 따로).
+
+| 파일 | 크기 | SHA-256 |
+|---|---:|---|
+| `snn-act_act_baseline_v1.0.tar` | 300,011,520 B (286 MiB) | `bb1f2242bc465ef86a8333e016a5ddc3d9109e0c95dc5e5c1276bf64bfc9ffb7` |
+
+tar 안 (`snn-act_act_baseline_v1.0/`, 각 파일의 체크섬은 안의 `SHA256SUMS`에도 있다)
+
+| 파일 | 크기 (B) | SHA-256 | 내용 |
+|---|---:|---|---|
+| `act_n200_s0_step070000.pt` | 206,466,706 | `6200b472548860ceb808643fa90d6e1b4222ba925d4b6765c43a21c1e067b3df` | 대표 체크포인트 (200 ep, seed 0, 70k). `load_policy`로 바로 불러진다 |
+| `obs_dump.pt` | 92,172,199 | `fb0595d2db70c2418eab7667a9d99caded94269a9c8a30c883cfa7802313be85` | 에너지 측정 입력 200개 (공식 시드 100000~100019의 20 에피소드, predict_chunk 입력 순서대로) |
+| `results_official.json` | 69,088 | `9fcffdb59cf66f1cf8535d67a2b2973e3f771f9ba926b7cb3c1fd1f92d7868db` | 대표 체크포인트 공식 평가 (100 에피소드, `num_forward_mean` 9.96) |
+| `ckpt_selection.json` | 4,198 | `ff55c70da21e59077f864928086d52e58e348fa905aa338df38ddc2e8172f0ae` | step별 dev 결과와 선택 |
+| `ckpt_selection.png` | 72,612 | `4382ec57aec0da3b58271190a26e76179cfe4a9d069da13e40f6e1ddaac338b1` | dev 성공률 / val l1_infer 곡선 |
+| `config.yaml` | 806 | `e7cb3403229e6bfd1aca9c6ab9c6c84c56e508204aeef0350c48d0111bf89c7d` | 학습 config (CLI 반영, git commit `74c9bcc`) |
+| `metrics.jsonl` | 175,161 | `cee0a789485a41b5e68b3e954b222f42c5e71be9595a54a44b798ef624e71fc1` | 학습/val 기록 |
+| `video_seed10000{0,1,2}_success.mp4` | 209,178 ~ 224,893 | `SHA256SUMS` 참고 | 성공 영상 3개 |
+| `video_seed100086_fail_grasp.mp4` | 388,680 | `6e05d2acd54ee78fe31b855c1c4ead92e74de822a254979cd74005c92f4287da` | 실패 영상 (유일한 실패, 파지 실패) |
+| `SHA256SUMS` | 970 | - | 위 파일들의 체크섬 |
+
+```bash
+sha256sum -c snn-act_act_baseline_v1.0.tar.sha256
+tar -xf snn-act_act_baseline_v1.0.tar                       # -> snn-act_act_baseline_v1.0/
+(cd snn-act_act_baseline_v1.0 && sha256sum -c SHA256SUMS)
+uv run python eval.py --policy act --ckpt snn-act_act_baseline_v1.0/act_n200_s0_step070000.pt --seeds 100000   # 동작 확인
+```
+- (A용) 만드는 명령: `tar --sort=name --owner=0 --group=0 --numeric-owner --mtime='2026-12-10 00:00:00Z' -cf dist/snn-act_act_baseline_v1.0.tar -C dist snn-act_act_baseline_v1.0`
+- 2026-12-10 확인: 다른 폴더에 풀어 `sha256sum -c` 전부 OK, 풀린 체크포인트를 `load_policy`로 불러 step 70000, interface_version 0.1 확인.
+  `obs_dump.pt` 16개를 `predict_chunk`에 넣어 (16, 40, 8) 출력 확인.
+  풀린 체크포인트로 `eval.py --seeds 100000` 성공 (187 step, forward 10회, 단독 실행 2.6 ms/forward).
+- 체크포인트는 `interface_version` 0.1이다. 현재 저장소(0.1)에서 그대로 불러진다.

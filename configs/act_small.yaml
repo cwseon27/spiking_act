@@ -1,0 +1,40 @@
+# 작은 ANN ACT (PLAN.md Phase 6 선택 항목): hidden 256 / feedforward 1024, 나머지는 configs/act.yaml과 같다.
+# 모듈 이름(backbone/encoder/decoder/head/cvae_encoder, activation, norm)은 policy/registry.py에 등록된 문자열이다.
+# 문자열 대신 {name: ..., 인자: 값} dict도 된다 (나머지 키는 builder의 keyword 인자).
+seed: 0
+policy:
+  name: act
+  backbone: resnet18
+  encoder: transformer
+  decoder: transformer
+  head: linear
+  cvae_encoder: transformer
+  hidden_dim: 256                     # act.yaml 512
+  nheads: 8
+  dim_feedforward: 1024               # act.yaml 3200
+  enc_layers: 4
+  dec_layers: 1
+  latent_dim: 32
+  chunk_size: 40
+  dropout: 0.1
+  activation: relu                    # policy.common.make_activation (encoder/decoder FFN, backbone ResNet)
+  norm: layernorm                     # policy.common.make_norm (encoder/decoder/cvae)
+  backbone_norm: frozen_batchnorm2d   # ResNet BatchNorm 고정 (DETR/ACT 방식)
+  pretrained_backbone: true           # torchvision ResNet18 IMAGENET1K_V1
+train:
+  kl_weight: 10.0
+  lr: 1.0e-5
+  lr_backbone: 1.0e-5
+  weight_decay: 1.0e-4
+  batch_size: 8
+  num_steps: 30000
+  ckpt_every: 5000
+  log_every: 100
+  val_every: 1000
+  val_batches: 50         # val 표본 = 50 x batch_size (seed 고정)
+  num_workers: 8
+data:
+  episodes_dir: data/episodes
+  stats: data/dataset_stats.json   # train 200개로 한 번 계산 (data/prepare.py). 모든 실험 공용, 다시 만들지 않는다
+  splits: data/splits.json         # val 20개 고정, train 200개
+  num_episodes: 200                # train.py --num-episodes (50/100/200) = splits["train"][:N]

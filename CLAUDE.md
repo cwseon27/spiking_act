@@ -119,7 +119,10 @@ python -m data.replay data/episodes            # 기록 action 재생 (결정성
 python -m data.prepare                         # splits.json / dataset_stats.json (한 번만, 이미 git에 있음)
 python -m data.dataset bench                   # DataLoader 초당 샘플 수
 python train.py --config configs/act.yaml [--num-episodes N] [--steps S] [--out runs/x]   # 과적합: --num-episodes 1 --steps 10000
-python eval.py --policy act --ckpt runs/act/best.pt --episodes 50 [--save-video 3] [--dump-obs 64]
+python eval.py --policy act --ckpt runs/x/step_070000.pt [--save-success 3] [--save-fail-per-type 1] [--dump-obs 200]  # 공식 100개 (최종 보고만)
+python eval.py --policy act --ckpt runs/x/step_010000.pt --seed-set dev   # dev 20개 (체크포인트 선택)
+python tools/select_ckpt.py runs/x                 # step_*0000.pt 전부 dev 평가 -> ckpt_selection.{json,png}, selected.pt
+python tools/summarize_runs.py                     # 실행별 요약 표 (HANDOFF.md 13절)
 python eval.py --policy act --config configs/act.yaml --episodes 2   # 학습 안 된 정책으로 경로 확인
 python eval.py --policy act --ckpt runs/x/last.pt --seeds 0         # 지정 시드 (비공식)
 python tools/profile_modules.py [--ckpt ...]   # 모듈별 파라미터 / MAC / 활성화 원소 수 (HANDOFF.md 7절)
