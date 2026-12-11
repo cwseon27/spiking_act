@@ -367,13 +367,44 @@ def test_broken_snn_package_does_not_block_ann(tmp_path, monkeypatch):
 
 
 def test_select_ckpt_rank_rule():
-    """v1.1 선택 규칙: 3 cm -> 1.5 cm -> xy 중앙값 -> 앞 step."""
+    """v1.2 선택 규칙: 후보 = 3 cm >= 최고 - 2%p -> 후보 중 1.5 cm 최대 -> xy 중앙값 최소 -> 앞 step."""
     sys.path.insert(0, str(REPO / "tools"))
-    from select_ckpt import rank_key
+    from select_ckpt import candidates, select
 
-    rows = [{"step": 10, "success_rate": 0.95, "success_rate_ref_1p5cm": 0.90, "final_xy_dist_median": 0.004},
-            {"step": 20, "success_rate": 0.97, "success_rate_ref_1p5cm": 0.80, "final_xy_dist_median": 0.009},
-            {"step": 30, "success_rate": 0.97, "success_rate_ref_1p5cm": 0.85, "final_xy_dist_median": 0.009},
-            {"step": 40, "success_rate": 0.97, "success_rate_ref_1p5cm": 0.85, "final_xy_dist_median": 0.007},
-            {"step": 50, "success_rate": 0.97, "success_rate_ref_1p5cm": 0.85, "final_xy_dist_median": 0.007}]
-    assert min(rows, key=rank_key)["step"] == 40
+    def row(step, s3, s15, xy):
+        return {"step": step, "success_rate": s3, "success_rate_ref_1p5cm": s15, "final_xy_dist_median": xy}
+
+    rows = [row(10, 0.94, 0.99, 0.001),   # 최고 0.97에서 3%p -> 후보 아님 (1.5 cm가 가장 높아도)
+            row(20, 0.97, 0.80, 0.009),
+            row(30, 0.95, 0.85, 0.009),   # 정확히 2%p -> 후보 (포함)
+            row(40, 0.96, 0.85, 0.007),
+            row(50, 0.96, 0.85, 0.007)]   # 40과 동률 -> 앞 step
+    assert [r["step"] for r in candidates(rows)] == [20, 30, 40, 50]
+    assert select(rows)["step"] == 40
+    # 2%p는 최고값 기준 한 번만: 0.98 -> 0.96 -> 0.94로 사슬처럼 이어지지 않는다
+    chain = [row(1, 0.98, 0.70, 0.005), row(2, 0.96, 0.80, 0.005), row(3, 0.94, 0.95, 0.005)]
+    assert [r["step"] for r in candidates(chain)] == [1, 2]
+    assert select(chain)["step"] == 2
+
+
+def test_select_ckpt_regression_small_s0():
+    """고정 입력: 작은 ANN seed 0 (runs/act_small_n200_s0)의 dev 100 결과.
+    v1.1 규칙은 30k (3 cm 100%, 1.5 cm 80%)를 골랐다. v1.2는 후보 {30k, 50k, 80k, 90k} 중 80k를 고른다
+    (1.5 cm 89%로 90k와 동률, xy 중앙값 6.49 < 6.88 mm)."""
+    sys.path.insert(0, str(REPO / "tools"))
+    from select_ckpt import candidates, select
+
+    table = [(10000, 0.95, 0.74, 0.009395503775863595),
+             (20000, 0.87, 0.59, 0.012574143104438433),
+             (30000, 1.0, 0.8, 0.008737161662896257),
+             (40000, 0.97, 0.9, 0.00624052669256182),
+             (50000, 0.98, 0.82, 0.007403788730923321),
+             (60000, 0.97, 0.83, 0.0068695253409065266),
+             (70000, 0.97, 0.88, 0.007970416539566934),
+             (80000, 0.99, 0.89, 0.006492133607373636),
+             (90000, 0.99, 0.89, 0.006875336532945614),
+             (100000, 0.97, 0.9, 0.005576728214772027)]
+    rows = [{"step": a, "success_rate": b, "success_rate_ref_1p5cm": c, "final_xy_dist_median": d}
+            for a, b, c, d in table]
+    assert [r["step"] for r in candidates(rows)] == [30000, 50000, 80000, 90000]
+    assert select(rows)["step"] == 80000

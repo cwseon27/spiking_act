@@ -34,13 +34,14 @@
 | 4-1 | ACT 뼈대, registry, 교체 가능성 검증, 인계 준비 | ✅ 완료 (`v0.1-interface`) |
 | 4-2 | ANN ACT 전체 학습 (100k step, 6개 실행) | ✅ 완료 |
 | 5 | 평가 (공식 100 시드, dev 시드로 체크포인트 선택, 성공률 80% 목표) | ✅ 완료 (seed 0 99%) |
-| 6 | 인계 정리, 작은 ANN (seed 3개), 선택 규칙 보강 | ✅ 완료 (`v1.1-act-baseline`) |
+| 6 | 인계 정리, 작은 ANN (seed 3개), 선택 규칙 보강과 고정 | ✅ 완료 (`v1.2-act-baseline`) |
 | B | Spiking ACT, 에너지 추정 (`policy/spiking_act/`, `energy/`) | [예정] |
 
 - **태그:**
   - `v0.1-interface` (2026-12-09): 팀원 인계 1차. 데이터와 인터페이스 뼈대가 들어 있다.
   - `v1.0-act-baseline` (2026-12-10): ANN 학습/평가 결과 (dev 20개 선택 규칙).
-  - `v1.1-act-baseline` (2026-12-11): dev 100개 선택 규칙, 작은 ANN seed 3개, 영역별 성공률, SNN 판정 기준. 체크포인트와 `obs_dump.pt`는 인계 파일로 따로 전달한다 ([HANDOFF.md 14절](HANDOFF.md#14-인계-파일-a--b-v11)).
+  - `v1.1-act-baseline` (2026-12-11): dev 100개 선택 규칙, 작은 ANN seed 3개, 영역별 성공률, SNN 판정 기준.
+  - `v1.2-act-baseline` (2026-12-11): 체크포인트 선택 규칙 최종 수정·**고정**, 대표 체크포인트와 기준 수치 갱신. 체크포인트와 `obs_dump.pt`는 인계 파일로 따로 전달한다 ([HANDOFF.md 14절](HANDOFF.md#14-인계-파일-a--b-v12)).
 - **담당**
   - A: 시뮬레이션 환경, 데이터, ANN ACT, 평가
   - B: Spiking ACT, 에너지 추정
@@ -205,24 +206,40 @@ yaw 오프셋은 ±45°까지 100%다. 출처: [Phase 2 보고서](reports/20261
 - ANN과 SNN에 같은 추정기와 같은 실제 관측 입력(`eval.py --dump-obs`)을 쓰는 규칙은 [HANDOFF.md 10절](HANDOFF.md#10-에너지-비교-규칙)에 있다.
 
 ## 6. 결과 (Phase 4-2 이후)
-**[측정]** 공식 평가 시드 100000~100099 (100개), `exec_horizon` 20 (`v1.1-act-baseline`).
-체크포인트는 dev 시드 200000~200099 (100개)로 3 cm → 1.5 cm → xy 중앙값 순으로 골랐다.
+**[측정]** 공식 평가 시드 100000~100099 (100개), `exec_horizon` 20 (`v1.2-act-baseline`).
+체크포인트는 dev 시드 200000~200099 (100개)로 골랐다 (아래 선택 규칙 v1.2).
 에너지는 **[추정]** 4.6 pJ/MAC × GMAC × forward 횟수 (5절).
 hard = 파지 yaw가 기준 yaw(-60°)에서 35° 이상 떨어진 시드 (공식 100개 중 28개). 정의는 [HANDOFF.md 13.2절](HANDOFF.md#132-영역별-성공률의-정의-snn도-같은-방식으로-보고)이다.
-실행별 상세와 재현 명령은 [HANDOFF.md 13절](HANDOFF.md#13-ann-기준선-결과-v11-act-baseline-2026-12-11)에 있다.
+실행별 상세와 재현 명령은 [HANDOFF.md 13절](HANDOFF.md#13-ann-기준선-결과-v12-act-baseline-2026-12-11)에 있다.
 
 | 모델 | 3 cm 성공률 | 1.5 cm 성공률 | xy 거리 중앙값 | hard 3 cm / 1.5 cm | forward/에피소드 | GMAC/forward | 추정 에너지/에피소드 |
 |---|---|---|---|---|---|---|---|
-| ANN ACT (D 512, 200 ep, seed 3개 평균 [최소, 최대]) | 97.3% [95, 99] | 90.3% [89, 92] | 6.7 mm [6.2, 7.2] | 91.7% / 73.8% | 9.91 [9.69, 10.07] | 8.875 | 404 mJ [396, 411] |
-| **작은 ANN ACT (D 256, ff 1024, 200 ep, seed 3개 평균) = SNN 비교 기준** | **96.3% [95, 97]** | 85.7% [79, 90] | 7.1 mm [5.8, 8.6] | 88.1% / 72.6% | 9.98 [9.96, 10.00] | 6.282 | **288 mJ** [288, 289] |
+| ANN ACT (D 512, 200 ep, seed 3개 평균 [최소, 최대]) | 97.0% [95, 98] | 90.3% [89, 92] | 6.8 mm [6.2, 7.2] | 91.7% / 73.8% | 9.86 [9.69, 10.07] | 8.875 | 402 mJ [396, 411] |
+| **작은 ANN ACT (D 256, ff 1024, 200 ep, seed 3개 평균) = SNN 비교 기준** | **96.0% [95, 97]** | 90.0% [88, 92] | 6.5 mm [5.8, 6.9] | 86.9% / 73.8% | 9.96 [9.92, 10.00] | 6.282 | **288 mJ** [287, 289] |
 | ANN ACT (50 ep, seed 0) | 85% | 63% | 12.8 mm | 93% / 61% | 11.15 | 8.875 | 455 mJ |
 | ANN ACT (100 ep, seed 0) | 95% | 77% | 9.3 mm | 96% / 75% | 10.31 | 8.875 | 421 mJ |
 | Spiking ACT (encoder) | [예정] | [예정] | [예정] | [예정] | [예정] | [예정] |
 | Spiking ACT (encoder + backbone) | [예정] | [예정] | [예정] | [예정] | [예정] | [예정] |
 
+**체크포인트 선택 규칙 (v1.2, 고정)**
+1. 후보: dev 3 cm 성공률이 그 실행의 최고값에서 **2%p 이내(포함)**인 체크포인트 (최고값 기준 한 번만 적용, 쌍 비교 아님).
+2. 후보 중 dev 1.5 cm 성공률 최대 → dev 최종 xy 거리 중앙값 최소 → 앞 step.
+
+**이 규칙은 v1.2에서 고정한다. SNN 결과를 본 뒤에는 바꾸지 않는다.** ANN과 SNN 모두 이 규칙으로 고른다 (`tools/select_ckpt.py`).
+
+| 버전 | dev 시드 | 순위 | 바꾼 이유 |
+|---|---|---|---|
+| v1.0 | 20개 | 3 cm → xy 중앙값 → 앞 step | 첫 규칙 |
+| v1.1 | 100개 | 3 cm → 1.5 cm → xy 중앙값 → 앞 step | dev 20개가 거의 포화돼 선택이 시드 하나에 좌우됐다 (본 ANN seed 2가 10k 선택) |
+| v1.2 | 100개 | 3 cm 최고 − 2%p 이내 후보 → 1.5 cm → xy 중앙값 → 앞 step | dev 100개에서도 3 cm가 97~100%에 몰려 1%p 차이가 1.5 cm 10%p 차이를 이겼다 (작은 ANN seed 0이 30k 선택: 1.5 cm 80%) |
+
+v1.2로 바뀐 선택은 본 ANN seed 0 (70k → 90k)과 작은 ANN seed 0 (30k → 80k) 두 개다. 상세는 [HANDOFF.md 9절, 13절](HANDOFF.md#13-ann-기준선-결과-v12-act-baseline-2026-12-11).
+
 **SNN 판정 기준 (결과를 보기 전에 정한 기준, 2026-12-10)**
 
 작은 ANN seed 1, 2의 결과와 SNN 결과를 보기 전에 정했다. 결과를 본 뒤 바꾸지 않는다.
+v1.2에서 판정 **규칙은 그대로**이고, 선택 규칙 변경으로 작은 ANN seed 0의 체크포인트가 바뀌어 **수치만 다시 계산했다**:
+작은 ANN 평균 3 cm 96.3% → **96.0%**, 따라서 SNN 기준 91.3% → **91.0% 이상**. 에피소드당 에너지는 **288 mJ** 그대로 (287.9 mJ, v1.1은 288.3).
 - **비교 기준**: 작은 ANN (`configs/act_small.yaml`, hidden 256 / feedforward 1024, 200 ep, 100k step), **seed 3개 (0, 1, 2) 평균**.
 - **성공률 유지**: SNN의 공식 3 cm 성공률이 작은 ANN 평균보다 **5%p 이상 낮지 않을 것** (SNN ≥ 작은 ANN 평균 − 5%p).
 - **에너지**: 같은 추정 방식(4.6 pJ/MAC, 0.9 pJ/AC, conv/linear/attention matmul만, 같은 `obs_dump.pt` 입력)으로 잰
@@ -254,8 +271,8 @@ uv run python train.py --config configs/act.yaml --num-episodes 1 --steps 10000 
 uv run python eval.py --policy act --ckpt runs/overfit_ep1/last.pt --seeds 0 --save-video 1
 uv run python eval.py --policy act --config configs/act.yaml --episodes 2     # 학습 안 된 정책으로 평가 경로 확인
 uv run python train.py --config configs/act.yaml --steps 100000 --ckpt-every 10000 --seed 0 --out runs/act_n200_s0   # 본 학습
-uv run python tools/select_ckpt.py runs/act_n200_s0                          # dev 100개로 체크포인트 선택
-uv run python eval.py --policy act --ckpt runs/act_n200_s0/step_070000.pt --out runs/act_n200_s0/eval_official --save-success 3 --save-fail-per-type 1 --dump-obs 200   # 공식 100개
+uv run python tools/select_ckpt.py runs/act_n200_s0                          # dev 100개로 체크포인트 선택 (v1.2 규칙)
+uv run python eval.py --policy act --ckpt runs/act_n200_s0/step_090000.pt --out runs/act_n200_s0/eval_official --save-success 3 --save-fail-per-type 1 --dump-obs 200   # 공식 100개
 uv run python tools/profile_modules.py                                        # 모듈별 파라미터 / MAC
 ```
 - 데이터는 다시 수집하지 말고 압축 파일을 받는다. 다른 기계에서의 수집 재현성을 검증하지 않았고, 비교 실험은 같은 데이터 파일을 써야 한다.

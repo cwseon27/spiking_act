@@ -5,8 +5,10 @@ python tools/select_ckpt.py runs/act_n200_s0 [--jobs 5] [--every 10000]
 - 각 체크포인트: `eval.py --seed-set dev` (dev 시드 200000~200099 100개, 공식 시드는 쓰지 않음) -> <run>/eval_step_XXXXXX_dev/
   이미 results.json이 있고 시드가 현재 dev 시드와 같으면 다시 돌리지 않는다. 시드가 다르면(예: v1.0의 dev 20개) 멈춘다:
   옛 결과를 옮긴 뒤 다시 실행한다.
-- 선택 기준 (v1.1): dev 3 cm 성공률 최대 -> 1.5 cm 성공률 최대 -> 최종 xy 거리 중앙값 최소 -> 앞 step.
-  (v1.0은 3 cm -> xy 중앙값 -> 앞 step, dev 20개였다.)
+- 선택 기준 (v1.2, 고정. SNN 결과를 본 뒤에는 바꾸지 않는다):
+    후보 = dev 3 cm 성공률이 그 실행의 최고값에서 2%p 이내(포함)인 체크포인트 (최고값 기준 한 번만, 쌍 비교 아님)
+    후보 중 1.5 cm 성공률 최대 -> 최종 xy 거리 중앙값 최소 -> 앞 step.
+  (v1.0: 3 cm -> xy 중앙값 -> 앞 step, dev 20개. v1.1: 3 cm -> 1.5 cm -> xy 중앙값 -> 앞 step, dev 100개.)
 - 출력
     <run>/ckpt_selection.json   step별 dev 결과, val l1_infer, 선택된 step
     <run>/ckpt_selection.png    step별 dev 성공률 (3 cm, 1.5 cm)과 val l1_infer 곡선 (그림 2개, 같은 x축)
@@ -24,11 +26,25 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 
 
-RULE = "dev 3 cm 성공률 최대 -> 1.5 cm 성공률 최대 -> 최종 xy 거리 중앙값 최소 -> 앞 step"
+RULE_VERSION = "v1.2"
+TOL_3CM = 0.02   # 2%p
+RULE = ("후보: dev 3 cm 성공률 >= (실행 최고값 - 2%p) (최고값 기준 한 번만) -> "
+        "후보 중 1.5 cm 성공률 최대 -> 최종 xy 거리 중앙값 최소 -> 앞 step")
 
 
 def rank_key(r: dict) -> tuple:
-    return (-r["success_rate"], -r["success_rate_ref_1p5cm"], r["final_xy_dist_median"], r["step"])
+    """후보 안에서의 순위 (작을수록 좋음)."""
+    return (-r["success_rate_ref_1p5cm"], r["final_xy_dist_median"], r["step"])
+
+
+def candidates(rows: list[dict], tol: float = TOL_3CM) -> list[dict]:
+    """3 cm 성공률이 최고값 - tol 이상인 체크포인트. 부동소수 오차(0.98 vs 1.00 - 0.02)는 1e-9로 흡수."""
+    top = max(r["success_rate"] for r in rows)
+    return [r for r in rows if r["success_rate"] >= top - tol - 1e-9]
+
+
+def select(rows: list[dict], tol: float = TOL_3CM) -> dict:
+    return min(candidates(rows, tol), key=rank_key)
 
 
 def dev_eval(run: Path, ckpt: Path, policy: str, dev_seeds: list[int]) -> dict:
@@ -72,6 +88,8 @@ def plot(run: Path, sel: dict, val: list[dict], path: Path) -> None:
         ax.set_axisbelow(True)
         ax.axvline(sel["selected_step"], color=ink2, linewidth=1, linestyle=(0, (3, 3)))
     ax = axes[0]
+    top = max(s3)
+    ax.axhspan(top - 100 * TOL_3CM, top, color=blue, alpha=0.10, linewidth=0, label="후보 범위 (3 cm 최고 - 2%p)")
     ax.plot(steps, s3, color=blue, linewidth=2, marker="o", markersize=7, markeredgecolor="white", markeredgewidth=1.5,
             label="3 cm (공식 기준)")
     ax.plot(steps, s15, color=orange, linewidth=2, marker="s", markersize=7, markeredgecolor="white", markeredgewidth=1.5,
@@ -135,8 +153,11 @@ def main():
                      "final_xy_dist_median": s["final_xy_dist_median"], "num_forward_mean": s["num_forward_mean"],
                      "failure_counts": s.get("failure_counts"), "region_hard": s.get("region_hard"),
                      "region_easy": s.get("region_easy"), "val_l1_infer": val_at.get(int(c.stem.split("_")[1]))})
-    best = min(rows, key=rank_key)
-    sel = {"run": str(run), "rule": RULE,
+    best = select(rows)
+    cand = {r["step"] for r in candidates(rows)}
+    for r in rows:
+        r["candidate"] = r["step"] in cand
+    sel = {"run": str(run), "rule": RULE, "rule_version": RULE_VERSION, "tol_3cm": TOL_3CM,
            "dev_seeds": results[0]["seeds"], "selected_step": best["step"], "selected_ckpt": best["ckpt"],
            "checkpoints": rows}
     (run / "ckpt_selection.json").write_text(json.dumps(sel, indent=2, ensure_ascii=False))
@@ -147,7 +168,7 @@ def main():
     set_korean_font()
     plot(run, sel, val, run / "ckpt_selection.png")
     for r in rows:
-        mark = "  <- 선택" if r is best else ""
+        mark = "  <- 선택" if r is best else ("  (후보)" if r["candidate"] else "")
         print(f"step {r['step']:6d}: dev {r['success_rate'] * 100:5.1f}% (1.5 cm {r['success_rate_ref_1p5cm'] * 100:5.1f}%) "
               f"xy 중앙 {r['final_xy_dist_median'] * 1000:6.1f} mm  val l1_infer {r['val_l1_infer'] or float('nan'):.4f}"
               f"  실패 {r['failure_counts']}{mark}")
