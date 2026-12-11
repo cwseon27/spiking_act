@@ -1,0 +1,388 @@
+{
+  "selected_step": 80000,
+  "selected_sha256": "8b457e000012f1341209bfafc42d7bb9ad216306f69921428fd069ce2cdfeb36",
+  "candidates": [
+    {
+      "ckpt": "runs/b_t4_100k/encoder/step_005000.pt",
+      "step": 5000,
+      "sha256": "614b7f2e26e99848cc198ea2d5a294c98b67154fb99b39e7461eacac2ebead72",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 0.8,
+        "success_rate_ref_1p5cm": 0.65,
+        "num_success": 16,
+        "num_success_ref_1p5cm": 13,
+        "num_forward_mean": 11.05,
+        "num_forward_total": 221,
+        "steps_mean": 213.05,
+        "final_xy_dist_mean": 0.02988319266562185,
+        "final_xy_dist_median": 0.011495106918688502,
+        "forward_ms_mean": 24.580674020845272,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4_100k/encoder/step_010000.pt",
+      "step": 10000,
+      "sha256": "0f7471b828bd86cdd5e8d146e15ab5e58ab51642a1aea86c336be84f800fd31a",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 0.95,
+        "success_rate_ref_1p5cm": 0.55,
+        "num_success": 19,
+        "num_success_ref_1p5cm": 11,
+        "num_forward_mean": 10.2,
+        "num_forward_total": 204,
+        "steps_mean": 191.65,
+        "final_xy_dist_mean": 0.012643934085508412,
+        "final_xy_dist_median": 0.011689579146580677,
+        "forward_ms_mean": 23.941859700081135,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4_100k/encoder/step_015000.pt",
+      "step": 15000,
+      "sha256": "b1431b66935a9f377065d08d610814133dfb9a562f47ba49863f397eebe58681",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 0.95,
+        "success_rate_ref_1p5cm": 0.8,
+        "num_success": 19,
+        "num_success_ref_1p5cm": 16,
+        "num_forward_mean": 9.8,
+        "num_forward_total": 196,
+        "steps_mean": 187.45,
+        "final_xy_dist_mean": 0.018988929198782555,
+        "final_xy_dist_median": 0.009050315763222464,
+        "forward_ms_mean": 24.55308316314209,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4_100k/encoder/step_020000.pt",
+      "step": 20000,
+      "sha256": "66ad843312df1303eea1d35b9a3da5e5b5fbf7979f681c151e6ba245c7dfbfba",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 0.95,
+        "success_rate_ref_1p5cm": 0.9,
+        "num_success": 19,
+        "num_success_ref_1p5cm": 18,
+        "num_forward_mean": 10.05,
+        "num_forward_total": 201,
+        "steps_mean": 192.35,
+        "final_xy_dist_mean": 0.018064067899980864,
+        "final_xy_dist_median": 0.009067446573198305,
+        "forward_ms_mean": 24.529206267396496,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4_100k/encoder/step_025000.pt",
+      "step": 25000,
+      "sha256": "e9a1eb0e99af8e2d92f3dec276c280b08d470045e33ad4a102c843d19335cb1e",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 1.0,
+        "success_rate_ref_1p5cm": 0.7,
+        "num_success": 20,
+        "num_success_ref_1p5cm": 14,
+        "num_forward_mean": 10.2,
+        "num_forward_total": 204,
+        "steps_mean": 194.8,
+        "final_xy_dist_mean": 0.012642744216312932,
+        "final_xy_dist_median": 0.010581176210934923,
+        "forward_ms_mean": 24.380247607168926,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4_100k/encoder/step_030000.pt",
+      "step": 30000,
+      "sha256": "e647e19fa0b2e74865c66f41c19aaa43eb4fb5ff1fe4019a3d544c6d6fff9907",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 1.0,
+        "success_rate_ref_1p5cm": 0.75,
+        "num_success": 20,
+        "num_success_ref_1p5cm": 15,
+        "num_forward_mean": 10.05,
+        "num_forward_total": 201,
+        "steps_mean": 190.95,
+        "final_xy_dist_mean": 0.009824274785971334,
+        "final_xy_dist_median": 0.007277649496411878,
+        "forward_ms_mean": 24.339152328045703,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4_100k/encoder/step_035000.pt",
+      "step": 35000,
+      "sha256": "746e49072fba08dbba97ae95319f053178918ad45c64396fd8e3e89751f1992c",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 0.95,
+        "success_rate_ref_1p5cm": 0.8,
+        "num_success": 19,
+        "num_success_ref_1p5cm": 16,
+        "num_forward_mean": 10.25,
+        "num_forward_total": 205,
+        "steps_mean": 195.55,
+        "final_xy_dist_mean": 0.020261078573717776,
+        "final_xy_dist_median": 0.011147434147846736,
+        "forward_ms_mean": 23.102539314018536,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4_100k/encoder/step_040000.pt",
+      "step": 40000,
+      "sha256": "c184d83171c3800a1a5c57392d15bfbedce65947fe91a0e5af01c4b976fac30e",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 1.0,
+        "success_rate_ref_1p5cm": 0.95,
+        "num_success": 20,
+        "num_success_ref_1p5cm": 19,
+        "num_forward_mean": 9.95,
+        "num_forward_total": 199,
+        "steps_mean": 187.7,
+        "final_xy_dist_mean": 0.00822366463976722,
+        "final_xy_dist_median": 0.008217673080070837,
+        "forward_ms_mean": 22.74344340879723,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4_100k/encoder/step_045000.pt",
+      "step": 45000,
+      "sha256": "81ad5f33e64a6a3e54e270bc654e90c61f3e7ac9cce5fcfad1aad61b9974a063",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 1.0,
+        "success_rate_ref_1p5cm": 0.8,
+        "num_success": 20,
+        "num_success_ref_1p5cm": 16,
+        "num_forward_mean": 9.75,
+        "num_forward_total": 195,
+        "steps_mean": 185.3,
+        "final_xy_dist_mean": 0.008891409721632593,
+        "final_xy_dist_median": 0.00705268252989293,
+        "forward_ms_mean": 24.094904629308424,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4_100k/encoder/step_050000.pt",
+      "step": 50000,
+      "sha256": "8c55f824b5d8b7787dd0eebf42d88791bb600d2d50c8d927a88792aa04b899e9",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 1.0,
+        "success_rate_ref_1p5cm": 0.95,
+        "num_success": 20,
+        "num_success_ref_1p5cm": 19,
+        "num_forward_mean": 10.05,
+        "num_forward_total": 201,
+        "steps_mean": 188.45,
+        "final_xy_dist_mean": 0.00895706013060914,
+        "final_xy_dist_median": 0.008776221358874226,
+        "forward_ms_mean": 23.076027025821283,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4_100k/encoder/step_055000.pt",
+      "step": 55000,
+      "sha256": "bd92103e537a603019fdeb10df53a453ab14b677966d3f850e3a6beee3389f80",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 1.0,
+        "success_rate_ref_1p5cm": 0.95,
+        "num_success": 20,
+        "num_success_ref_1p5cm": 19,
+        "num_forward_mean": 9.95,
+        "num_forward_total": 199,
+        "steps_mean": 188.45,
+        "final_xy_dist_mean": 0.0093726891663543,
+        "final_xy_dist_median": 0.008813043278770746,
+        "forward_ms_mean": 22.614228390432096,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4_100k/encoder/step_060000.pt",
+      "step": 60000,
+      "sha256": "db67a793b0056ec17f888803aecf162603b3ee216fc1f585dcfb7ca97a113a68",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 0.95,
+        "success_rate_ref_1p5cm": 0.9,
+        "num_success": 19,
+        "num_success_ref_1p5cm": 18,
+        "num_forward_mean": 10.15,
+        "num_forward_total": 203,
+        "steps_mean": 192.5,
+        "final_xy_dist_mean": 0.008012365030877705,
+        "final_xy_dist_median": 0.007267485415890826,
+        "forward_ms_mean": 23.172898664472285,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4_100k/encoder/step_065000.pt",
+      "step": 65000,
+      "sha256": "c191a59d8b33a285273646f910a166c2ecc1b95c70f30635fe94e76398a8c595",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 1.0,
+        "success_rate_ref_1p5cm": 0.95,
+        "num_success": 20,
+        "num_success_ref_1p5cm": 19,
+        "num_forward_mean": 10.0,
+        "num_forward_total": 200,
+        "steps_mean": 188.8,
+        "final_xy_dist_mean": 0.00902940096937217,
+        "final_xy_dist_median": 0.009061546758801766,
+        "forward_ms_mean": 22.85003837403804,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4_100k/encoder/step_070000.pt",
+      "step": 70000,
+      "sha256": "4fdbfb3fbbec57e4d48a0b0755b5193a0781c76e6046f75edaff5775275583b8",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 0.95,
+        "success_rate_ref_1p5cm": 0.7,
+        "num_success": 19,
+        "num_success_ref_1p5cm": 14,
+        "num_forward_mean": 10.2,
+        "num_forward_total": 204,
+        "steps_mean": 195.15,
+        "final_xy_dist_mean": 0.01981207312356452,
+        "final_xy_dist_median": 0.012571855536298174,
+        "forward_ms_mean": 23.465597051837555,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4_100k/encoder/step_075000.pt",
+      "step": 75000,
+      "sha256": "baf05b16e8d9ef846c3508e02954030c708f188c0ecc7658cdb7982f215cb5e6",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 1.0,
+        "success_rate_ref_1p5cm": 0.9,
+        "num_success": 20,
+        "num_success_ref_1p5cm": 18,
+        "num_forward_mean": 9.95,
+        "num_forward_total": 199,
+        "steps_mean": 189.0,
+        "final_xy_dist_mean": 0.007231843833846141,
+        "final_xy_dist_median": 0.006446980551874298,
+        "forward_ms_mean": 22.837176623048386,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4_100k/encoder/step_080000.pt",
+      "step": 80000,
+      "sha256": "8b457e000012f1341209bfafc42d7bb9ad216306f69921428fd069ce2cdfeb36",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 1.0,
+        "success_rate_ref_1p5cm": 0.85,
+        "num_success": 20,
+        "num_success_ref_1p5cm": 17,
+        "num_forward_mean": 9.95,
+        "num_forward_total": 199,
+        "steps_mean": 189.55,
+        "final_xy_dist_mean": 0.007757780606161095,
+        "final_xy_dist_median": 0.006163183230942596,
+        "forward_ms_mean": 23.464448231723953,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4_100k/encoder/step_085000.pt",
+      "step": 85000,
+      "sha256": "169a1debbcad0487949efeaf333bcc5d0e66d26e6ad1d77d9f9a612b1daaef28",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 1.0,
+        "success_rate_ref_1p5cm": 0.9,
+        "num_success": 20,
+        "num_success_ref_1p5cm": 18,
+        "num_forward_mean": 10.05,
+        "num_forward_total": 201,
+        "steps_mean": 190.25,
+        "final_xy_dist_mean": 0.008227231909899876,
+        "final_xy_dist_median": 0.007918122778074849,
+        "forward_ms_mean": 23.639190716218003,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4_100k/encoder/step_090000.pt",
+      "step": 90000,
+      "sha256": "6ee737ea8104cd1fdb3277aa8f526448b7a03302d3d80d918b00d2ed7585817e",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 1.0,
+        "success_rate_ref_1p5cm": 0.9,
+        "num_success": 20,
+        "num_success_ref_1p5cm": 18,
+        "num_forward_mean": 10.1,
+        "num_forward_total": 202,
+        "steps_mean": 190.25,
+        "final_xy_dist_mean": 0.00910570241604251,
+        "final_xy_dist_median": 0.007405298953835264,
+        "forward_ms_mean": 22.961359687878865,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4_100k/encoder/step_095000.pt",
+      "step": 95000,
+      "sha256": "db98dbbf8de7ea70893dbb4aa9bea039425d8a34709edc9dbe7fec996a442eeb",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 0.95,
+        "success_rate_ref_1p5cm": 0.8,
+        "num_success": 19,
+        "num_success_ref_1p5cm": 16,
+        "num_forward_mean": 10.15,
+        "num_forward_total": 203,
+        "steps_mean": 192.95,
+        "final_xy_dist_mean": 0.019350243438441418,
+        "final_xy_dist_median": 0.009812266358448863,
+        "forward_ms_mean": 23.047646556315343,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4_100k/encoder/step_100000.pt",
+      "step": 100000,
+      "sha256": "640a198452ee14c982c9f7662a417403c871afe88fb405dd3899f5daa07464b5",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 0.95,
+        "success_rate_ref_1p5cm": 0.9,
+        "num_success": 19,
+        "num_success_ref_1p5cm": 18,
+        "num_forward_mean": 10.1,
+        "num_forward_total": 202,
+        "steps_mean": 191.95,
+        "final_xy_dist_mean": 0.017762965755987962,
+        "final_xy_dist_median": 0.00889551803576293,
+        "forward_ms_mean": 22.985295546464528,
+        "success_ref_tol": 0.015
+      }
+    }
+  ],
+  "rule": "dev success rate descending, final xy median ascending, step ascending",
+  "official_used_for_selection": false
+}

@@ -1,0 +1,73 @@
+seed: 0
+policy:
+  name: spiking_act
+  backbone:
+    name: spiking_resnet18
+    T: 4
+    neuron:
+      name: spiking_lif
+      tau: 2.0
+      threshold: 1.0
+      decay_input: false
+      detach_reset: true
+  encoder:
+    name: spiking_lif_transformer
+    T: 4
+    neuron:
+      name: spiking_lif
+      tau: 2.0
+      threshold: 0.5
+      decay_input: false
+      detach_reset: true
+    signed_neuron:
+      name: spiking_signed_lif
+      tau: 2.0
+      threshold: 0.5
+      decay_input: false
+      detach_reset: true
+  decoder: transformer
+  head: linear
+  cvae_encoder: transformer
+  hidden_dim: 512
+  nheads: 8
+  dim_feedforward: 3200
+  enc_layers: 4
+  dec_layers: 1
+  latent_dim: 32
+  chunk_size: 40
+  dropout: 0.1
+  activation: relu
+  norm: layernorm
+  backbone_norm: frozen_batchnorm2d
+  pretrained_backbone: true
+train:
+  log_every: 100
+  val_every: 1000
+  val_batches: 50
+  num_workers: 2
+  grad_clip: null
+  kl_weight: 10.0
+  lr: 1.0e-05
+  lr_backbone: 1.0e-05
+  weight_decay: 0.0001
+  batch_size: 8
+  num_steps: 100000
+  ckpt_every: 5000
+  micro_batch_size: 2
+  precision: fp16
+  sampler: epoch permutations indexed by update step
+data:
+  episodes_dir: data/episodes
+  stats: data/dataset_stats.json
+  splits: data/splits.json
+  num_episodes: 200
+meta:
+  interface_version: '0.1'
+  git_commit: 65027f1
+  config_file: policy/spiking_act/configs/encoder_backbone.yaml
+  trainer: policy.spiking_act.train
+  device: cuda
+  lif_cuda_implementation: auto
+  torch_version: 2.15.0+cu132
+  spikingjelly_version: 2.1.0
+  gpu: NVIDIA GeForce RTX 3050 Laptop GPU

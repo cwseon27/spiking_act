@@ -1,9 +1,107 @@
-# 2026-12-10 담당 B 업데이트 — `1210_jay`
+# 담당 B 학습 결과 업데이트 — `1210_jay`
+
+## 2026-12-11 추가: Encoder-only / Encoder+backbone 총 100k 완료
+
+**두 모델의 100k 학습, dev 체크포인트 선택, 공식 100개 시드 평가, 공통 관측 기반 에너지 비교를 완료했다.**
+완료 시각은 2026-12-11 19:38 한국시간이다. 이 업데이트에는 완료된 두 케이스의 결과만 포함한다.
+
+### 학습·평가 방식
+
+- 기존 `runs/b_t4/`의 **30k `last.pt`에서 각 70k iteration을 추가**해 총 100k까지 진행했다.
+- 모델·optimizer·AMP scaler·CPU/CUDA RNG·sampler 위치를 복원했다. 새 초기화 100k 실험과 구분한다.
+- 기존 T=4 hybrid SNN 구조, train 200 / val 20, seed 0, AdamW lr/backbone lr=1e-5, L1+10 KL을 유지했다.
+- RTX 3050 Laptop 4 GB에서 FP16, microbatch 2, 유효 배치 8을 사용했다. 종료 조건은 고정 100k iteration이다.
+- Dev 200000~200019로 성공률 우선, 동률이면 최종 xy 거리 중앙값으로 선택했다. 선택을 고정한 뒤 공식 100000~100099를 평가했다.
+- **선택 모델은 Encoder-only 80k, Encoder+backbone 100k**다. 아래 성공률·에너지는 이 선택 모델 기준이다.
+- 실제 optimizer update는 각각 **99,959 / 99,962회**다. AMP로 update를 건너뛴 iteration은 각각 41 / 38회다.
+
+### 30k → 100k 학습 예산 비교
+
+| 항목 | Encoder만 SNN | Encoder + backbone SNN |
+|---|---:|---:|
+| 공식 성공률, 3 cm | **96% → 99%** | **41% → 55%** |
+| 참고 성공률, 1.5 cm | 76% → 90% | 29% → 23% |
+| 선택 체크포인트 | 30k → 80k | 30k → 100k |
+| 최종 xy 거리 중앙값, 전체 100개 | 9.03 → 7.06 mm | 110.73 → 25.65 mm |
+| 평균 forward/에피소드 | 10.09 → 9.97 | 12.82 → 12.26 |
+| 추정 에너지/forward | 33.818 → 33.730 mJ | 10.608 → 10.630 mJ |
+| 추정 에너지/에피소드 | 341.224 → 336.292 mJ | 135.996 → 130.321 mJ |
+| GPU forward 지연 평균 | 23.81 → 23.37 ms | 35.47 → 34.06 ms |
+
+3 cm 성공률은 각각 **+3%p / +14%p** 높아졌다. Encoder+backbone의 1.5 cm 참고 성공률은 하락했으므로,
+더 엄격한 위치 기준에서도 성능이 함께 개선됐다고 해석하지 않는다.
+
+### 100k 마지막 iteration의 loss
+
+아래는 **마지막 100k 모델**의 로그 값이다. 위 선택 모델의 성공률과 구분한다. 총 loss = `L1 + 10 × KL`.
+
+| 지표 | Encoder만 SNN | Encoder + backbone SNN |
+|---|---:|---:|
+| Train 총 loss | 0.034482 | 0.052672 |
+| Train L1 | 0.034071 | 0.052268 |
+| Validation 총 loss | 0.058871 | 0.078843 |
+| Validation 추론 L1 | 0.058584 | 0.078648 |
+
+### 100k 보고서·그래프·수치 파일과 출처
+
+| 자료 | 이 브랜치에 포함된 경로 | 실행 당시 원본 |
+|---|---|---|
+| 100k 보고서·30k 비교 | [100k RESULTS.md](policy/spiking_act/results/1210_jay_100k/RESULTS.md) | `runs/b_t4_100k/RESULTS.md` |
+| 학습 곡선·성공률/에너지 그래프 | [results_t4_100k_seed0.png](policy/spiking_act/assets/results_t4_100k_seed0.png) | `runs/b_t4_100k/results.png` |
+| 그래프 생성 함수 | [run.py](policy/spiking_act/run.py) `write_report()` | 같은 코드로 원본·재생성 그래프 생성 |
+| 30k/100k 정량 비교·최종 loss | [comparison_30k_100k.json](policy/spiking_act/results/1210_jay_100k/comparison_30k_100k.json) | `runs/b_t4_100k/comparison_30k_100k.json` |
+| 100k 종합 결과 | [summary.json](policy/spiking_act/results/1210_jay_100k/summary.json) | `runs/b_t4_100k/summary.json` |
+| Encoder 학습 곡선 원본 수치 | [encoder/metrics.jsonl](policy/spiking_act/results/1210_jay_100k/encoder/metrics.jsonl) | `runs/b_t4_100k/encoder/metrics.jsonl`: `step`, train `l1`, val `l1_infer` |
+| Encoder+backbone 학습 곡선 원본 수치 | [encoder_backbone/metrics.jsonl](policy/spiking_act/results/1210_jay_100k/encoder_backbone/metrics.jsonl) | `runs/b_t4_100k/encoder_backbone/metrics.jsonl`: 같은 필드 |
+| 공식 성공률·거리·forward 횟수 | [Encoder 평가](policy/spiking_act/results/1210_jay_100k/encoder/eval_official/results.json), [Encoder+backbone 평가](policy/spiking_act/results/1210_jay_100k/encoder_backbone/eval_official/results.json) | `runs/b_t4_100k/<case>/eval_official/results.json` |
+| 공통 관측으로 계산한 에너지 | [Encoder 에너지](policy/spiking_act/results/1210_jay_100k/encoder/energy.json), [Encoder+backbone 에너지](policy/spiking_act/results/1210_jay_100k/encoder_backbone/energy.json) | `runs/b_t4_100k/<case>/energy.json` |
+| Dev 선택 이력 | [Encoder 선택](policy/spiking_act/results/1210_jay_100k/encoder/selection.json), [Encoder+backbone 선택](policy/spiking_act/results/1210_jay_100k/encoder_backbone/selection.json) | `runs/b_t4_100k/<case>/selection.json` |
+| 실제 학습 설정 | [Encoder config](policy/spiking_act/results/1210_jay_100k/encoder/config.yaml), [Encoder+backbone config](policy/spiking_act/results/1210_jay_100k/encoder_backbone/config.yaml) | `runs/b_t4_100k/<case>/config.yaml` |
+| 재개·소스 기록 | [continuation.json](policy/spiking_act/results/1210_jay_100k/continuation.json), [training_manifest.json](policy/spiking_act/results/1210_jay_100k/training_manifest.json), [completion.json](policy/spiking_act/results/1210_jay_100k/completion.json) | 원본 재개 설정·manifest·최종 완료 상태 |
+| 재개·비교 실행기 | [continue_training.py](policy/spiking_act/continue_training.py) | 실제 30k→100k 실행 및 공통 관측 에너지 재계산 코드 |
+| MuJoCo 데이터셋 초기 상태 데모 | [데모 결과 JSON](policy/spiking_act/results/1210_jay_100k/dataset_rollout/results.json), [dataset_rollout.py](policy/spiking_act/dataset_rollout.py) | `runs/b_t4_100k/dataset_rollout/results.json`: 검증 에피소드 200/201/202에서 두 모델 모두 3/3 성공 |
+| 원본·공개 경로 및 SHA-256 | [100k sources.json](policy/spiking_act/results/1210_jay_100k/sources.json) | 텍스트의 workspace 절대 경로 접두사만 제거, 수치는 그대로 |
+
+![100k 학습 곡선과 성공률·에너지 비교](policy/spiking_act/assets/results_t4_100k_seed0.png)
+
+에너지는 30k 비교와 같은 실제 관측 64개인 `runs/b_t4/encoder/eval_official/obs_dump.pt`로 계산했다.
+SHA-256: `70c3a4e0f9fdfd59ea0816bd79d72713e89b71c56cabe374bef27104a4917291`.
+에피소드 에너지 = 공통 관측의 평균 에너지/forward × 해당 정책의 공식 평가 평균 forward 횟수다.
+45 nm/32-bit MAC 4.6 pJ, AC 0.9 pJ의 이론 추정이며 GPU 전력 실측이 아니다.
+학습된 ANN 성공률과의 비교는 포함하지 않는다. 이번 결과는 학습 seed 1개의 비교다.
+
+### 100k 그래프 재생성
+
+공개된 작은 수치 파일만 사용한다. 임시 디렉터리에서 보고서 함수를 호출하므로 원본 스냅샷은 보존된다.
+
+```bash
+uv sync --extra snn
+uv run python - <<'PY'
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import shutil
+from policy.spiking_act.run import write_report
+source = Path("policy/spiking_act/results/1210_jay_100k")
+with TemporaryDirectory() as temp:
+    target = Path(temp) / "results"
+    shutil.copytree(source, target)
+    write_report(target, target / "ann_energy.json")
+    shutil.copyfile(target / "results.png", "policy/spiking_act/assets/results_t4_100k_seed0.png")
+PY
+```
+
+모델·원본 관측·HDF5·영상·행동 trace는 git에 포함하지 않는다. 선택 모델은 로컬
+`runs/b_t4_100k/encoder/selected.pt`, `runs/b_t4_100k/encoder_backbone/selected.pt`에 있다.
+원본 데모 영상은 `runs/b_t4_100k/dataset_rollout/<case>/episode_00020{0,1,2}.mp4`에 있다.
+
+---
+
+## 2026-12-10 기록: 두 케이스의 30k 실험
 
 담당 B 범위의 Spiking ACT 구현, 두 케이스의 학습·평가 및 추론 에너지 비교를 완료했다.
 두 모델 모두 **T=4 hybrid SNN**이며, decoder/head/CVAE는 ANN을 사용한다.
 
-## 완료한 작업
+### 완료한 작업
 
 - **Encoder만 SNN**: signed LIF 기반 attention projection/FFN과 상태 초기화를 구현했다.
 - **Encoder + backbone SNN**: ResNet18 활성화를 LIF로 교체하고 ImageNet 가중치와 FrozenBatchNorm을 보존했다.
@@ -22,7 +120,7 @@
 - 동일한 실제 관측 **64개**로 ANN/SNN 공통 에너지 추정기를 실행했다.
 - 학습 전 기존+신규 **71개 테스트 통과**, 원본 데이터 220개 검증 오류 0.
 
-## 최종 결과
+### 최종 결과
 
 | 항목 | Encoder만 SNN | Encoder + backbone SNN |
 |---|---:|---:|
@@ -39,7 +137,7 @@ backbone 추가 변환 시 추정 에너지는 forward당 **68.63%**, 에피소�
 에너지는 45 nm/32-bit 연산 단가(MAC 4.6 pJ, AC 0.9 pJ)를 적용한 **이론 추정**이며 GPU 전력 실측이 아니다.
 ANN은 미학습 구조의 연산량 기준(40.826 mJ/forward)만 사용했고, 학습된 ANN 성공률과는 비교하지 않았다.
 
-## 보고서와 구현 경로
+### 보고서와 구현 경로
 
 | 내용 | 이 브랜치에 포함된 경로 |
 |---|---|
@@ -56,7 +154,7 @@ ANN은 미학습 구조의 연산량 기준(40.826 mJ/forward)만 사용했고, 
 
 ![학습 곡선과 성공률·추정 에너지 비교](policy/spiking_act/assets/results_t4_seed0.png)
 
-## 그래프·표·실패 장면의 소스와 출처
+### 그래프·표·실패 장면의 소스와 출처
 
 아래 공개용 파일은 `runs/b_t4/`에서 완료된 실제 실행의 작은 결과 파일을 복사한 것이다.
 텍스트 메타데이터의 로컬 workspace 절대 경로 접두사만 제거했으며 수치는 바꾸지 않았다.
@@ -80,7 +178,7 @@ ANN은 미학습 구조의 연산량 기준(40.826 mJ/forward)만 사용했고, 
 에피소드 에너지는 **공통 관측의 평균 에너지/forward × 해당 정책의 공식 평가 평균 forward 횟수**로 계산했다.
 추정 범위와 제외 항목은 [최종 보고서](policy/spiking_act/RESULTS.md)와 [공통 비교 규칙](HANDOFF.md#10-에너지-비교-규칙)에 있다.
 
-## 그래프 재생성
+### 그래프 재생성
 
 저장소 루트에서 실행한다. 공개된 수치 파일만으로 그래프를 다시 만들 수 있다.
 
@@ -108,7 +206,7 @@ uv run python -m policy.spiking_act.run \
   --out runs/b_t4_reproduce_1210_jay --micro-batch-size 2 --device cuda
 ```
 
-## 로컬 전용 원본 위치
+### 로컬 전용 원본 위치
 
 체크포인트, 원본 관측 `.pt`, HDF5 및 영상은 기존 저장소 규칙에 따라 git에 포함하지 않는다.
 
