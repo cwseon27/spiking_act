@@ -3,24 +3,26 @@
 ## 다른 PC에서 학습·추론 시작하기
 
 아래는 **Linux + NVIDIA GPU, Python 3.11** 기준이다. 모든 명령은 별도 표시가 없으면 저장소 루트에서 실행한다.
-이 PC의 검증 환경은 Python 3.11.18, PyTorch 2.15.0+cu132, torchvision 0.29.2, MuJoCo 4.1.0,
+100k 학습 당시 환경은 Python 3.11.18, PyTorch 2.15.0+cu132, torchvision 0.29.2, MuJoCo 4.1.0,
 SpikingJelly 2.1.0, NVIDIA driver 595.99.02였다. Windows/macOS의 전체 학습·렌더링 절차는 미검증이다.
 
-**Git에는 코드·설정·정규화 통계·결과 수치만 있다. HDF5 데이터와 학습된 `.pt` 모델은 기존 PC에서 별도로 전달받아야 한다.**
+**다른 PC로 옮길 때는 `spiking_act_1210_jay_resume_100k.zip`과 `spiking_act_1210_jay_resume_100k.zip.sha256`을 받는다.**
+두 파일은 Git에 포함되지 않는다. 1~2절에서 환경을 설정하고 3절에서 ZIP을 한 번 풀면 된다.
+공식 평가 모델로 추론하려면 5절, 처음부터 학습하려면 6절, **100k에서 이어 학습하려면 7절**로 이동한다.
 
 | 작업 | 별도로 필요한 파일 |
 |---|---|
 | 공개된 결과 그래프 재생성 | 없음 |
-| 새 모델 학습 | `snn-act_episodes_v0.1.tar` + `.sha256` |
+| 새 모델 학습 | HDF5 220개, 분할 정보 및 정규화 통계 |
 | 학습된 모델로 MuJoCo 추론 | 해당 `selected.pt` |
 | 데이터셋 초기 상태를 복원하는 데모 | `selected.pt` + HDF5 데이터 |
-| 중단된 학습 이어서 실행 | HDF5 + `last.pt`(optimizer/RNG 포함), 기존 설정·로그 |
+| 100k에서 이어 학습 | HDF5, `last.pt`, `best.pt`, `config.yaml`, `metrics.jsonl` |
 | 기존 세 모델과 동일 입력으로 에너지 비교 | `selected.pt` + 공통 `obs_dump.pt` + 해당 모델의 평가 결과 |
 
 ### 1. 저장소·Python 환경 설치
 
 Git, NVIDIA 드라이버, [uv](https://docs.astral.sh/uv/getting-started/installation/)를 먼저 설치한다.
-첫 설치와 새 학습의 ImageNet 가중치 다운로드에는 인터넷이 필요하다.
+처음 저장소와 패키지를 받을 때 인터넷이 필요하다. 통합 ZIP에는 학습기가 초기화에 쓰는 ResNet18 가중치도 포함했다.
 
 ```bash
 git clone --branch 1210_jay --recurse-submodules https://github.com/cwseon27/spiking_act.git
@@ -89,7 +91,49 @@ PY
 출력은 state `(8,)`, 두 카메라 각각 `(240,320,3)`이다. `runs/smoke_reset_third.png`에서 장면을 확인한다.
 EGL 초기화가 실패하면 먼저 드라이버·OpenGL/EGL 렌더링 환경을 해결한다. `--device cpu`는 정책의 계산 장치만 바꾸며 렌더링 환경까지 대체하지 않는다.
 
-### 3. 새 학습용 데이터 준비
+### 3. 다른 PC에서 통합 ZIP 받기 및 압축 풀기
+
+기존 학습 PC의 `/home/jay-laptop-2/spiking_act/dist/`에서 다음 **두 파일**을 USB나 네트워크로 복사한다.
+
+- `spiking_act_1210_jay_resume_100k.zip` — 데이터셋, 세 모델의 추론·학습 재개 파일, 공통 관측, ResNet18 캐시
+- `spiking_act_1210_jay_resume_100k.zip.sha256` — 전송한 ZIP 검사에 사용
+
+이전 `spiking_act_1210_jay_data_models_100k.zip`의 데이터·추론 모델도 새 ZIP에 들어 있다.
+**새 ZIP 하나만 풀면 된다.** ZIP은 약 6.92 GB, 압축을 푼 파일은 약 7.55 GB다.
+USB는 exFAT 등 4 GiB보다 큰 파일을 지원하는 형식을 사용한다. 새 PC에는 두 사본을 위해 약 15 GB와
+Python 환경 및 추가 학습 결과를 저장할 공간을 확보한다.
+
+새 PC에서 1절의 `git clone`을 마친 뒤, `README_update.md`와 `eval.py`가 보이는 **저장소 루트**에서 아래 명령으로 받을 폴더를 만든다.
+
+```bash
+mkdir -p dist
+pwd
+```
+
+두 파일을 방금 출력한 경로 아래의 `dist/`로 옮긴다. 예를 들어 저장소가 `~/spiking_act`이면
+`~/spiking_act/dist/`에 넣는다. 다음 명령은 **저장소 루트**에서 실행한다. ZIP 검사가 `OK`일 때만 압축을 푼다.
+
+```bash
+(
+  set -e
+  (cd dist && sha256sum -c spiking_act_1210_jay_resume_100k.zip.sha256)
+  unzip -n dist/spiking_act_1210_jay_resume_100k.zip -d .
+  sha256sum --quiet -c runs/transfer_resume_100k/SHA256SUMS
+  uv run --frozen --extra snn python -m data.validate data/episodes
+)
+```
+
+`unzip -n`은 기존 파일을 유지한다. ZIP 안의 `data/`와 `runs/`가 저장소 루트에 바로 생겨야 한다.
+`dist/data/`나 `data/data/`가 생기면 압축을 푼 위치를 확인한다. 두 번째 체크섬 검사는 성공하면 출력이 없다.
+기존 실험 파일과 충돌해 검사가 실패하면 새 경로에 저장소를 복제한 뒤 다시 푼다.
+
+- `data/episodes/`에 `episode_000000.hdf5`부터 `episode_000219.hdf5`까지 220개가 들어간다.
+- `data/splits.json`과 `data/dataset_stats.json`은 학습 200개, 검증 20개에 사용한 원본이다.
+- `runs/torch_cache/hub/checkpoints/resnet18-f37072fd.pth`는 2절에서 설정한 `TORCH_HOME`으로 읽는다.
+- `runs/b_t4/encoder/eval_official/obs_dump.pt`는 에너지 비교에 쓴 공통 관측 64개다.
+- `runs/transfer_resume_100k/START_HERE.md`에 이 실행 안내가 들어 있다.
+
+#### 데이터셋 TAR만 별도로 받은 경우
 
 기존 PC에서 `snn-act_episodes_v0.1.tar`와 `snn-act_episodes_v0.1.tar.sha256`를 전달받아 새 PC의 저장소 루트에 놓는다.
 원본 archive SHA-256은 `8ab1a93bed72e1a68446b2fc2f0477a16cf97cb710ec424dc527a6fd0fccf0a6`이다.
@@ -103,13 +147,18 @@ uv run --frozen --extra snn python -m data.validate data/episodes
 `data/episodes/episode_000000.hdf5`~`episode_000219.hdf5`가 있어야 한다.
 `data/splits.json`(train 200 / val 20)과 `data/dataset_stats.json`은 Git의 기존 파일을 사용한다.
 
-### 4. 기존 학습 모델을 다른 PC로 옮기기
+### 4. 압축 해제 후 세 모델의 위치
 
-| 모델 | 옮겨야 할 원본 checkpoint | 선택 step |
-|---|---|---:|
-| Encoder-only | `runs/b_t4_100k/encoder/selected.pt` | 80k |
-| Encoder+backbone | `runs/b_t4_100k/encoder_backbone/selected.pt` | 100k |
-| Backbone-only | `runs/b_t4_backbone_only_100k/backbone_only/selected.pt` | 90k |
+| 모델 | 저장소 루트 기준 폴더 | 공식 평가용 `selected.pt` | 검증 L1 최저 `best.pt` | 이어 학습용 `last.pt` |
+|---|---|---:|---:|---:|
+| Encoder-only | `runs/b_t4_100k/encoder` | 80k | 95k | 100k |
+| Encoder+backbone | `runs/b_t4_100k/encoder_backbone` | 100k | 68k | 100k |
+| Backbone-only | `runs/b_t4_backbone_only_100k/backbone_only` | 90k | 93k | 100k |
+
+각 폴더에는 위 세 체크포인트와 학습에 사용한 `config.yaml`, 100k까지의 `metrics.jsonl`이 있다.
+추론할 때는 해당 폴더의 `selected.pt`를 사용한다. 통합 ZIP을 풀었다면 아래 TAR 생성·해제 과정은 생략한다.
+
+#### 추론용 TAR만 별도로 전달할 경우
 
 기존 PC에서 아래처럼 묶을 수 있다. 공통 에너지 비교에 사용할 관측 dump도 함께 포함한다.
 
@@ -146,7 +195,7 @@ uv run --frozen --extra snn python eval.py --policy spiking_act \
 ```
 
 `runs/new_pc_smoke/backbone_only/results.json`과 `video_seed200000_*.mp4`가 생성된다.
-다른 두 모델은 위 표의 `--ckpt` 경로와 새 `--out` 경로로 바꾼다. CPU 정책 추론은 `--device cpu`를 사용한다.
+다른 두 모델은 4절의 폴더에 `/selected.pt`를 붙여 `--ckpt`에 지정하고 새 `--out` 경로를 사용한다. CPU 정책 추론은 `--device cpu`를 사용한다.
 이 MuJoCo 평가는 HDF5에서 이미지를 읽는 방식이 아니라 매 step 카메라를 렌더링하므로 HDF5 데이터가 필요하지 않다.
 
 공식 100개 시드 평가와 실제 관측 64개 저장:
@@ -211,29 +260,57 @@ nohup uv run --frozen --extra snn python -u -m policy.spiking_act.three_case \
 진행 단계는 `runs/new_pc_backbone_only_bg/status.json`, 학습 수치는
 `overfit_backbone_only/metrics.jsonl`과 `backbone_only/metrics.jsonl`에서 확인한다.
 
-### 7. 중단된 학습 재개
+### 7. 다른 PC에서 100k부터 이어 학습하기
 
-**같은 새 PC의 같은 경로**에서 중단된 스위트를 이어갈 때는 처음과 같은 옵션에 `--resume`을 추가한다.
+3절의 통합 ZIP을 풀고 2절의 환경 변수를 설정한다. **세 모델 모두 `last.pt`의 시작점이 100,000 step**이다.
+여기에는 모델 가중치, AdamW 상태, FP16 스케일러, Python·NumPy·PyTorch·CUDA 난수 상태가 있다.
+학습기는 현재 step과 seed로 다음 배치를 정한다. `best.pt`는 기존 최저 검증 오차를 기록한 모델이다.
+
+#### 처음 한 번만 작업 폴더 준비
+
+아래 Bash 예시는 Encoder-only를 이어 학습한다. 다른 모델은 `src`를 4절 표의 해당 폴더로 교체한다.
+원본을 보존하려고 새 작업 폴더에 네 파일만 복사한다. 작업 폴더가 이미 있으면 복사를 중단한다.
+
+```bash
+src=runs/b_t4_100k/encoder
+out="runs/continued/${src##*/}"
+(
+  set -e
+  mkdir -p runs/continued
+  mkdir "$out"
+  cp "$src"/{last.pt,best.pt,config.yaml,metrics.jsonl} "$out/"
+)
+```
+
+#### 학습 실행 또는 중단 후 재개
+
+같은 터미널에서는 위에서 지정한 `out`을 그대로 사용한다. 새 터미널에서는 저장소 루트에서 2절의 환경 변수를 설정한 뒤
+해당 모델에 맞게 `out=runs/continued/encoder`, `out=runs/continued/encoder_backbone`,
+`out=runs/continued/backbone_only` 중 한 줄을 실행한다. 아래 예시는 50,000 step을 더 진행해 총 150,000 step에서 종료한다.
+
+```bash
+uv run --frozen --extra snn python -u -m policy.spiking_act.train \
+  --config "${out:?작업 폴더를 먼저 지정하세요}/config.yaml" --out "$out" --resume --steps 150000 \
+  --micro-batch-size 2 --workers 2 --precision fp16 --device cuda
+```
+
+첫 실행 로그에서 `step 100000/150000`을 확인한다. `--steps`는 누적 목표이므로 현재 step보다 커야 한다.
+실행 중 `last.pt`가 갱신되고 `metrics.jsonl`에 로그가 이어진다. 중단 후에는 **복사 과정을 건너뛰고 같은 실행 명령**을 사용한다.
+작업 폴더는 처음에 모델당 약 1.24 GB를 차지하며 기존 설정대로 5,000 step마다 약 620 MB의 체크포인트가 추가된다.
+모델, 데이터, seed, 학습률, 배치 크기와 FP16 설정은 원본대로 유지한다.
+이 명령은 학습과 검증만 수행한다. 추가 학습 결과를 추론하려면 5절에서 `--ckpt "$out/last.pt"`와 새 평가 폴더를 지정한다.
+
+기존 PC의 스위트 실행 기록에는 절대 경로가 들어 있어 PC를 옮길 때는 위 개별 학습기를 사용한다.
+저장된 `config.yaml`의 `meta.config_file`은 원본 경로를 기록한 값이다. 실제 설정은 `--config`에서 읽는다.
+
+#### 같은 PC에서 시작한 스위트가 중단된 경우
+
+6절에서 시작한 스위트를 **같은 PC의 같은 경로**에서 이어갈 때는 처음과 같은 옵션에 `--resume`을 추가한다.
 
 ```bash
 uv run --frozen --extra snn python -m policy.spiking_act.three_case \
   --execute --resume --cases backbone_only --out runs/new_pc_backbone_only_100k --device cuda
 ```
-
-**다른 PC에서 중단한 모델을 옮겨 이어 학습**할 때는 이전 실행의 `last.pt`, `config.yaml`, `metrics.jsonl`과
-존재하는 경우 `best.pt`를 새 출력 폴더(예: `runs/transferred_backbone_only/`)에 복사하고 개별 학습기를 사용한다.
-아래는 100k에 미달한 checkpoint를 전달받은 경우다. seed·모델·데이터·배치·precision·학습률은 원본과 같아야 한다.
-
-```bash
-uv run --frozen --extra snn python -m policy.spiking_act.train \
-  --config policy/spiking_act/configs/three_case_100k/backbone_only.yaml \
-  --out runs/transferred_backbone_only --steps 100000 \
-  --micro-batch-size 2 --workers 2 --precision fp16 --device cuda --resume
-```
-
-이미 100k까지 끝난 `last.pt`라면 목표를 `--steps 150000`처럼 더 크게 설정해야 한다.
-원래 PC의 스위트 manifest에는 절대 경로가 들어 있으므로, 이를 다른 PC로 복사하고
-스위트 `--resume`만 실행하는 방식은 지원하지 않는다. 위 개별 학습기를 이용한다.
 
 ### 8. 공통 입력으로 에너지 계산·결과 그래프 재생성
 
@@ -254,9 +331,10 @@ uv run --frozen --extra snn python -m energy \
 uv run --frozen --extra snn python -m policy.spiking_act.compare_three_cases --out /tmp/new_pc_graphs
 ```
 
-확인 범위: 현재 PC에서 쉘/Python 예시 문법, CLI 옵션, 10k→100k 실행 계획과
-컴파일러 없는 LIF PyTorch CUDA 전후향 계산을 확인했다. 다른 PC의 전체 실행은 미검증이며,
-CPU/GPU·드라이버·커널 구현 차이에 따른 bitwise 재현은 보장하지 않는다.
+이 PC의 별도 경로에서 ZIP을 풀고 HDF5 220개를 검증했다. 세 모델 모두 복사본에서 CUDA FP16으로
+100,000 → 100,001 step을 실행해 AdamW 상태 갱신, 학습·검증 로그 추가, `last.pt` 저장을 확인했다.
+이때 검증은 `--val-batches 1`로 줄였다. ZIP에는 100,000 step 원본을 담았다.
+다른 PC에서의 전체 실행은 미검증이며, GPU·드라이버·커널에 따라 수치가 달라질 수 있다.
 
 ---
 
