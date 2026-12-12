@@ -1,0 +1,266 @@
+{
+  "training_budget": 100000,
+  "training_seed": 0,
+  "T": 4,
+  "train_episodes": 200,
+  "val_episodes": 20,
+  "official_episodes_per_model": 100,
+  "exec_horizon": 20,
+  "temporal_ensembling": false,
+  "models": [
+    {
+      "key": "encoder_only",
+      "label": "Encoder-only",
+      "initialization": "30k resume + 70k",
+      "selected_step": 80000,
+      "selected_sha256": "8b457e000012f1341209bfafc42d7bb9ad216306f69921428fd069ce2cdfeb36",
+      "official": {
+        "episodes": 100,
+        "success_rate": 0.99,
+        "success_rate_ref_1p5cm": 0.9,
+        "num_success": 99,
+        "num_success_ref_1p5cm": 90,
+        "num_forward_mean": 9.97,
+        "num_forward_total": 997,
+        "steps_mean": 189.27,
+        "final_xy_dist_mean": 0.008242890912950072,
+        "final_xy_dist_median": 0.007061969949864637,
+        "forward_ms_mean": 23.374303633951705,
+        "success_ref_tol": 0.015
+      },
+      "final_train": {
+        "step": 100000,
+        "split": "train",
+        "loss": 0.034481763353105634,
+        "l1": 0.03407089355572773,
+        "kl": 4.1086971759796145e-05,
+        "sec_per_step": 0.41825570610002616,
+        "amp_scale": 262144.0,
+        "peak_memory_mb": 1724.756992
+      },
+      "final_validation": {
+        "step": 100000,
+        "split": "val",
+        "loss": 0.05887065482325852,
+        "l1": 0.058629478048533204,
+        "kl": 2.411767840385437e-05,
+        "l1_infer": 0.058583538942039014,
+        "l1_infer_rad": 0.014776670020073652
+      },
+      "optimizer_updates": 99959,
+      "energy_per_forward_mj": 33.7303458414,
+      "energy_per_episode_mj": 336.29154803875804,
+      "energy_modules": {
+        "backbone": {
+          "dense_equivalent_mac": 5677547520.0,
+          "analog_mac": 5677547520.0,
+          "synaptic_ac": 0.0,
+          "energy_mj": 26.116718591999998
+        },
+        "glue": {
+          "dense_equivalent_mac": 20480.0,
+          "analog_mac": 20480.0,
+          "synaptic_ac": 0.0,
+          "energy_mj": 9.4208e-05
+        },
+        "encoder": {
+          "dense_equivalent_mac": 11641356288.0,
+          "analog_mac": 429981696.0,
+          "synaptic_ac": 4793073278.0,
+          "energy_mj": 6.2916817518
+        },
+        "decoder": {
+          "dense_equivalent_mac": 287195136.0,
+          "analog_mac": 287195136.0,
+          "synaptic_ac": 0.0,
+          "energy_mj": 1.3210976256
+        },
+        "head": {
+          "dense_equivalent_mac": 163840.0,
+          "analog_mac": 163840.0,
+          "synaptic_ac": 0.0,
+          "energy_mj": 0.000753664
+        }
+      },
+      "sources": {
+        "metrics": "policy/spiking_act/results/1210_jay_100k/encoder/metrics.jsonl",
+        "config": "policy/spiking_act/results/1210_jay_100k/encoder/config.yaml",
+        "selection": "policy/spiking_act/results/1210_jay_100k/encoder/selection.json",
+        "official": "policy/spiking_act/results/1210_jay_100k/encoder/eval_official/results.json",
+        "energy": "policy/spiking_act/results/1210_jay_100k/encoder/energy.json"
+      }
+    },
+    {
+      "key": "encoder_backbone",
+      "label": "Encoder+backbone",
+      "initialization": "30k resume + 70k",
+      "selected_step": 100000,
+      "selected_sha256": "cd7e56310f91e773e42c983257ce6017341c2b35c69b5c87541c0b3f919694bb",
+      "official": {
+        "episodes": 100,
+        "success_rate": 0.55,
+        "success_rate_ref_1p5cm": 0.23,
+        "num_success": 55,
+        "num_success_ref_1p5cm": 23,
+        "num_forward_mean": 12.26,
+        "num_forward_total": 1226,
+        "steps_mean": 239.91,
+        "final_xy_dist_mean": 0.07484407362358737,
+        "final_xy_dist_median": 0.02565172530308458,
+        "forward_ms_mean": 34.06320050825845,
+        "success_ref_tol": 0.015
+      },
+      "final_train": {
+        "step": 100000,
+        "split": "train",
+        "loss": 0.052672194807091725,
+        "l1": 0.0522681188244875,
+        "kl": 4.040759056806564e-05,
+        "sec_per_step": 0.6452422070095781,
+        "amp_scale": 131072.0,
+        "peak_memory_mb": 2543.503872
+      },
+      "final_validation": {
+        "step": 100000,
+        "split": "val",
+        "loss": 0.07884252146352083,
+        "l1": 0.07854559957515449,
+        "kl": 2.9692202806472777e-05,
+        "l1_infer": 0.07864836325403303,
+        "l1_infer_rad": 0.020653175176121294
+      },
+      "optimizer_updates": 99962,
+      "energy_per_forward_mj": 10.6297910565,
+      "energy_per_episode_mj": 130.32123835269,
+      "energy_modules": {
+        "backbone": {
+          "dense_equivalent_mac": 21626388480.0,
+          "analog_mac": 361267200.0,
+          "synaptic_ac": 1739604603.0,
+          "energy_mj": 3.2274732627
+        },
+        "glue": {
+          "dense_equivalent_mac": 20480.0,
+          "analog_mac": 20480.0,
+          "synaptic_ac": 0.0,
+          "energy_mj": 9.4208e-05
+        },
+        "encoder": {
+          "dense_equivalent_mac": 11641356288.0,
+          "analog_mac": 429981696.0,
+          "synaptic_ac": 4558284994.0,
+          "energy_mj": 6.0803722962
+        },
+        "decoder": {
+          "dense_equivalent_mac": 287195136.0,
+          "analog_mac": 287195136.0,
+          "synaptic_ac": 0.0,
+          "energy_mj": 1.3210976256
+        },
+        "head": {
+          "dense_equivalent_mac": 163840.0,
+          "analog_mac": 163840.0,
+          "synaptic_ac": 0.0,
+          "energy_mj": 0.000753664
+        }
+      },
+      "sources": {
+        "metrics": "policy/spiking_act/results/1210_jay_100k/encoder_backbone/metrics.jsonl",
+        "config": "policy/spiking_act/results/1210_jay_100k/encoder_backbone/config.yaml",
+        "selection": "policy/spiking_act/results/1210_jay_100k/encoder_backbone/selection.json",
+        "official": "policy/spiking_act/results/1210_jay_100k/encoder_backbone/eval_official/results.json",
+        "energy": "policy/spiking_act/results/1210_jay_100k/encoder_backbone/energy.json"
+      }
+    },
+    {
+      "key": "backbone_only",
+      "label": "Backbone-only",
+      "initialization": "independent 100k after 10k overfit gate",
+      "selected_step": 90000,
+      "selected_sha256": "3f1bb426fd3d63435b9c0536e9caf01321b8f7bff266a3673e72399794dbda1c",
+      "official": {
+        "episodes": 100,
+        "success_rate": 0.76,
+        "success_rate_ref_1p5cm": 0.55,
+        "num_success": 76,
+        "num_success_ref_1p5cm": 55,
+        "num_forward_mean": 10.95,
+        "num_forward_total": 1095,
+        "steps_mean": 211.01,
+        "final_xy_dist_mean": 0.04390677626487252,
+        "final_xy_dist_median": 0.013569574503000562,
+        "forward_ms_mean": 23.443096104025372,
+        "success_ref_tol": 0.015
+      },
+      "final_train": {
+        "step": 100000,
+        "split": "train",
+        "loss": 0.0562464372755494,
+        "l1": 0.05577936216071214,
+        "kl": 4.670750349760056e-05,
+        "sec_per_step": 0.4090873756306246,
+        "amp_scale": 32768.0,
+        "peak_memory_mb": 1932.788224
+      },
+      "final_validation": {
+        "step": 100000,
+        "split": "val",
+        "loss": 0.0724054990010336,
+        "l1": 0.07220478110481053,
+        "kl": 2.0071789622306822e-05,
+        "l1_infer": 0.07220472731627524,
+        "l1_infer_rad": 0.018537923601688818
+      },
+      "optimizer_updates": 99965,
+      "energy_per_forward_mj": 18.241114953300002,
+      "energy_per_episode_mj": 199.740208738635,
+      "energy_modules": {
+        "backbone": {
+          "dense_equivalent_mac": 21626388480.0,
+          "analog_mac": 361267200.0,
+          "synaptic_ac": 2077534005.0,
+          "energy_mj": 3.5316097245000004
+        },
+        "glue": {
+          "dense_equivalent_mac": 20480.0,
+          "analog_mac": 20480.0,
+          "synaptic_ac": 0.0,
+          "energy_mj": 9.4208e-05
+        },
+        "encoder": {
+          "dense_equivalent_mac": 2910339072.0,
+          "analog_mac": 2910339072.0,
+          "synaptic_ac": 0.0,
+          "energy_mj": 13.3875597312
+        },
+        "decoder": {
+          "dense_equivalent_mac": 287195136.0,
+          "analog_mac": 287195136.0,
+          "synaptic_ac": 0.0,
+          "energy_mj": 1.3210976256
+        },
+        "head": {
+          "dense_equivalent_mac": 163840.0,
+          "analog_mac": 163840.0,
+          "synaptic_ac": 0.0,
+          "energy_mj": 0.000753664
+        }
+      },
+      "sources": {
+        "metrics": "policy/spiking_act/results/1210_jay_backbone_only_100k/backbone_only/metrics.jsonl",
+        "config": "policy/spiking_act/results/1210_jay_backbone_only_100k/backbone_only/config.yaml",
+        "selection": "policy/spiking_act/results/1210_jay_backbone_only_100k/backbone_only/selection.json",
+        "official": "policy/spiking_act/results/1210_jay_backbone_only_100k/backbone_only/eval_official/results.json",
+        "energy": "policy/spiking_act/results/1210_jay_backbone_only_100k/backbone_only/energy.json"
+      }
+    }
+  ],
+  "energy_interpretation": "45 nm / 32-bit arithmetic estimate, not measured GPU power",
+  "common_obs_sha256": "70c3a4e0f9fdfd59ea0816bd79d72713e89b71c56cabe374bef27104a4917291",
+  "common_observations": 64,
+  "costs_pj": {
+    "ac": 0.9,
+    "mac": 4.6
+  },
+  "common_obs_local_path": "runs/b_t4/encoder/eval_official/obs_dump.pt"
+}

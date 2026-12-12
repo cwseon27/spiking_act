@@ -1,5 +1,105 @@
 # 담당 B 학습 결과 업데이트 — `1210_jay`
 
+## 2026-12-12 추가: 세 케이스 100k 비교 완료
+
+**Backbone-only의 10k 과적합 검증과 100k 본 학습·평가·에너지 계산까지 완료했다.**
+Backbone-only 완료 시각은 2026-12-12 09:54 한국시간이다. 세 모델 모두 총 100k iteration 학습 예산을 완료했다.
+
+| 케이스 | Backbone | Policy encoder | Decoder / head / CVAE |
+|---|---|---|---|
+| Encoder-only | ANN | SNN, T=4 | ANN |
+| Encoder+backbone | SNN, T=4 | SNN, T=4 | ANN |
+| Backbone-only | **SNN, T=4** | **ANN** | ANN |
+
+ANN 모듈은 기존 구조를 사용하며 각 실험에서 함께 학습했다. 학습된 ANN ACT 가중치를 가져와 변환한 실험은 아니다.
+
+### 학습·선택·SNN/ANN 경계
+
+- 공통 조건: train 200 / val 20, seed 0, hidden 512, heads 8, FFN 3200, encoder 4층, decoder 1층, latent 32, chunk 40.
+- AdamW lr/backbone lr=1e-5, weight decay=1e-4, L1+10 KL, FP16, microbatch 2, 유효 배치 8, RTX 3050 Laptop 4 GB.
+- Encoder-only / Encoder+backbone은 기존 30k 상태에서 optimizer·AMP scaler·RNG·sampler를 복원해 70k를 추가했다.
+- Backbone-only는 **1개 에피소드 10k 과적합 검사**를 통과한 뒤, **별도 초기화한 모델**을 100k 학습했다.
+  - 과적합 seed 0: 175 step 성공, forward 9회, 최종 xy 오차 **4.21 mm**. 이 가중치를 본 학습에 넘기지 않았다.
+- 모든 backbone에 ImageNet 초기화를 사용했다. 본 학습 종료는 고정 100k이며 loss 기반 early stopping은 없다.
+- Dev 200000~200019 성공률 우선, 동률이면 xy 중앙값으로 선택한 후 같은 공식 100000~100099로 평가했다.
+- SNN backbone은 `mean_t(input_proj(spikes_t))`로 시간축을 제거한 실수 토큰을 반환한다.
+  Backbone-only의 ANN encoder는 이 `(B,N,D)` 토큰을 받는다. SNN encoder도 `mean_t(hidden_t)`를 ANN decoder에 전달한다.
+  이 평균 readout은 기존부터 구현된 동작이며, 이번 비교에서 readout 방식을 바꿔 성공률 개선을 검증한 것은 아니다.
+
+### 선택 모델의 성공률·추정 에너지
+
+성공률과 에너지는 **dev에서 선택된 체크포인트** 기준이며, 마지막 100k 모델의 loss와 구분한다.
+공용 `eval.py`, exec_horizon=20, temporal ensembling=false를 사용했다.
+
+| 항목 | Encoder-only | Encoder+backbone | Backbone-only |
+|---|---:|---:|---:|
+| 공식 성공률, 3 cm | **99/100 (99%)** | **55/100 (55%)** | **76/100 (76%)** |
+| 참고 성공률, 1.5 cm | 90% | 23% | 55% |
+| 선택 체크포인트 | 80k | 100k | 90k |
+| 최종 xy 거리 중앙값, 전체 100개 | 7.06 mm | 25.65 mm | 13.57 mm |
+| 평균 forward/에피소드 | 9.97 | 12.26 | 10.95 |
+| 추정 에너지/forward | 33.730 mJ | 10.630 mJ | 18.241 mJ |
+| 추정 에너지/에피소드 | 336.292 mJ | 130.321 mJ | 199.740 mJ |
+| GPU forward 지연 평균 | 23.37 ms | 34.06 ms | 23.44 ms |
+
+이번 조건에서 Backbone-only는 **성공률과 추정 에너지 모두 다른 두 케이스 사이**에 위치했다.
+모든 행에 같은 실제 관측 64개를 사용했다. 에피소드 에너지는 평균 mJ/forward × 공식 평가 평균 forward 횟수다.
+45 nm/32-bit MAC 4.6 pJ, AC 0.9 pJ의 산술 이론 추정이며 GPU 전력 실측이 아니다.
+정규화·softmax·bias·뉴런 갱신·원소 덧셈·메모리 접근·전처리·CVAE는 집계에서 제외했다.
+공통 입력은 로컬 `runs/b_t4/encoder/eval_official/obs_dump.pt`이며 SHA-256은
+`70c3a4e0f9fdfd59ea0816bd79d72713e89b71c56cabe374bef27104a4917291`이다.
+학습된 ANN baseline 성공률은 포함하지 않았고, 학습 seed 1개 결과로 모듈별 차이의 원인을 분리해 검증하지 않았다.
+
+### 마지막 100k 모델의 loss
+
+총 loss = `L1 + 10 × KL`. 아래는 각 모델의 **마지막 100k iteration** 로그다.
+
+| 지표 | Encoder-only | Encoder+backbone | Backbone-only |
+|---|---:|---:|---:|
+| Train 총 loss | 0.034482 | 0.052672 | 0.056246 |
+| Train L1 | 0.034071 | 0.052268 | 0.055779 |
+| Validation 총 loss | 0.058871 | 0.078843 | 0.072405 |
+| Validation 추론 L1 | 0.058584 | 0.078648 | 0.072205 |
+| 실제 optimizer update | 99,959 | 99,962 | 99,965 |
+
+### 세 케이스 보고서·그래프와 소스 경로
+
+| 자료 | 이 브랜치에 포함된 경로 | 원본/출처 |
+|---|---|---|
+| 세 케이스 종합 보고서 | [세 케이스 RESULTS.md](policy/spiking_act/results/1210_jay_three_case_100k/RESULTS.md) | 아래 각 실행의 공개된 수치 스냅샷에서 생성 |
+| 세 케이스 학습 곡선·성공률/에너지 그래프 | [comparison.png](policy/spiking_act/results/1210_jay_three_case_100k/comparison.png) | 세 metrics.jsonl의 train `l1` / val `l1_infer`, 공식 `summary.success_rate`, `energy_per_episode_mj` |
+| 종합 보고서·그래프 생성 코드 | [compare_three_cases.py](policy/spiking_act/compare_three_cases.py) | GPU·checkpoint 없이 공개된 수치만 읽어 생성 |
+| 세 케이스 비교 수치·최종 loss | [comparison.json](policy/spiking_act/results/1210_jay_three_case_100k/comparison.json) | 세 모델의 선택·공식 평가·에너지·학습 로그를 검증 후 집계 |
+| 종합 그래프 입력·코드·PNG SHA-256 | [종합 sources.json](policy/spiking_act/results/1210_jay_three_case_100k/sources.json) | 입력별 repository 경로와 실제 runs 원본 경로 |
+| Backbone-only 원본 실행 보고서 | [Backbone-only RESULTS.md](policy/spiking_act/results/1210_jay_backbone_only_100k/RESULTS.md) | `runs/b_t4_backbone_only_100k/RESULTS.md` |
+| Backbone-only 원본 실행 그래프 | [Backbone-only results.png](policy/spiking_act/results/1210_jay_backbone_only_100k/results.png) | `runs/b_t4_backbone_only_100k/results.png`; [three_case.py](policy/spiking_act/three_case.py) `write_report()` |
+| Backbone-only 학습 곡선 수치 | [metrics.jsonl](policy/spiking_act/results/1210_jay_backbone_only_100k/backbone_only/metrics.jsonl) | `runs/b_t4_backbone_only_100k/backbone_only/metrics.jsonl` |
+| Backbone-only 공식 평가 | [eval_official/results.json](policy/spiking_act/results/1210_jay_backbone_only_100k/backbone_only/eval_official/results.json) | 같은 실행 폴더의 공식 100개 결과 |
+| Backbone-only 에너지 | [energy.json](policy/spiking_act/results/1210_jay_backbone_only_100k/backbone_only/energy.json) | 같은 실행 폴더의 공통 관측 64개 에너지 추정 |
+| Backbone-only 선택·실제 설정 | [selection.json](policy/spiking_act/results/1210_jay_backbone_only_100k/backbone_only/selection.json), [config.yaml](policy/spiking_act/results/1210_jay_backbone_only_100k/backbone_only/config.yaml) | 같은 실행 폴더의 dev 선택 및 CLI 반영 설정 |
+| Backbone-only 10k 과적합 검증 | [seed 0 결과](policy/spiking_act/results/1210_jay_backbone_only_100k/overfit_backbone_only/eval_seed0/results.json) | `runs/b_t4_backbone_only_100k/overfit_backbone_only/eval_seed0/results.json` |
+| Backbone-only 소스·단계·완료 기록 | [suite_manifest.json](policy/spiking_act/results/1210_jay_backbone_only_100k/suite_manifest.json), [status.json](policy/spiking_act/results/1210_jay_backbone_only_100k/status.json) | 실행 시작의 소스 42개 SHA-256, 10k/100k 계획, 최종 완료 상태 |
+| Backbone-only 원본/공개 체크섬 대응표 | [Backbone-only sources.json](policy/spiking_act/results/1210_jay_backbone_only_100k/sources.json) | 로컬 workspace 절대 경로 접두사만 제거하고 수치는 그대로 공개 |
+| 기존 두 모델의 원본 수치 | [Encoder 자료](policy/spiking_act/results/1210_jay_100k/encoder/), [Encoder+backbone 자료](policy/spiking_act/results/1210_jay_100k/encoder_backbone/) | `runs/b_t4_100k/<case>/` (아래 12/11 기록 참조) |
+| 세 케이스 설정·실행기·경계 검증 | [설명서](policy/spiking_act/THREE_CASE_100K.md), [설정](policy/spiking_act/configs/three_case_100k/), [three_case.py](policy/spiking_act/three_case.py), [tests](policy/spiking_act/tests/test_three_case.py) | Backbone-only 실제 실행은 `--cases backbone_only --common-obs ...` 사용 |
+
+![세 케이스 100k 학습 곡선과 성공률·에너지 비교](policy/spiking_act/results/1210_jay_three_case_100k/comparison.png)
+
+종합 보고서와 그래프 재생성:
+
+```bash
+uv sync --extra snn
+uv run python -m policy.spiking_act.compare_three_cases
+# 원본 산출물을 보존하며 재생성 결과만 확인할 때
+uv run python -m policy.spiking_act.compare_three_cases --out /tmp/three_case_replot
+```
+
+선택 모델은 로컬 `runs/b_t4_100k/encoder/selected.pt`, `runs/b_t4_100k/encoder_backbone/selected.pt`,
+`runs/b_t4_backbone_only_100k/backbone_only/selected.pt`에 있다.
+모델·HDF5·원본 관측 `.pt`·영상은 기존 규칙에 따라 git에 포함하지 않는다.
+
+---
+
 ## 2026-12-11 추가: Encoder-only / Encoder+backbone 총 100k 완료
 
 **두 모델의 100k 학습, dev 체크포인트 선택, 공식 100개 시드 평가, 공통 관측 기반 에너지 비교를 완료했다.**

@@ -1,0 +1,112 @@
+{
+  "policy": "spiking_act",
+  "ckpt": "runs/b_t4_backbone_only_100k/overfit_backbone_only/last.pt",
+  "ckpt_step": 10000,
+  "interface_version": "0.1",
+  "official_seeds": false,
+  "seed_set": "custom",
+  "seeds": [
+    0
+  ],
+  "eval": {
+    "seeds_file": "configs/eval_seeds.json",
+    "official_episodes": 100,
+    "exec_horizon": 20,
+    "temporal_ensembling": false,
+    "temporal_ensembling_k": 0.01,
+    "success_ref_tol": 0.015
+  },
+  "device": "cuda",
+  "summary": {
+    "episodes": 1,
+    "success_rate": 1.0,
+    "success_rate_ref_1p5cm": 1.0,
+    "num_success": 1,
+    "num_success_ref_1p5cm": 1,
+    "num_forward_mean": 9.0,
+    "num_forward_total": 9,
+    "steps_mean": 175.0,
+    "final_xy_dist_mean": 0.0042055720744785235,
+    "final_xy_dist_median": 0.0042055720744785235,
+    "forward_ms_mean": 24.373681879498893,
+    "success_ref_tol": 0.015
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "success": true,
+      "success_ref": true,
+      "steps": 175,
+      "num_forward": 9,
+      "final_xy_dist": 0.0042055720744785235,
+      "forward_ms_mean": 24.373681879498893
+    }
+  ],
+  "config": {
+    "seed": 0,
+    "policy": {
+      "name": "spiking_act",
+      "backbone": {
+        "name": "spiking_resnet18",
+        "T": 4,
+        "neuron": {
+          "name": "spiking_lif",
+          "tau": 2.0,
+          "threshold": 1.0,
+          "decay_input": false,
+          "detach_reset": true
+        }
+      },
+      "encoder": "transformer",
+      "decoder": "transformer",
+      "head": "linear",
+      "cvae_encoder": "transformer",
+      "hidden_dim": 512,
+      "nheads": 8,
+      "dim_feedforward": 3200,
+      "enc_layers": 4,
+      "dec_layers": 1,
+      "latent_dim": 32,
+      "chunk_size": 40,
+      "dropout": 0.1,
+      "activation": "relu",
+      "norm": "layernorm",
+      "backbone_norm": "frozen_batchnorm2d",
+      "pretrained_backbone": true
+    },
+    "train": {
+      "log_every": 100,
+      "val_every": 1000,
+      "val_batches": 1,
+      "num_workers": 2,
+      "grad_clip": null,
+      "kl_weight": 10.0,
+      "lr": 1e-05,
+      "lr_backbone": 1e-05,
+      "weight_decay": 0.0001,
+      "batch_size": 8,
+      "num_steps": 10000,
+      "ckpt_every": 5000,
+      "micro_batch_size": 2,
+      "precision": "fp16",
+      "sampler": "epoch permutations indexed by update step"
+    },
+    "data": {
+      "episodes_dir": "data/episodes",
+      "stats": "data/dataset_stats.json",
+      "splits": "data/splits.json",
+      "num_episodes": 1
+    },
+    "meta": {
+      "interface_version": "0.1",
+      "git_commit": "65027f1",
+      "config_file": "policy/spiking_act/configs/three_case_100k/backbone_only.yaml",
+      "trainer": "policy.spiking_act.train",
+      "device": "cuda",
+      "lif_cuda_implementation": "auto",
+      "torch_version": "2.15.0+cu132",
+      "spikingjelly_version": "2.1.0",
+      "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+    }
+  }
+}
