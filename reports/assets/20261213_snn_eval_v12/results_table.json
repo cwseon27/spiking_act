@@ -1,0 +1,155 @@
+{
+  "encoder": {
+    "reported": {
+      "step": 80000,
+      "seed_set": "official",
+      "n": 100,
+      "sr": 0.99,
+      "sr_ref": 0.9,
+      "xy_median_mm": 7.061969949864637,
+      "xy_mean_mm": 8.242890912950072,
+      "fwd": 9.97,
+      "failures": null,
+      "hard": {
+        "episodes": 28,
+        "success_rate": 0.9642857142857143,
+        "success_rate_ref_1p5cm": 0.8928571428571429
+      },
+      "easy": {
+        "episodes": 72,
+        "success_rate": 1.0,
+        "success_rate_ref_1p5cm": 0.9027777777777778
+      }
+    },
+    "v12": {
+      "step": 100000,
+      "seed_set": "official",
+      "n": 100,
+      "sr": 0.99,
+      "sr_ref": 0.9,
+      "xy_median_mm": 7.572880105038548,
+      "xy_mean_mm": 8.36960042992119,
+      "fwd": 9.79,
+      "failures": {
+        "grasp": 0,
+        "drop": 1,
+        "place": 0,
+        "timeout": 0
+      },
+      "hard": {
+        "episodes": 28,
+        "success_rate": 0.9642857142857143,
+        "success_rate_ref_1p5cm": 0.8214285714285714
+      },
+      "easy": {
+        "episodes": 72,
+        "success_rate": 1.0,
+        "success_rate_ref_1p5cm": 0.9305555555555556
+      }
+    },
+    "v12_selection": 100000,
+    "reported_failures_recount": null
+  },
+  "encoder_backbone": {
+    "reported": {
+      "step": 100000,
+      "seed_set": "official",
+      "n": 100,
+      "sr": 0.55,
+      "sr_ref": 0.23,
+      "xy_median_mm": 25.65172530308458,
+      "xy_mean_mm": 74.84407362358738,
+      "fwd": 12.26,
+      "failures": null,
+      "hard": {
+        "episodes": 28,
+        "success_rate": 0.5,
+        "success_rate_ref_1p5cm": 0.21428571428571427
+      },
+      "easy": {
+        "episodes": 72,
+        "success_rate": 0.5694444444444444,
+        "success_rate_ref_1p5cm": 0.2361111111111111
+      }
+    },
+    "v12": {
+      "step": 100000,
+      "seed_set": "official",
+      "n": 100,
+      "sr": 0.46,
+      "sr_ref": 0.23,
+      "xy_median_mm": 36.8170753361209,
+      "xy_mean_mm": 85.26249300072612,
+      "fwd": 12.67,
+      "failures": {
+        "grasp": 48,
+        "drop": 1,
+        "place": 2,
+        "timeout": 3
+      },
+      "hard": {
+        "episodes": 28,
+        "success_rate": 0.32142857142857145,
+        "success_rate_ref_1p5cm": 0.14285714285714285
+      },
+      "easy": {
+        "episodes": 72,
+        "success_rate": 0.5138888888888888,
+        "success_rate_ref_1p5cm": 0.2638888888888889
+      }
+    },
+    "v12_selection": 100000,
+    "reported_failures_recount": null
+  },
+  "backbone_only": {
+    "reported": {
+      "step": 90000,
+      "seed_set": "official",
+      "n": 100,
+      "sr": 0.76,
+      "sr_ref": 0.55,
+      "xy_median_mm": 13.569574503000561,
+      "xy_mean_mm": 43.90677626487252,
+      "fwd": 10.95,
+      "failures": null,
+      "hard": {
+        "episodes": 28,
+        "success_rate": 0.75,
+        "success_rate_ref_1p5cm": 0.5714285714285714
+      },
+      "easy": {
+        "episodes": 72,
+        "success_rate": 0.7638888888888888,
+        "success_rate_ref_1p5cm": 0.5416666666666666
+      }
+    },
+    "v12": {
+      "step": 90000,
+      "seed_set": "official",
+      "n": 100,
+      "sr": 0.76,
+      "sr_ref": 0.53,
+      "xy_median_mm": 13.701017614408599,
+      "xy_mean_mm": 42.710404829100455,
+      "fwd": 10.79,
+      "failures": {
+        "grasp": 22,
+        "drop": 0,
+        "place": 1,
+        "timeout": 1
+      },
+      "hard": {
+        "episodes": 28,
+        "success_rate": 0.75,
+        "success_rate_ref_1p5cm": 0.6071428571428571
+      },
+      "easy": {
+        "episodes": 72,
+        "success_rate": 0.7638888888888888,
+        "success_rate_ref_1p5cm": 0.5
+      }
+    },
+    "v12_selection": 90000,
+    "reported_failures_recount": null
+  }
+}
