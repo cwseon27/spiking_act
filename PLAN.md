@@ -265,6 +265,9 @@ info: {"success", "cube_pos", "target_pos", "step"}
 | backbone | ResNet18 ImageNet 사전학습, BatchNorm 고정 | |
 | 학습량 | 30k step부터 시작, 5k마다 체크포인트 | val L1과 롤아웃으로 선택 |
 
+→ **실제 본 학습 (2026-12-09)**: act.yaml은 그대로 두고 CLI로 `--steps 100000 --ckpt-every 10000`
+(val은 act.yaml 그대로 1k마다). 체크포인트는 롤아웃(dev 시드, v1.0은 20개, v1.1부터 100개)으로 고른다 (Phase 5).
+
 - 데이터 (Phase 3에서 정함): `train.py --num-episodes {50,100,200}` = `data.dataset.make_datasets(K, N)` (train[:N], val 20개 고정).
   정규화 통계는 항상 `data/dataset_stats.json` (train 200개 기준, N과 무관). batch는 원시값이므로 정책의 `forward`와
   `predict_chunk`가 같은 `Normalizer` / `images_to_float`로 내부에서 정규화한다.
@@ -273,15 +276,20 @@ info: {"success", "cube_pos", "target_pos", "step"}
     - train L1(정규화, dropout 포함) 0.41 → 0.031.
     - 추론 경로(z = 0) L1 0.032 (팔 0.0065 rad).
     - `eval.py --seeds 0` 롤아웃 **성공** (179 step, 최종 xy 3.9 mm).
-- [ ] 전체 학습, train/val 곡선 저장
-  → `train.py`는 구현했다 (metrics.jsonl, step/best/last 체크포인트, --resume). 전체 학습은 아직 하지 않았다.
+- [x] 전체 학습, train/val 곡선 저장
+  → 6개 실행, 모두 100k step 완료 (2026-12-09, RTX 5090, 2개씩 동시 실행, 실행당 약 50~59분).
+    - 본 학습 `runs/act_n200_s{0,1,2}` (200 ep, seed 0/1/2), 데이터 양 `runs/act_n{50,100}_s0`,
+      작은 ANN `runs/act_small_n200_s0` (`configs/act_small.yaml`: D 256, ff 1024).
+    - 곡선: `runs/<실행>/metrics.jsonl`, 그림 `runs/<실행>/ckpt_selection.png` (dev 성공률 + val `l1_infer`).
+    - seed 0 val `l1_infer` (정규화): 10k 0.090 → 50k 0.062 → 100k 0.058 (최저 0.054 @ 90k). 70k 이후 0.054~0.063에서 평탄.
+      200 ep 3개 seed 모두 100k에서 0.057~0.062. 50 ep는 0.087, 100 ep는 0.071에서 평탄 (데이터가 적을수록 높음).
 - [x] 모듈별 파라미터 수와 FLOPs 표. 팀원이 어느 모듈을 바꿀지 정하는 근거가 된다.
   → ~~`fvcore` 또는 `thop`~~ torch 내장 `FlopCounterMode`를 썼다 (`tools/profile_modules.py`, 의존성 추가 없음).
     추론 8.88 GMAC 중 backbone 64%, encoder 33%다. 표는 `HANDOFF.md` 7절에 있다.
 
 **완료 기준**
-- 단위 테스트 통과, 과적합 테스트 통과, val L1이 수렴.
-- 모듈별 FLOPs 표를 `HANDOFF.md`에 기록.
+- [x] 단위 테스트 통과, 과적합 테스트 통과, val L1이 수렴. → `pytest -q` 49 passed, val `l1_infer`가 60k 이후 평탄 (위).
+- [x] 모듈별 FLOPs 표를 `HANDOFF.md`에 기록. (7절, 작은 ANN 포함)
 
 > 프롬프트 (4-1): `PLAN.md의 Phase 4-1을 수행해. CLAUDE.md의 코드 작성 원칙(직접 구현한 attention, make_activation, registry)을 지켜.`
 > 프롬프트 (4-2): `PLAN.md의 Phase 4-2를 수행해. 먼저 과적합 테스트를 통과시키고 나서 전체 학습을 돌려.`
@@ -289,13 +297,13 @@ info: {"success", "cube_pos", "target_pos", "step"}
 ---
 
 ## Phase 5. 평가 (`eval.py`)
-- [ ] `python eval.py --policy <name> --ckpt <path>` (공식 100 에피소드) / `--seed-set dev` (체크포인트 선택용 20 에피소드)
-  → 4-1에서 구현했다 (`configs/eval.yaml`, 아래 사양 전부, `--seeds` 비공식 평가 추가).
-    학습 안 된 정책 2 에피소드와 과적합 정책 seed 0으로 동작만 확인했다. 완료 기준(학습된 정책 50 에피소드)은 미검증이다.
+- [x] `python eval.py --policy <name> --ckpt <path>` (공식 100 에피소드) / `--seed-set dev` (체크포인트 선택용 dev 100 에피소드, v1.0은 20)
+  → 4-1에서 구현, Phase 5에서 보강: `--seed-set`, 실패 유형 분류 (`failure_type`: grasp / drop / place / timeout),
+    `--save-success N`, `--save-fail-per-type N`. 6개 실행의 선택된 체크포인트를 공식 100 에피소드로 평가했다.
   - 시드는 `configs/eval_seeds.json` (수집 시드 0~99999와 겹치지 않음). **(2026-12-09 보강)** 두 집합으로 나눈다.
     - 공식 `seeds` 100000~100099: **공식 평가 = 앞 100개** (`configs/eval.yaml` `official_episodes: 100`). 최종 보고에만 쓴다.
       이전의 공식 50개(100000~100049)는 이 100개의 앞부분이다.
-    - dev `dev_seeds` 200000~200019 (20개): 체크포인트 선택과 설정 결정용. 공식 시드는 선택에 쓰지 않는다.
+    - dev `dev_seeds` 200000~200099 (100개, v1.0은 앞 20개): 체크포인트 선택과 설정 결정용. 공식 시드는 선택에 쓰지 않는다.
   - 실행 방식 (config, ANN/SNN 공통): `exec_horizon = 20` (chunk 40개 중 20개 실행 후 재추론), temporal ensembling 꺼짐
   - 출력 `results.json`: 성공률, 에피소드별 성공/길이/**forward 횟수**, 설정 전체
   - `results.json`에 에피소드별 **최종 큐브-목표 xy 거리**를 기록하고, 성공률을 두 기준으로 보고한다:
@@ -304,27 +312,84 @@ info: {"success", "cube_pos", "target_pos", "step"}
     (Phase 2 허용 오차 실험: 파지가 닫힘 수직 축으로 25 mm 어긋나도 3 cm 기준으로는 성공하므로 참고 기준을 같이 둔다.)
   - `--save-video N`: 앞의 N개 에피소드 동영상
   - `--dump-obs N`: 정책 입력 배치 N개를 `.pt`로 저장 (팀원의 에너지 측정용 실제 입력)
-- [ ] 체크포인트 선택: 저장된 체크포인트들을 **dev 시드 20개**로 훑어 성공률(동률이면 최종 xy 거리 중앙값)로 고르고,
+- [x] 체크포인트 선택: 저장된 체크포인트들을 **dev 시드 20개**로 훑어 성공률(동률이면 최종 xy 거리 중앙값)로 고르고, (v1.0 규칙. v1.1 규칙은 6-2절)
   고른 체크포인트 하나만 **공식 시드 100개**로 평가해 보고한다 (공식 결과를 보고 체크포인트를 다시 고르지 않는다).
-- [ ] README의 결과 표와 진행 상황을 갱신한다 (`README.md` 2절, 6절)
+  → `tools/select_ckpt.py` (10k 간격 10개 x 6개 실행 = 60개 dev 평가). 선택: seed 0 70k, seed 1 80k, seed 2 **10k**,
+    50 ep 30k, 100 ep 80k, 작은 ANN 100k. dev 20개는 거의 포화(대부분 95~100%)라 선택이 잡음에 민감하다.
+    seed 2는 10k가 dev 100%로 뽑혀 공식 92%가 나왔다 (보고서 4절). 규칙대로 다시 고르지 않았다.
+- [x] README의 결과 표와 진행 상황을 갱신한다 (`README.md` 2절, 6절)
 
 **완료 기준**
-- 공식 평가 시드 100개에서 성공률 80% 이상. 못 미치면 원인 분석 후 조치 (데이터 200개로 증량, 학습량 증가, chunk/exec_horizon 조정 순).
-- `results.json`과 동영상 3개.
+- [x] 공식 평가 시드 100개에서 성공률 80% 이상. 못 미치면 원인 분석 후 조치 (데이터 200개로 증량, 학습량 증가, chunk/exec_horizon 조정 순).
+  → **본 학습 seed 0 (70k): 3 cm 99%, 1.5 cm 89%**, xy 거리 중앙값 6.5 mm, 에피소드당 forward 9.96회.
+    seed 3개: 3 cm 평균 96.3% [92, 99], 1.5 cm 83.7% [70, 92]. 50 ep만 78%로 80% 미만이다.
+- [x] `results.json`과 동영상 3개. → `runs/<실행>/eval_official/` (성공 3개 + 실패 유형별 1개)
 
 > 프롬프트: `PLAN.md의 Phase 5를 수행해. 성공률이 80%에 못 미치면 실패 동영상을 보고 원인을 분석한 뒤 조치안을 제안해줘. 조치는 내가 승인하면 진행해.`
 
 ---
 
 ## Phase 6. 인계 정리 (`HANDOFF.md`)
-- [ ] 태그 `v1.0-act-baseline`
-- [ ] 포함 내용
+- [x] 태그 `v1.0-act-baseline`
+- [x] 포함 내용 (HANDOFF.md 13~14절, 인계 파일 `dist/snn-act_act_baseline_v1.0.tar`)
   - 데이터 위치, `dataset_stats.json`, `splits.json`, 인터페이스 버전
   - ACT 체크포인트, `results.json`, 모듈별 FLOPs 표
   - 재현 명령 (수집, 학습, 평가)
   - 팀원 작업 규칙: `policy/spiking_act/`와 `energy/`만 수정, registry에 `spiking_*` 이름으로 등록, `reset()`에서 뉴런 상태 초기화, 타임스텝 T는 config로
   - 에너지 비교 규칙: ANN과 SNN을 **같은 추정기**로, `--dump-obs`로 뽑은 실제 관측값을 입력으로, 결과는 (forward 1회 에너지) × (에피소드당 forward 횟수)로 환산. 추정기 종류, 연산당 비용, T, 발화율을 함께 보고.
-- [ ] (선택) 공정한 비교를 위한 작은 ANN: hidden 256 / feedforward 1024 설정으로 한 번 더 학습해 성공률과 FLOPs 기록
-- [ ] README의 결과 표와 진행 상황을 갱신한다 (`README.md` 2절, 6절, 태그 `v1.0-act-baseline`)
+- [x] (선택) 공정한 비교를 위한 작은 ANN: hidden 256 / feedforward 1024 설정으로 한 번 더 학습해 성공률과 FLOPs 기록
+  → 3 cm 98%, 1.5 cm 90%, **6.28 GMAC/forward** (기본 8.88의 71%). backbone(5.66 G)이 그대로라 연산의 90%가 backbone이다.
+- [x] README의 결과 표와 진행 상황을 갱신한다 (`README.md` 2절, 6절, 태그 `v1.0-act-baseline`)
+
+### 6-2. 기준선 보강 (`v1.1-act-baseline`, 2026-12-11)
+- [x] 체크포인트 선택 규칙 변경 (v1.0 보고서 4.3절 a + b)
+  - dev 시드 20 → **100개** (200000~200099, 앞 20개는 그대로)
+  - 순위: dev 3 cm → **1.5 cm** → xy 거리 중앙값 → 앞 step
+  → `configs/eval_seeds.json`, `tools/select_ckpt.py` (`rank_key`, 옛 dev 결과 재사용 차단), 테스트 `test_select_ckpt_rank_rule`
+- [x] 기존 6개 실행을 새 규칙으로 다시 선택. 선택이 바뀐 실행만 공식 평가를 다시 하고, 옛 결과는 `archive_v1.0*` 폴더에 보존
+  → 바뀐 실행 4개 (본 seed 2 10k → 70k, 50 ep 30k → 100k, 100 ep 80k → 100k, 작은 seed 0 100k → 30k).
+    옛 dev/공식 결과는 `runs/<실행>/archive_v1.0_dev20/`에 있다.
+- [x] 작은 ANN seed 1, 2 학습 (200 ep, 100k step) → 선택 → 공식 평가. 작은 ANN seed 3개 평균과 범위
+  → **3 cm 96.3% [95, 97], 1.5 cm 85.7% [79, 90], 288 mJ/에피소드** (본 ANN seed 3개: 97.3% [95, 99], 404 mJ)
+- [x] 영역별 성공률: 파지 yaw가 기준 yaw에서 35° 이상 떨어진 시드(hard)와 나머지(easy)
+  → `eval.py` (`grasp_yaw_offset_deg`, `region`, `region_hard/easy`), `tools/summarize_runs.py`, HANDOFF 13.2절.
+    공식 100개 중 hard 28개. 본 ANN 3 seed의 hard 3 cm 91.7% / easy 99.5%다.
+- [x] SNN 판정 기준을 결과를 보기 전에 정한다 (아래, 작은 ANN seed 1, 2 학습 중에 기록)
+- [x] HANDOFF SNN 교체 안내: 작은 ANN에서 backbone 90%, 주 목표는 backbone (HANDOFF 8.0절, 모듈별 MAC과 mJ/forward)
+- [x] 인계 파일 다시 만들기: 본 ANN, 작은 ANN 대표 체크포인트 + 각각의 obs_dump.pt, 공식 results.json, 선택 곡선
+  → `dist/snn-act_act_baseline_v1.1.tar` (HANDOFF 14절)
+
+**SNN 판정 기준 (결과를 보기 전에 정한 기준, 2026-12-10)** — README 6절과 같은 내용
+
+작은 ANN seed 1, 2의 결과와 SNN 결과를 보기 전에 정했다. 결과를 본 뒤 바꾸지 않는다.
+- **비교 기준**: 작은 ANN (`configs/act_small.yaml`, hidden 256 / feedforward 1024, 200 ep, 100k step), **seed 3개 (0, 1, 2) 평균**.
+- **성공률 유지**: SNN의 공식 3 cm 성공률이 작은 ANN 평균보다 **5%p 이상 낮지 않을 것** (SNN ≥ 작은 ANN 평균 − 5%p).
+- **에너지**: 같은 추정 방식(4.6 pJ/MAC, 0.9 pJ/AC, conv/linear/attention matmul만, 같은 `obs_dump.pt` 입력)으로 잰
+  **에피소드당 추정 에너지가 작은 ANN보다 낮을 것**.
+- 두 조건을 모두 만족하면 "성공률을 유지하면서 에너지를 줄였다"고 판정한다.
+- **참고 지표** (판정에 쓰지 않고 함께 보고): 1.5 cm 성공률, 최종 xy 거리 중앙값, 영역별(hard / easy) 3 cm / 1.5 cm 성공률.
+- 절차는 ANN과 같다:
+  - 체크포인트는 dev 시드 100개로 고른다 (`tools/select_ckpt.py`).
+  - 공식 시드 100개는 고른 체크포인트 하나에만 쓴다.
+  - SNN seed 수가 3개보다 적으면 그 사실을 함께 적는다.
+
+### 6-3. 선택 규칙 고정 (`v1.2-act-baseline`, 2026-12-11)
+- [x] 선택 규칙 최종 수정 (v1.1 보고서 7절 1번의 첫째 안)
+  - 후보: dev 3 cm 성공률이 그 실행의 최고값에서 2%p 이내(포함)인 체크포인트 (최고값 기준 한 번만, 쌍 비교 아님)
+  - 후보 중 1.5 cm 최대 → xy 거리 중앙값 최소 → 앞 step
+  → `tools/select_ckpt.py` (`candidates`, `select`, `TOL_3CM`), 테스트 `test_select_ckpt_rank_rule`,
+    `test_select_ckpt_regression_small_s0` (작은 ANN seed 0 dev 100 표 고정 입력 → 80k)
+- [x] 캐시된 dev 100 결과로 8개 실행 재선택 (학습·dev 재평가 없음, 공식 시드는 선택에 쓰지 않음)
+  → 바뀐 실행 2개: **본 ANN seed 0 70k → 90k** (공식 99/89 → 98/89), **작은 ANN seed 0 30k → 80k** (97/79 → 96/92).
+    나머지 6개는 그대로. v1.1 결과는 `runs/<실행>/archive_v1.1/`.
+- [x] 요약 표, 영역별 표, SNN 판정 기준 수치 재계산. **판정 규칙은 그대로, 수치만 다시 계산**
+  → 작은 ANN seed 3개 3 cm **96.0% [95, 97]**, 1.5 cm 90.0% [88, 92], **288 mJ/에피소드** (287.9) → SNN 기준 **91.0% 이상**, 288 mJ 미만.
+    본 ANN seed 3개 97.0% [95, 98], 402 mJ.
+- [x] 인계 파일 v1.2 (대표 체크포인트 2개 모두 바뀜) → `dist/snn-act_act_baseline_v1.2.tar` (HANDOFF 14절)
+- [x] 규칙 변경 이력(v1.0 → v1.1 → v1.2)을 HANDOFF 9절, README 6절에 기록.
+  **이 규칙은 v1.2에서 고정한다. SNN 결과를 본 뒤에는 바꾸지 않는다.**
+
+**SNN 판정 기준 수치 (v1.2 재계산)**: 위 6-2의 규칙 그대로, 비교 기준 수치만 바뀌었다.
+작은 ANN 평균 3 cm 96.3% → 96.0% (기준 91.3% → **91.0%**), 에너지 288 mJ (288.3 → 287.9).
 
 > 프롬프트: `PLAN.md의 Phase 6을 수행해. HANDOFF.md는 이 저장소를 처음 보는 팀원이 그것만 읽고 Spiking ACT 작업을 시작할 수 있게 써줘.`

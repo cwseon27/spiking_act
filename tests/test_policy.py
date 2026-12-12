@@ -318,6 +318,23 @@ def test_eval_episode_smoke(te):
     assert len(frames) == 14 and frames[0].shape == (H, 2 * W, 3)
     assert len(dump.qpos) == 2 and dump.step == [0, 1 if te else 4]
     assert 0 <= r["final_xy_dist"] < 1
+    assert r["failure_type"] == "grasp" and not r["lifted"]          # 13 step 동안 큐브를 들지 못함
+    sm = ev.summarize([r], ecfg)
+    assert sm["failure_counts"] == {"grasp": 1, "drop": 0, "place": 0, "timeout": 0}
+    assert r["region"] in ("hard", "easy") and sm[f"region_{r['region']}"]["episodes"] == 1
+
+
+def test_grasp_yaw_region():
+    """영역 정의: 파지 yaw(전문가와 같은 grasp_yaw)가 기준 -60°에서 35° 이상 = hard. dev seed 200009 (큐브 yaw -15.5°)는 hard."""
+    import eval as ev
+    from sim.env import PickPlaceEnv
+
+    env = PickPlaceEnv(render=False)
+    ecfg = ev.load_eval_config()
+    offs = {s: ev.grasp_yaw_offset_deg(env, s) for s in range(100000, 100100)}
+    assert all(0 <= o <= 45 + 1e-6 for o in offs.values())
+    assert sum(ev.region_of(o, ecfg) == "hard" for o in offs.values()) == 28     # 공식 100개 중 28개 (v1.0 보고서 4.2절)
+    assert ev.region_of(ev.grasp_yaw_offset_deg(env, 200009), ecfg) == "hard"
 
 
 def test_eval_seeds_are_disjoint_from_collection():
@@ -325,8 +342,8 @@ def test_eval_seeds_are_disjoint_from_collection():
 
     ecfg = ev.load_eval_config()
     seeds = ev.eval_seeds(ecfg)                       # 공식: 기본 100개
-    dev = ev.eval_seeds(ecfg, seed_set="dev")         # 체크포인트 선택용 20개
-    assert seeds == list(range(100000, 100100)) and dev == list(range(200000, 200020))
+    dev = ev.eval_seeds(ecfg, seed_set="dev")         # 체크포인트 선택용 100개 (v1.1, 앞 20개는 v1.0과 같다)
+    assert seeds == list(range(100000, 100100)) and dev == list(range(200000, 200100))
     assert ev.eval_seeds(ecfg, 50) == seeds[:50]      # 이전 공식 50개는 새 100개의 앞부분
     splits = json.loads((REPO / "data" / "splits.json").read_text())
     collect = set(splits["train"] + splits["val"])
@@ -347,3 +364,47 @@ def test_broken_snn_package_does_not_block_ann(tmp_path, monkeypatch):
     assert isinstance(build_policy(tiny_cfg()), Policy)
     with pytest.raises(KeyError, match="spikingjelly_not_installed_xyz"):
         build_policy(tiny_cfg(encoder="spiking_transformer"))
+
+
+def test_select_ckpt_rank_rule():
+    """v1.2 선택 규칙: 후보 = 3 cm >= 최고 - 2%p -> 후보 중 1.5 cm 최대 -> xy 중앙값 최소 -> 앞 step."""
+    sys.path.insert(0, str(REPO / "tools"))
+    from select_ckpt import candidates, select
+
+    def row(step, s3, s15, xy):
+        return {"step": step, "success_rate": s3, "success_rate_ref_1p5cm": s15, "final_xy_dist_median": xy}
+
+    rows = [row(10, 0.94, 0.99, 0.001),   # 최고 0.97에서 3%p -> 후보 아님 (1.5 cm가 가장 높아도)
+            row(20, 0.97, 0.80, 0.009),
+            row(30, 0.95, 0.85, 0.009),   # 정확히 2%p -> 후보 (포함)
+            row(40, 0.96, 0.85, 0.007),
+            row(50, 0.96, 0.85, 0.007)]   # 40과 동률 -> 앞 step
+    assert [r["step"] for r in candidates(rows)] == [20, 30, 40, 50]
+    assert select(rows)["step"] == 40
+    # 2%p는 최고값 기준 한 번만: 0.98 -> 0.96 -> 0.94로 사슬처럼 이어지지 않는다
+    chain = [row(1, 0.98, 0.70, 0.005), row(2, 0.96, 0.80, 0.005), row(3, 0.94, 0.95, 0.005)]
+    assert [r["step"] for r in candidates(chain)] == [1, 2]
+    assert select(chain)["step"] == 2
+
+
+def test_select_ckpt_regression_small_s0():
+    """고정 입력: 작은 ANN seed 0 (runs/act_small_n200_s0)의 dev 100 결과.
+    v1.1 규칙은 30k (3 cm 100%, 1.5 cm 80%)를 골랐다. v1.2는 후보 {30k, 50k, 80k, 90k} 중 80k를 고른다
+    (1.5 cm 89%로 90k와 동률, xy 중앙값 6.49 < 6.88 mm)."""
+    sys.path.insert(0, str(REPO / "tools"))
+    from select_ckpt import candidates, select
+
+    table = [(10000, 0.95, 0.74, 0.009395503775863595),
+             (20000, 0.87, 0.59, 0.012574143104438433),
+             (30000, 1.0, 0.8, 0.008737161662896257),
+             (40000, 0.97, 0.9, 0.00624052669256182),
+             (50000, 0.98, 0.82, 0.007403788730923321),
+             (60000, 0.97, 0.83, 0.0068695253409065266),
+             (70000, 0.97, 0.88, 0.007970416539566934),
+             (80000, 0.99, 0.89, 0.006492133607373636),
+             (90000, 0.99, 0.89, 0.006875336532945614),
+             (100000, 0.97, 0.9, 0.005576728214772027)]
+    rows = [{"step": a, "success_rate": b, "success_rate_ref_1p5cm": c, "final_xy_dist_median": d}
+            for a, b, c, d in table]
+    assert [r["step"] for r in candidates(rows)] == [30000, 50000, 80000, 90000]
+    assert select(rows)["step"] == 80000
