@@ -1,0 +1,42 @@
+# Case B1: only the encoder is spiking. ANN decoder/head/CVAE are unchanged.
+seed: 0
+policy:
+  name: spiking_act
+  backbone: resnet18
+  encoder:
+    name: spiking_lif_transformer
+    T: 4
+    neuron: {name: spiking_lif, tau: 2.0, threshold: 0.5, decay_input: false, detach_reset: true}
+    signed_neuron: {name: spiking_signed_lif, tau: 2.0, threshold: 0.5, decay_input: false, detach_reset: true}
+  decoder: transformer
+  head: linear
+  cvae_encoder: transformer
+  hidden_dim: 512
+  nheads: 8
+  dim_feedforward: 3200
+  enc_layers: 4
+  dec_layers: 1
+  latent_dim: 32
+  chunk_size: 40
+  dropout: 0.1
+  activation: relu
+  norm: layernorm
+  backbone_norm: frozen_batchnorm2d
+  pretrained_backbone: true
+train:
+  kl_weight: 10.0
+  lr: 1.0e-5
+  lr_backbone: 1.0e-5
+  weight_decay: 1.0e-4
+  batch_size: 8
+  num_steps: 30000
+  ckpt_every: 5000
+  log_every: 100
+  val_every: 1000
+  val_batches: 50
+  num_workers: 8
+data:
+  episodes_dir: data/episodes
+  stats: data/dataset_stats.json
+  splits: data/splits.json
+  num_episodes: 200

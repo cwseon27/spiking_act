@@ -1,0 +1,44 @@
+{
+  "ANN s0 (처음 30k)": {
+    "train_l1_last": 0.06367258439958096,
+    "val_l1_infer_last": 0.07415768221020698,
+    "val_l1_infer_min": 0.07415768221020698,
+    "val_min_step": 30000
+  },
+  "ANN s1 (처음 30k)": {
+    "train_l1_last": 0.06700791657343505,
+    "val_l1_infer_last": 0.07377624318003655,
+    "val_l1_infer_min": 0.07377624318003655,
+    "val_min_step": 30000
+  },
+  "ANN s2 (처음 30k)": {
+    "train_l1_last": 0.06763250807672738,
+    "val_l1_infer_last": 0.079456522539258,
+    "val_l1_infer_min": 0.0771840601414442,
+    "val_min_step": 29000
+  },
+  "C0": {
+    "train_l1_last": 0.0737785590392338,
+    "val_l1_infer_last": 0.06742051736451686,
+    "val_l1_infer_min": 0.06590988748241217,
+    "val_min_step": 28000
+  },
+  "C1": {
+    "train_l1_last": 0.07579791298011743,
+    "val_l1_infer_last": 0.07024376602377742,
+    "val_l1_infer_min": 0.06655224585905671,
+    "val_min_step": 29000
+  },
+  "C2": {
+    "train_l1_last": 0.07634072526155454,
+    "val_l1_infer_last": 0.07014212754089386,
+    "val_l1_infer_min": 0.06866926629561931,
+    "val_min_step": 25000
+  },
+  "B2 (오염)": {
+    "train_l1_last": 0.06995085326563462,
+    "val_l1_infer_last": 0.06723549705930054,
+    "val_l1_infer_min": 0.06457242671400308,
+    "val_min_step": 29000
+  }
+}

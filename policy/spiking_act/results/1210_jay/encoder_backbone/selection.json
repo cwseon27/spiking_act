@@ -1,0 +1,141 @@
+{
+  "selected_step": 30000,
+  "selected_sha256": "7db158731b6bcc485c1ce12a826925f43b592e47a0e2718c625da20f3637defa",
+  "candidates": [
+    {
+      "ckpt": "runs/b_t4/encoder_backbone/step_005000.pt",
+      "step": 5000,
+      "sha256": "6490f4f89e4be89a14f227d75ce73a481eaf62353e7b55d21a37f262786554b7",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 0.0,
+        "success_rate_ref_1p5cm": 0.0,
+        "num_success": 0,
+        "num_success_ref_1p5cm": 0,
+        "num_forward_mean": 15.0,
+        "num_forward_total": 300,
+        "steps_mean": 300.0,
+        "final_xy_dist_mean": 0.1511743363447195,
+        "final_xy_dist_median": 0.14821893742990644,
+        "forward_ms_mean": 35.815971006328866,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4/encoder_backbone/step_010000.pt",
+      "step": 10000,
+      "sha256": "2e49b57fa75068f52ba8c5e26b97bc564b9ab739a0470c0ad7f43270b9146c64",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 0.2,
+        "success_rate_ref_1p5cm": 0.05,
+        "num_success": 4,
+        "num_success_ref_1p5cm": 1,
+        "num_forward_mean": 13.8,
+        "num_forward_total": 276,
+        "steps_mean": 275.35,
+        "final_xy_dist_mean": 0.12290166180314341,
+        "final_xy_dist_median": 0.13548787048018568,
+        "forward_ms_mean": 35.53813188640763,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4/encoder_backbone/step_015000.pt",
+      "step": 15000,
+      "sha256": "ef59e0b6113180c130d08c6595992506776604d796721338134c01313952a488",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 0.0,
+        "success_rate_ref_1p5cm": 0.0,
+        "num_success": 0,
+        "num_success_ref_1p5cm": 0,
+        "num_forward_mean": 15.0,
+        "num_forward_total": 300,
+        "steps_mean": 300.0,
+        "final_xy_dist_mean": 0.14259552227597366,
+        "final_xy_dist_median": 0.13740768467363096,
+        "forward_ms_mean": 35.493345326394774,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4/encoder_backbone/step_020000.pt",
+      "step": 20000,
+      "sha256": "67ecb45784e40a0c98f770424cb5ad6511a39059ef6f062ac4bf4641649da981",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 0.1,
+        "success_rate_ref_1p5cm": 0.05,
+        "num_success": 2,
+        "num_success_ref_1p5cm": 1,
+        "num_forward_mean": 14.5,
+        "num_forward_total": 290,
+        "steps_mean": 288.65,
+        "final_xy_dist_mean": 0.13590277868171066,
+        "final_xy_dist_median": 0.14276541460690245,
+        "forward_ms_mean": 34.81985267639781,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4/encoder_backbone/step_025000.pt",
+      "step": 25000,
+      "sha256": "9e543b3a51e49aa8cabe57536c07ba4a9d6cf24c2006148fcde54606374ebe93",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 0.2,
+        "success_rate_ref_1p5cm": 0.05,
+        "num_success": 4,
+        "num_success_ref_1p5cm": 1,
+        "num_forward_mean": 14.0,
+        "num_forward_total": 280,
+        "steps_mean": 277.55,
+        "final_xy_dist_mean": 0.11937586618096681,
+        "final_xy_dist_median": 0.13739854936127274,
+        "forward_ms_mean": 34.88801267950836,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4/encoder_backbone/best.pt",
+      "step": 28000,
+      "sha256": "df90cbf9d3697aae56556a3f7fcacca08c6391b73426d31f977a9f1217aeaf0c",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 0.15,
+        "success_rate_ref_1p5cm": 0.1,
+        "num_success": 3,
+        "num_success_ref_1p5cm": 2,
+        "num_forward_mean": 14.15,
+        "num_forward_total": 283,
+        "steps_mean": 281.9,
+        "final_xy_dist_mean": 0.1304623089895681,
+        "final_xy_dist_median": 0.1336110459387863,
+        "forward_ms_mean": 36.29537077174367,
+        "success_ref_tol": 0.015
+      }
+    },
+    {
+      "ckpt": "runs/b_t4/encoder_backbone/step_030000.pt",
+      "step": 30000,
+      "sha256": "7db158731b6bcc485c1ce12a826925f43b592e47a0e2718c625da20f3637defa",
+      "summary": {
+        "episodes": 20,
+        "success_rate": 0.35,
+        "success_rate_ref_1p5cm": 0.3,
+        "num_success": 7,
+        "num_success_ref_1p5cm": 6,
+        "num_forward_mean": 13.35,
+        "num_forward_total": 267,
+        "steps_mean": 264.15,
+        "final_xy_dist_mean": 0.09702815750497404,
+        "final_xy_dist_median": 0.12146958069865513,
+        "forward_ms_mean": 36.64377423314933,
+        "success_ref_tol": 0.015
+      }
+    }
+  ],
+  "rule": "dev success rate descending, final xy median ascending, step ascending",
+  "official_used_for_selection": false
+}

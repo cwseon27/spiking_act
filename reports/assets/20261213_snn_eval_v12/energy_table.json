@@ -1,0 +1,347 @@
+{
+  "본 ANN (D 512, seed 0, 90k)": {
+    "ckpt_step": 90000,
+    "samples": 200,
+    "mj_per_forward": 40.826223820799996,
+    "dense_gmac": 8.875266048,
+    "analog_gmac": 8.875266048,
+    "gsop": 0.0,
+    "forward_mean": 9.81,
+    "mj_per_episode": 400.50525568204796,
+    "modules": {
+      "backbone": {
+        "analog_gmac": 5.67754752,
+        "gsop": 0.0,
+        "mj": 26.116718591999998,
+        "dense_gmac": 5.67754752
+      },
+      "glue": {
+        "analog_gmac": 2.048e-05,
+        "gsop": 0.0,
+        "mj": 9.4208e-05,
+        "dense_gmac": 2.048e-05
+      },
+      "encoder": {
+        "analog_gmac": 2.910339072,
+        "gsop": 0.0,
+        "mj": 13.3875597312,
+        "dense_gmac": 2.910339072
+      },
+      "decoder": {
+        "analog_gmac": 0.287195136,
+        "gsop": 0.0,
+        "mj": 1.3210976256,
+        "dense_gmac": 0.287195136
+      },
+      "head": {
+        "analog_gmac": 0.00016384,
+        "gsop": 0.0,
+        "mj": 0.000753664,
+        "dense_gmac": 0.00016384
+      }
+    },
+    "firing_rates": {},
+    "dead_lt_1pct": [],
+    "saturated_gt_50pct": []
+  },
+  "작은 ANN (D 256, seed 0, 80k)": {
+    "ckpt_step": 80000,
+    "samples": 200,
+    "mj_per_forward": 28.897635123199997,
+    "dense_gmac": 6.282094592,
+    "analog_gmac": 6.282094592,
+    "gsop": 0.0,
+    "forward_mean": 9.92,
+    "mj_per_episode": 286.66454042214394,
+    "modules": {
+      "backbone": {
+        "analog_gmac": 5.656576,
+        "gsop": 0.0,
+        "mj": 26.020249599999996,
+        "dense_gmac": 5.656576
+      },
+      "glue": {
+        "analog_gmac": 1.024e-05,
+        "gsop": 0.0,
+        "mj": 4.7104e-05,
+        "dense_gmac": 1.024e-05
+      },
+      "encoder": {
+        "analog_gmac": 0.563355648,
+        "gsop": 0.0,
+        "mj": 2.5914359808,
+        "dense_gmac": 0.563355648
+      },
+      "decoder": {
+        "analog_gmac": 0.062070784,
+        "gsop": 0.0,
+        "mj": 0.2855256064,
+        "dense_gmac": 0.062070784
+      },
+      "head": {
+        "analog_gmac": 8.192e-05,
+        "gsop": 0.0,
+        "mj": 0.000376832,
+        "dense_gmac": 8.192e-05
+      }
+    },
+    "firing_rates": {},
+    "dead_lt_1pct": [],
+    "saturated_gt_50pct": []
+  },
+  "SNN encoder-only (100k)": {
+    "ckpt_step": 100000,
+    "samples": 200,
+    "mj_per_forward": 33.684987312,
+    "dense_gmac": 17.606283264,
+    "analog_gmac": 6.394908672,
+    "gsop": 4.742674912,
+    "forward_mean": 9.79,
+    "mj_per_episode": 329.77602578447994,
+    "modules": {
+      "backbone": {
+        "analog_gmac": 5.67754752,
+        "gsop": 0.0,
+        "mj": 26.116718591999998,
+        "dense_gmac": 5.67754752
+      },
+      "glue": {
+        "analog_gmac": 2.048e-05,
+        "gsop": 0.0,
+        "mj": 9.4208e-05,
+        "dense_gmac": 2.048e-05
+      },
+      "encoder": {
+        "analog_gmac": 0.429981696,
+        "gsop": 4.742674912,
+        "mj": 6.2463232224,
+        "dense_gmac": 11.641356288
+      },
+      "decoder": {
+        "analog_gmac": 0.287195136,
+        "gsop": 0.0,
+        "mj": 1.3210976256,
+        "dense_gmac": 0.287195136
+      },
+      "head": {
+        "analog_gmac": 0.00016384,
+        "gsop": 0.0,
+        "mj": 0.000753664,
+        "dense_gmac": 0.00016384
+      }
+    },
+    "firing_rates": {
+      "encoder.layers.0.self_attn.q_spike": 0.7528591429157021,
+      "encoder.layers.0.self_attn.k_spike": 0.7528591429157021,
+      "encoder.layers.0.self_attn.v_spike": 0.609166561173804,
+      "encoder.layers.0.self_attn.out_spike": 0.2784941044560185,
+      "encoder.layers.0.ffn.input_spike": 0.6643364800347222,
+      "encoder.layers.0.ffn.act": 0.09622700376157407,
+      "encoder.layers.1.self_attn.q_spike": 0.7233922134211034,
+      "encoder.layers.1.self_attn.k_spike": 0.7233922134211034,
+      "encoder.layers.1.self_attn.v_spike": 0.6618266390576775,
+      "encoder.layers.1.self_attn.out_spike": 0.21862756799768518,
+      "encoder.layers.1.ffn.input_spike": 0.6495348819685571,
+      "encoder.layers.1.ffn.act": 0.10576803385416667,
+      "encoder.layers.2.self_attn.q_spike": 0.7135675425588349,
+      "encoder.layers.2.self_attn.k_spike": 0.7135675425588349,
+      "encoder.layers.2.self_attn.v_spike": 0.650340877580054,
+      "encoder.layers.2.self_attn.out_spike": 0.21054021387924382,
+      "encoder.layers.2.ffn.input_spike": 0.6413909535349152,
+      "encoder.layers.2.ffn.act": 0.0989597583912037,
+      "encoder.layers.3.self_attn.q_spike": 0.7079316918643904,
+      "encoder.layers.3.self_attn.k_spike": 0.7079316918643904,
+      "encoder.layers.3.self_attn.v_spike": 0.6427137436101467,
+      "encoder.layers.3.self_attn.out_spike": 0.22688042534722222,
+      "encoder.layers.3.ffn.input_spike": 0.636518253279321,
+      "encoder.layers.3.ffn.act": 0.08733817756558641
+    },
+    "dead_lt_1pct": [],
+    "saturated_gt_50pct": [
+      "encoder.layers.0.self_attn.q_spike",
+      "encoder.layers.0.self_attn.k_spike",
+      "encoder.layers.0.self_attn.v_spike",
+      "encoder.layers.0.ffn.input_spike",
+      "encoder.layers.1.self_attn.q_spike",
+      "encoder.layers.1.self_attn.k_spike",
+      "encoder.layers.1.self_attn.v_spike",
+      "encoder.layers.1.ffn.input_spike",
+      "encoder.layers.2.self_attn.q_spike",
+      "encoder.layers.2.self_attn.k_spike",
+      "encoder.layers.2.self_attn.v_spike",
+      "encoder.layers.2.ffn.input_spike",
+      "encoder.layers.3.self_attn.q_spike",
+      "encoder.layers.3.self_attn.k_spike",
+      "encoder.layers.3.self_attn.v_spike",
+      "encoder.layers.3.ffn.input_spike"
+    ]
+  },
+  "SNN encoder+backbone (100k)": {
+    "ckpt_step": 100000,
+    "samples": 200,
+    "mj_per_forward": 10.640033270016,
+    "dense_gmac": 33.555124224,
+    "analog_gmac": 1.078628352,
+    "gsop": 6.30926983424,
+    "forward_mean": 12.67,
+    "mj_per_episode": 134.8092215311027,
+    "modules": {
+      "backbone": {
+        "analog_gmac": 0.3612672,
+        "gsop": 1.7424463219200002,
+        "mj": 3.230030809728,
+        "dense_gmac": 21.62638848
+      },
+      "glue": {
+        "analog_gmac": 2.048e-05,
+        "gsop": 0.0,
+        "mj": 9.4208e-05,
+        "dense_gmac": 2.048e-05
+      },
+      "encoder": {
+        "analog_gmac": 0.429981696,
+        "gsop": 4.56682351232,
+        "mj": 6.088056962688,
+        "dense_gmac": 11.641356288
+      },
+      "decoder": {
+        "analog_gmac": 0.287195136,
+        "gsop": 0.0,
+        "mj": 1.3210976256,
+        "dense_gmac": 0.287195136
+      },
+      "head": {
+        "analog_gmac": 0.00016384,
+        "gsop": 0.0,
+        "mj": 0.000753664,
+        "dense_gmac": 0.00016384
+      }
+    },
+    "firing_rates": {
+      "backbone.trunk.act1": 0.06555455932617188,
+      "backbone.trunk.layer1.0.act1": 0.1385931599934896,
+      "backbone.trunk.layer1.0.act2": 0.20229126993815105,
+      "backbone.trunk.layer1.1.act1": 0.07706694946289062,
+      "backbone.trunk.layer1.1.act2": 0.22879025472005207,
+      "backbone.trunk.layer2.0.act1": 0.0088948486328125,
+      "backbone.trunk.layer2.0.act2": 0.12765643310546876,
+      "backbone.trunk.layer2.1.act1": 0.03367322184244791,
+      "backbone.trunk.layer2.1.act2": 0.10424914143880208,
+      "backbone.trunk.layer3.0.act1": 0.0434928955078125,
+      "backbone.trunk.layer3.0.act2": 0.0740715087890625,
+      "backbone.trunk.layer3.1.act1": 0.03572657063802084,
+      "backbone.trunk.layer3.1.act2": 0.08909961751302084,
+      "backbone.trunk.layer4.0.act1": 0.029520248413085936,
+      "backbone.trunk.layer4.0.act2": 0.08112493896484375,
+      "backbone.trunk.layer4.1.act1": 0.0373590087890625,
+      "backbone.trunk.layer4.1.act2": 0.3140518798828125,
+      "encoder.layers.0.self_attn.q_spike": 0.6425597692418982,
+      "encoder.layers.0.self_attn.k_spike": 0.6425597692418982,
+      "encoder.layers.0.self_attn.v_spike": 0.21877091772762347,
+      "encoder.layers.0.self_attn.out_spike": 0.30133953329957563,
+      "encoder.layers.0.ffn.input_spike": 0.619996955777392,
+      "encoder.layers.0.ffn.act": 0.09940622829861111,
+      "encoder.layers.1.self_attn.q_spike": 0.7019405562789351,
+      "encoder.layers.1.self_attn.k_spike": 0.7019405562789351,
+      "encoder.layers.1.self_attn.v_spike": 0.6191695300443673,
+      "encoder.layers.1.self_attn.out_spike": 0.3134781147521219,
+      "encoder.layers.1.ffn.input_spike": 0.618577880859375,
+      "encoder.layers.1.ffn.act": 0.1010198615933642,
+      "encoder.layers.2.self_attn.q_spike": 0.6982198230131172,
+      "encoder.layers.2.self_attn.k_spike": 0.6982198230131172,
+      "encoder.layers.2.self_attn.v_spike": 0.6212644223813657,
+      "encoder.layers.2.self_attn.out_spike": 0.3212207935474537,
+      "encoder.layers.2.ffn.input_spike": 0.6206825237509646,
+      "encoder.layers.2.ffn.act": 0.1005942009066358,
+      "encoder.layers.3.self_attn.q_spike": 0.7015455156491126,
+      "encoder.layers.3.self_attn.k_spike": 0.7015455156491126,
+      "encoder.layers.3.self_attn.v_spike": 0.6244310920621142,
+      "encoder.layers.3.self_attn.out_spike": 0.3424002941743827,
+      "encoder.layers.3.ffn.input_spike": 0.6245676601080247,
+      "encoder.layers.3.ffn.act": 0.10055134548611111
+    },
+    "dead_lt_1pct": [
+      "backbone.trunk.layer2.0.act1"
+    ],
+    "saturated_gt_50pct": [
+      "encoder.layers.0.self_attn.q_spike",
+      "encoder.layers.0.self_attn.k_spike",
+      "encoder.layers.0.ffn.input_spike",
+      "encoder.layers.1.self_attn.q_spike",
+      "encoder.layers.1.self_attn.k_spike",
+      "encoder.layers.1.self_attn.v_spike",
+      "encoder.layers.1.ffn.input_spike",
+      "encoder.layers.2.self_attn.q_spike",
+      "encoder.layers.2.self_attn.k_spike",
+      "encoder.layers.2.self_attn.v_spike",
+      "encoder.layers.2.ffn.input_spike",
+      "encoder.layers.3.self_attn.q_spike",
+      "encoder.layers.3.self_attn.k_spike",
+      "encoder.layers.3.self_attn.v_spike",
+      "encoder.layers.3.ffn.input_spike"
+    ]
+  },
+  "SNN backbone-only (90k)": {
+    "ckpt_step": 90000,
+    "samples": 200,
+    "mj_per_forward": 18.243516345504,
+    "dense_gmac": 24.824107008,
+    "analog_gmac": 3.558985728,
+    "gsop": 2.08020221856,
+    "forward_mean": 10.79,
+    "mj_per_episode": 196.84754136798813,
+    "modules": {
+      "backbone": {
+        "analog_gmac": 0.3612672,
+        "gsop": 2.08020221856,
+        "mj": 3.5340111167040003,
+        "dense_gmac": 21.62638848
+      },
+      "glue": {
+        "analog_gmac": 2.048e-05,
+        "gsop": 0.0,
+        "mj": 9.4208e-05,
+        "dense_gmac": 2.048e-05
+      },
+      "encoder": {
+        "analog_gmac": 2.910339072,
+        "gsop": 0.0,
+        "mj": 13.3875597312,
+        "dense_gmac": 2.910339072
+      },
+      "decoder": {
+        "analog_gmac": 0.287195136,
+        "gsop": 0.0,
+        "mj": 1.3210976256,
+        "dense_gmac": 0.287195136
+      },
+      "head": {
+        "analog_gmac": 0.00016384,
+        "gsop": 0.0,
+        "mj": 0.000753664,
+        "dense_gmac": 0.00016384
+      }
+    },
+    "firing_rates": {
+      "backbone.trunk.act1": 0.06314659729003906,
+      "backbone.trunk.layer1.0.act1": 0.13938474731445313,
+      "backbone.trunk.layer1.0.act2": 0.2077551025390625,
+      "backbone.trunk.layer1.1.act1": 0.08999138793945312,
+      "backbone.trunk.layer1.1.act2": 0.285482802327474,
+      "backbone.trunk.layer2.0.act1": 0.017278987630208333,
+      "backbone.trunk.layer2.0.act2": 0.12652677001953125,
+      "backbone.trunk.layer2.1.act1": 0.034790987141927084,
+      "backbone.trunk.layer2.1.act2": 0.10897589518229167,
+      "backbone.trunk.layer3.0.act1": 0.052942765299479166,
+      "backbone.trunk.layer3.0.act2": 0.08509794921875,
+      "backbone.trunk.layer3.1.act1": 0.0573961181640625,
+      "backbone.trunk.layer3.1.act2": 0.13703258463541668,
+      "backbone.trunk.layer4.0.act1": 0.07072605895996094,
+      "backbone.trunk.layer4.0.act2": 0.1258853759765625,
+      "backbone.trunk.layer4.1.act1": 0.0771612548828125,
+      "backbone.trunk.layer4.1.act2": 0.2777351837158203
+    },
+    "dead_lt_1pct": [],
+    "saturated_gt_50pct": []
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "kind": "Derived comparison from the published snapshots of three completed experiments",
+  "generator": "policy/spiking_act/compare_three_cases.py",
+  "generator_sha256": "d76468664f6d4ccc72a81dd97eafed99f59ce9d14ba03eafae481c5e83d7b5fb",
+  "command": "uv run python -m policy.spiking_act.compare_three_cases",
+  "inputs": [
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/encoder/metrics.jsonl",
+      "original_local_path": "runs/b_t4_100k/encoder/metrics.jsonl",
+      "published_sha256": "d70c0572f2d9ec4c72fc338084c112dedb1cadacada1d196e0275a8e52896995"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/encoder/config.yaml",
+      "original_local_path": "runs/b_t4_100k/encoder/config.yaml",
+      "published_sha256": "bd3855aef1e07f6b0fb82802f0c1b839b07a55e59d64542def3f1175cb7f57c1"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/encoder/selection.json",
+      "original_local_path": "runs/b_t4_100k/encoder/selection.json",
+      "published_sha256": "bf239114ae973f825795c84e233e767c7bf839aeca6170850df45e65a7574cfc"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/encoder/eval_official/results.json",
+      "original_local_path": "runs/b_t4_100k/encoder/eval_official/results.json",
+      "published_sha256": "d724f83eb10683ff0bf1fb99002f41b34a33866572463d3f31be94996f79582d"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/encoder/energy.json",
+      "original_local_path": "runs/b_t4_100k/encoder/energy.json",
+      "published_sha256": "3f1c5cbd0893924382c8418854471f28e337d511f2d84ffdedd366cfedcc8635"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/encoder_backbone/metrics.jsonl",
+      "original_local_path": "runs/b_t4_100k/encoder_backbone/metrics.jsonl",
+      "published_sha256": "c6e82862354bda7bd91317923f56aa5209b648014e21da4d807b1292510aae86"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/encoder_backbone/config.yaml",
+      "original_local_path": "runs/b_t4_100k/encoder_backbone/config.yaml",
+      "published_sha256": "21f5b82ba56e5d63afd06013ec87814a3e4252fe3ade38819bf46506bf8b210e"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/encoder_backbone/selection.json",
+      "original_local_path": "runs/b_t4_100k/encoder_backbone/selection.json",
+      "published_sha256": "37a6e343a96af3a61eed090a42692342a272411a8413961fc53e7d0495f94f4f"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/encoder_backbone/eval_official/results.json",
+      "original_local_path": "runs/b_t4_100k/encoder_backbone/eval_official/results.json",
+      "published_sha256": "008a6fca0237c3d3599a28a55158a2db5b77b05d247defda750d01c953e27f8a"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/encoder_backbone/energy.json",
+      "original_local_path": "runs/b_t4_100k/encoder_backbone/energy.json",
+      "published_sha256": "824714bc83c67787c7e6dd94c70f9d593a276208b4cb560f252fa5d0fcbd829f"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_backbone_only_100k/backbone_only/metrics.jsonl",
+      "original_local_path": "runs/b_t4_backbone_only_100k/backbone_only/metrics.jsonl",
+      "published_sha256": "53f9aab7eaee33b70b5c632fc73af034f2eda36afa8fe67915906a0e812bd413"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_backbone_only_100k/backbone_only/config.yaml",
+      "original_local_path": "runs/b_t4_backbone_only_100k/backbone_only/config.yaml",
+      "published_sha256": "1a48bc7c4a1099f14ccdae6acecfa9e769ec6de85e82a168ab3949592bd3ec3e"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_backbone_only_100k/backbone_only/selection.json",
+      "original_local_path": "runs/b_t4_backbone_only_100k/backbone_only/selection.json",
+      "published_sha256": "b840f0f149ad925a72525b95bdb28f0f0e505da40e5b4e4783fe3f541854e36d"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_backbone_only_100k/backbone_only/eval_official/results.json",
+      "original_local_path": "runs/b_t4_backbone_only_100k/backbone_only/eval_official/results.json",
+      "published_sha256": "405f3b0f01e2ca590e50d811980d8a6bfb3f8f9d82c4b53a62d4c9ab3e2f7b17"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_backbone_only_100k/backbone_only/energy.json",
+      "original_local_path": "runs/b_t4_backbone_only_100k/backbone_only/energy.json",
+      "published_sha256": "1662396c3dd4660776be28bf9275ab61820b86e7adf7c72b9fef41b52c8cb51d"
+    }
+  ],
+  "figure": "comparison.png",
+  "figure_sha256": "02bb20b75a6986f2542c8dc90dbaeaa4e5c01543070ccca0aae386fd74c328bb",
+  "common_obs_local_path": "runs/b_t4/encoder/eval_official/obs_dump.pt",
+  "common_obs_sha256": "70c3a4e0f9fdfd59ea0816bd79d72713e89b71c56cabe374bef27104a4917291"
+}

@@ -1,0 +1,26 @@
+{
+  "작은 ANN (s0, 같은 30k 구간)": {
+    "train_l1_last": 0.06367258439958096,
+    "val_l1_infer_last": 0.07415768221020698,
+    "val_l1_infer_min": 0.07415768221020698,
+    "val_min_step": 30000
+  },
+  "B1": {
+    "train_l1_last": 0.09597329708028321,
+    "val_l1_infer_last": 0.08152621692977846,
+    "val_l1_infer_min": 0.08152621692977846,
+    "val_min_step": 30000
+  },
+  "B2 (증류)": {
+    "train_l1_last": 0.06995085326563462,
+    "val_l1_infer_last": 0.06723549705930054,
+    "val_l1_infer_min": 0.06457242671400308,
+    "val_min_step": 29000
+  },
+  "박사님 backbone-only (D512)": {
+    "train_l1_last": 0.09236226222079977,
+    "val_l1_infer_last": 0.09509129662998021,
+    "val_l1_infer_min": 0.09149529751390219,
+    "val_min_step": 28000
+  }
+}

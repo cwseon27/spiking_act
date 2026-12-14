@@ -1,0 +1,84 @@
+seed: 0
+policy:
+  name: spiking_act
+  backbone:
+    name: spiking_resnet18_cal
+    T: 4
+    neuron:
+      name: spiking_lif
+      tau: 2.0
+      threshold: 1.0
+      decay_input: false
+      detach_reset: true
+    thresholds:
+      trunk.act1: 1.0755997896194458
+      trunk.layer1.0.act1: 0.5883884429931641
+      trunk.layer1.0.act2: 1.6250956058502197
+      trunk.layer1.1.act1: 0.7498958110809326
+      trunk.layer1.1.act2: 2.1690962314605713
+      trunk.layer2.0.act1: 1.0722516775131226
+      trunk.layer2.0.act2: 1.4885365962982178
+      trunk.layer2.1.act1: 1.0736589431762695
+      trunk.layer2.1.act2: 1.755785584449768
+      trunk.layer3.0.act1: 1.287514567375183
+      trunk.layer3.0.act2: 1.4155604839324951
+      trunk.layer3.1.act1: 1.0517653226852417
+      trunk.layer3.1.act2: 1.628753423690796
+      trunk.layer4.0.act1: 1.0308027267456055
+      trunk.layer4.0.act2: 2.2477002143859863
+      trunk.layer4.1.act1: 1.2045766115188599
+      trunk.layer4.1.act2: 14.058326721191406
+  encoder: transformer
+  decoder: transformer
+  head: linear
+  cvae_encoder: transformer
+  hidden_dim: 256
+  nheads: 8
+  dim_feedforward: 1024
+  enc_layers: 4
+  dec_layers: 1
+  latent_dim: 32
+  chunk_size: 40
+  dropout: 0.1
+  activation: relu
+  norm: layernorm
+  backbone_norm: affine_frozen_batchnorm2d
+  pretrained_backbone: false
+train:
+  log_every: 100
+  val_every: 1000
+  val_batches: 50
+  num_workers: 2
+  grad_clip: null
+  kl_weight: 10.0
+  lr: 1.0e-05
+  lr_backbone: 1.0e-05
+  weight_decay: 0.0001
+  batch_size: 8
+  num_steps: 30000
+  ckpt_every: 5000
+  micro_batch_size: 2
+  precision: fp16
+  sampler: epoch permutations indexed by update step
+  distill:
+    enabled: false
+data:
+  episodes_dir: data/episodes
+  stats: data/dataset_stats.json
+  splits: data/splits.json
+  num_episodes: 200
+note: start a3; BN affine trainable
+meta:
+  interface_version: '0.1'
+  git_commit: 09cbaa0
+  config_file: runs/small/configs/b1.yaml
+  trainer: policy.spiking_act.train_small
+  device: cuda:0
+  gpu_mem_cap_gb: 3.2
+  lif_cuda_implementation: torch
+  torch_version: 2.15.0+cu132
+  spikingjelly_version: 2.1.0
+  gpu: NVIDIA GeForce RTX 5090
+  init_ann:
+    path: /media/dam2/cw_ws/spiking_act_1210_jay/runs/v12/ref/snn-act_act_baseline_v1.2/small_ann/act_small_n200_s0_step080000.pt
+    step: 80000

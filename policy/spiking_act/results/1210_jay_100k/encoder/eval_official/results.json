@@ -1,0 +1,1109 @@
+{
+  "policy": "spiking_act",
+  "ckpt": "runs/b_t4_100k/encoder/selected.pt",
+  "ckpt_step": 80000,
+  "interface_version": "0.1",
+  "official_seeds": true,
+  "seed_set": "official",
+  "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019,
+    100020,
+    100021,
+    100022,
+    100023,
+    100024,
+    100025,
+    100026,
+    100027,
+    100028,
+    100029,
+    100030,
+    100031,
+    100032,
+    100033,
+    100034,
+    100035,
+    100036,
+    100037,
+    100038,
+    100039,
+    100040,
+    100041,
+    100042,
+    100043,
+    100044,
+    100045,
+    100046,
+    100047,
+    100048,
+    100049,
+    100050,
+    100051,
+    100052,
+    100053,
+    100054,
+    100055,
+    100056,
+    100057,
+    100058,
+    100059,
+    100060,
+    100061,
+    100062,
+    100063,
+    100064,
+    100065,
+    100066,
+    100067,
+    100068,
+    100069,
+    100070,
+    100071,
+    100072,
+    100073,
+    100074,
+    100075,
+    100076,
+    100077,
+    100078,
+    100079,
+    100080,
+    100081,
+    100082,
+    100083,
+    100084,
+    100085,
+    100086,
+    100087,
+    100088,
+    100089,
+    100090,
+    100091,
+    100092,
+    100093,
+    100094,
+    100095,
+    100096,
+    100097,
+    100098,
+    100099
+  ],
+  "eval": {
+    "seeds_file": "configs/eval_seeds.json",
+    "official_episodes": 100,
+    "exec_horizon": 20,
+    "temporal_ensembling": false,
+    "temporal_ensembling_k": 0.01,
+    "success_ref_tol": 0.015
+  },
+  "device": "cuda",
+  "summary": {
+    "episodes": 100,
+    "success_rate": 0.99,
+    "success_rate_ref_1p5cm": 0.9,
+    "num_success": 99,
+    "num_success_ref_1p5cm": 90,
+    "num_forward_mean": 9.97,
+    "num_forward_total": 997,
+    "steps_mean": 189.27,
+    "final_xy_dist_mean": 0.008242890912950072,
+    "final_xy_dist_median": 0.007061969949864637,
+    "forward_ms_mean": 23.374303633951705,
+    "success_ref_tol": 0.015
+  },
+  "episodes": [
+    {
+      "seed": 100000,
+      "success": true,
+      "success_ref": true,
+      "steps": 188,
+      "num_forward": 10,
+      "final_xy_dist": 0.0026736053199325747,
+      "forward_ms_mean": 24.286578525789082
+    },
+    {
+      "seed": 100001,
+      "success": true,
+      "success_ref": false,
+      "steps": 201,
+      "num_forward": 11,
+      "final_xy_dist": 0.016108286259527736,
+      "forward_ms_mean": 23.938364899632607
+    },
+    {
+      "seed": 100002,
+      "success": true,
+      "success_ref": true,
+      "steps": 178,
+      "num_forward": 9,
+      "final_xy_dist": 0.013239532054146578,
+      "forward_ms_mean": 25.973536332862246
+    },
+    {
+      "seed": 100003,
+      "success": true,
+      "success_ref": true,
+      "steps": 162,
+      "num_forward": 9,
+      "final_xy_dist": 0.002485020069855868,
+      "forward_ms_mean": 24.144443799741566
+    },
+    {
+      "seed": 100004,
+      "success": true,
+      "success_ref": true,
+      "steps": 183,
+      "num_forward": 10,
+      "final_xy_dist": 0.007060719900888683,
+      "forward_ms_mean": 24.04031342593953
+    },
+    {
+      "seed": 100005,
+      "success": true,
+      "success_ref": true,
+      "steps": 192,
+      "num_forward": 10,
+      "final_xy_dist": 0.003976929812967358,
+      "forward_ms_mean": 23.737015388906002
+    },
+    {
+      "seed": 100006,
+      "success": true,
+      "success_ref": true,
+      "steps": 187,
+      "num_forward": 10,
+      "final_xy_dist": 0.0015482073940522936,
+      "forward_ms_mean": 23.233747598715127
+    },
+    {
+      "seed": 100007,
+      "success": true,
+      "success_ref": true,
+      "steps": 177,
+      "num_forward": 9,
+      "final_xy_dist": 0.0024305604500958456,
+      "forward_ms_mean": 22.907200657452147
+    },
+    {
+      "seed": 100008,
+      "success": true,
+      "success_ref": true,
+      "steps": 186,
+      "num_forward": 10,
+      "final_xy_dist": 0.006908675485997255,
+      "forward_ms_mean": 22.8357222978957
+    },
+    {
+      "seed": 100009,
+      "success": true,
+      "success_ref": false,
+      "steps": 181,
+      "num_forward": 10,
+      "final_xy_dist": 0.017357353951426416,
+      "forward_ms_mean": 22.87624829914421
+    },
+    {
+      "seed": 100010,
+      "success": true,
+      "success_ref": true,
+      "steps": 184,
+      "num_forward": 10,
+      "final_xy_dist": 0.005517615875615616,
+      "forward_ms_mean": 23.018939595203847
+    },
+    {
+      "seed": 100011,
+      "success": true,
+      "success_ref": true,
+      "steps": 190,
+      "num_forward": 10,
+      "final_xy_dist": 0.0017204473535501444,
+      "forward_ms_mean": 23.00719739869237
+    },
+    {
+      "seed": 100012,
+      "success": true,
+      "success_ref": true,
+      "steps": 184,
+      "num_forward": 10,
+      "final_xy_dist": 0.003881147669518267,
+      "forward_ms_mean": 23.020694579463452
+    },
+    {
+      "seed": 100013,
+      "success": true,
+      "success_ref": true,
+      "steps": 201,
+      "num_forward": 11,
+      "final_xy_dist": 0.007458057876941684,
+      "forward_ms_mean": 22.955338121391833
+    },
+    {
+      "seed": 100014,
+      "success": true,
+      "success_ref": true,
+      "steps": 165,
+      "num_forward": 9,
+      "final_xy_dist": 0.007755313243844274,
+      "forward_ms_mean": 22.85972753694902
+    },
+    {
+      "seed": 100015,
+      "success": true,
+      "success_ref": true,
+      "steps": 209,
+      "num_forward": 11,
+      "final_xy_dist": 0.00971409942784673,
+      "forward_ms_mean": 23.0178126366809
+    },
+    {
+      "seed": 100016,
+      "success": true,
+      "success_ref": true,
+      "steps": 177,
+      "num_forward": 9,
+      "final_xy_dist": 0.006432342796811763,
+      "forward_ms_mean": 22.942643651428323
+    },
+    {
+      "seed": 100017,
+      "success": true,
+      "success_ref": true,
+      "steps": 155,
+      "num_forward": 8,
+      "final_xy_dist": 0.003132248845686733,
+      "forward_ms_mean": 22.98223700199742
+    },
+    {
+      "seed": 100018,
+      "success": true,
+      "success_ref": true,
+      "steps": 169,
+      "num_forward": 9,
+      "final_xy_dist": 0.003837963561935385,
+      "forward_ms_mean": 22.990911073672276
+    },
+    {
+      "seed": 100019,
+      "success": true,
+      "success_ref": true,
+      "steps": 183,
+      "num_forward": 10,
+      "final_xy_dist": 0.01329766435904876,
+      "forward_ms_mean": 22.989264491479844
+    },
+    {
+      "seed": 100020,
+      "success": true,
+      "success_ref": true,
+      "steps": 182,
+      "num_forward": 10,
+      "final_xy_dist": 0.0030240213208477225,
+      "forward_ms_mean": 22.96010861173272
+    },
+    {
+      "seed": 100021,
+      "success": true,
+      "success_ref": true,
+      "steps": 203,
+      "num_forward": 11,
+      "final_xy_dist": 0.011084571591557936,
+      "forward_ms_mean": 23.023975917815484
+    },
+    {
+      "seed": 100022,
+      "success": true,
+      "success_ref": true,
+      "steps": 166,
+      "num_forward": 9,
+      "final_xy_dist": 0.011363604515826301,
+      "forward_ms_mean": 23.017444130447174
+    },
+    {
+      "seed": 100023,
+      "success": true,
+      "success_ref": true,
+      "steps": 167,
+      "num_forward": 9,
+      "final_xy_dist": 0.01497254284257391,
+      "forward_ms_mean": 22.9605552352344
+    },
+    {
+      "seed": 100024,
+      "success": false,
+      "success_ref": false,
+      "steps": 300,
+      "num_forward": 15,
+      "final_xy_dist": 0.028052564002877655,
+      "forward_ms_mean": 22.97636407117049
+    },
+    {
+      "seed": 100025,
+      "success": true,
+      "success_ref": true,
+      "steps": 212,
+      "num_forward": 11,
+      "final_xy_dist": 0.0051769015765241455,
+      "forward_ms_mean": 22.994330734945834
+    },
+    {
+      "seed": 100026,
+      "success": true,
+      "success_ref": true,
+      "steps": 194,
+      "num_forward": 10,
+      "final_xy_dist": 0.009000416014698446,
+      "forward_ms_mean": 22.993161075282842
+    },
+    {
+      "seed": 100027,
+      "success": true,
+      "success_ref": true,
+      "steps": 214,
+      "num_forward": 11,
+      "final_xy_dist": 0.010519520632457547,
+      "forward_ms_mean": 22.97212345398624
+    },
+    {
+      "seed": 100028,
+      "success": true,
+      "success_ref": true,
+      "steps": 195,
+      "num_forward": 10,
+      "final_xy_dist": 0.0065630508272588916,
+      "forward_ms_mean": 22.910543996840715
+    },
+    {
+      "seed": 100029,
+      "success": true,
+      "success_ref": true,
+      "steps": 178,
+      "num_forward": 9,
+      "final_xy_dist": 0.005362133749592177,
+      "forward_ms_mean": 22.966253894588185
+    },
+    {
+      "seed": 100030,
+      "success": true,
+      "success_ref": true,
+      "steps": 179,
+      "num_forward": 9,
+      "final_xy_dist": 0.0015545574220951661,
+      "forward_ms_mean": 22.96677134775867
+    },
+    {
+      "seed": 100031,
+      "success": true,
+      "success_ref": true,
+      "steps": 198,
+      "num_forward": 10,
+      "final_xy_dist": 0.0025332756350295747,
+      "forward_ms_mean": 22.901473403908312
+    },
+    {
+      "seed": 100032,
+      "success": true,
+      "success_ref": true,
+      "steps": 182,
+      "num_forward": 10,
+      "final_xy_dist": 0.0028422881698572087,
+      "forward_ms_mean": 22.99547449219972
+    },
+    {
+      "seed": 100033,
+      "success": true,
+      "success_ref": true,
+      "steps": 167,
+      "num_forward": 9,
+      "final_xy_dist": 0.011792770331577046,
+      "forward_ms_mean": 22.922895370154745
+    },
+    {
+      "seed": 100034,
+      "success": true,
+      "success_ref": true,
+      "steps": 187,
+      "num_forward": 10,
+      "final_xy_dist": 0.011420331005904333,
+      "forward_ms_mean": 22.969357285182923
+    },
+    {
+      "seed": 100035,
+      "success": true,
+      "success_ref": true,
+      "steps": 179,
+      "num_forward": 9,
+      "final_xy_dist": 0.009501120266917738,
+      "forward_ms_mean": 22.987207423688638
+    },
+    {
+      "seed": 100036,
+      "success": true,
+      "success_ref": true,
+      "steps": 207,
+      "num_forward": 11,
+      "final_xy_dist": 0.0038825945853724684,
+      "forward_ms_mean": 22.997478531165555
+    },
+    {
+      "seed": 100037,
+      "success": true,
+      "success_ref": true,
+      "steps": 190,
+      "num_forward": 10,
+      "final_xy_dist": 0.0074254118814419175,
+      "forward_ms_mean": 22.994881391059607
+    },
+    {
+      "seed": 100038,
+      "success": true,
+      "success_ref": true,
+      "steps": 217,
+      "num_forward": 11,
+      "final_xy_dist": 0.013342182051377735,
+      "forward_ms_mean": 22.99745919563892
+    },
+    {
+      "seed": 100039,
+      "success": true,
+      "success_ref": true,
+      "steps": 173,
+      "num_forward": 9,
+      "final_xy_dist": 0.0060856080682263865,
+      "forward_ms_mean": 22.98204377034886
+    },
+    {
+      "seed": 100040,
+      "success": true,
+      "success_ref": true,
+      "steps": 188,
+      "num_forward": 10,
+      "final_xy_dist": 0.007158486807204233,
+      "forward_ms_mean": 23.179933498613536
+    },
+    {
+      "seed": 100041,
+      "success": true,
+      "success_ref": true,
+      "steps": 196,
+      "num_forward": 10,
+      "final_xy_dist": 0.00769379310731432,
+      "forward_ms_mean": 22.9759625159204
+    },
+    {
+      "seed": 100042,
+      "success": true,
+      "success_ref": true,
+      "steps": 182,
+      "num_forward": 10,
+      "final_xy_dist": 0.0033926403549782574,
+      "forward_ms_mean": 22.878672392107546
+    },
+    {
+      "seed": 100043,
+      "success": true,
+      "success_ref": false,
+      "steps": 251,
+      "num_forward": 13,
+      "final_xy_dist": 0.020705902185732553,
+      "forward_ms_mean": 22.771342612731342
+    },
+    {
+      "seed": 100044,
+      "success": true,
+      "success_ref": true,
+      "steps": 224,
+      "num_forward": 12,
+      "final_xy_dist": 0.010052365943165747,
+      "forward_ms_mean": 22.719836425191414
+    },
+    {
+      "seed": 100045,
+      "success": true,
+      "success_ref": true,
+      "steps": 205,
+      "num_forward": 11,
+      "final_xy_dist": 0.014163278642967065,
+      "forward_ms_mean": 22.69062264399095
+    },
+    {
+      "seed": 100046,
+      "success": true,
+      "success_ref": true,
+      "steps": 227,
+      "num_forward": 12,
+      "final_xy_dist": 0.009696677286764226,
+      "forward_ms_mean": 22.76276959067521
+    },
+    {
+      "seed": 100047,
+      "success": true,
+      "success_ref": true,
+      "steps": 163,
+      "num_forward": 9,
+      "final_xy_dist": 0.006830731051076981,
+      "forward_ms_mean": 22.904025028563208
+    },
+    {
+      "seed": 100048,
+      "success": true,
+      "success_ref": true,
+      "steps": 194,
+      "num_forward": 10,
+      "final_xy_dist": 0.008497209508622023,
+      "forward_ms_mean": 22.8418140206486
+    },
+    {
+      "seed": 100049,
+      "success": true,
+      "success_ref": true,
+      "steps": 174,
+      "num_forward": 9,
+      "final_xy_dist": 0.0068512342777016025,
+      "forward_ms_mean": 22.73063346122702
+    },
+    {
+      "seed": 100050,
+      "success": true,
+      "success_ref": true,
+      "steps": 175,
+      "num_forward": 9,
+      "final_xy_dist": 0.01168682423406703,
+      "forward_ms_mean": 22.796718093256157
+    },
+    {
+      "seed": 100051,
+      "success": true,
+      "success_ref": true,
+      "steps": 174,
+      "num_forward": 9,
+      "final_xy_dist": 0.0045004733364268305,
+      "forward_ms_mean": 22.73963876844694
+    },
+    {
+      "seed": 100052,
+      "success": true,
+      "success_ref": true,
+      "steps": 223,
+      "num_forward": 12,
+      "final_xy_dist": 0.011797208084624073,
+      "forward_ms_mean": 22.83291659356716
+    },
+    {
+      "seed": 100053,
+      "success": true,
+      "success_ref": true,
+      "steps": 185,
+      "num_forward": 10,
+      "final_xy_dist": 0.006878087866687209,
+      "forward_ms_mean": 22.763245017267764
+    },
+    {
+      "seed": 100054,
+      "success": true,
+      "success_ref": true,
+      "steps": 186,
+      "num_forward": 10,
+      "final_xy_dist": 0.0043039917384617215,
+      "forward_ms_mean": 22.83868306549266
+    },
+    {
+      "seed": 100055,
+      "success": true,
+      "success_ref": true,
+      "steps": 229,
+      "num_forward": 12,
+      "final_xy_dist": 0.013979043525741816,
+      "forward_ms_mean": 22.775778925279155
+    },
+    {
+      "seed": 100056,
+      "success": true,
+      "success_ref": true,
+      "steps": 197,
+      "num_forward": 10,
+      "final_xy_dist": 0.0033754275339605263,
+      "forward_ms_mean": 22.847425297368318
+    },
+    {
+      "seed": 100057,
+      "success": true,
+      "success_ref": true,
+      "steps": 176,
+      "num_forward": 9,
+      "final_xy_dist": 0.013085545524910565,
+      "forward_ms_mean": 22.81083266199049
+    },
+    {
+      "seed": 100058,
+      "success": true,
+      "success_ref": true,
+      "steps": 183,
+      "num_forward": 10,
+      "final_xy_dist": 0.013668013849591036,
+      "forward_ms_mean": 22.895060596056283
+    },
+    {
+      "seed": 100059,
+      "success": true,
+      "success_ref": true,
+      "steps": 174,
+      "num_forward": 9,
+      "final_xy_dist": 0.003742643256595562,
+      "forward_ms_mean": 23.154392903153266
+    },
+    {
+      "seed": 100060,
+      "success": true,
+      "success_ref": true,
+      "steps": 181,
+      "num_forward": 10,
+      "final_xy_dist": 0.008071442633714298,
+      "forward_ms_mean": 23.148183687590063
+    },
+    {
+      "seed": 100061,
+      "success": true,
+      "success_ref": true,
+      "steps": 174,
+      "num_forward": 9,
+      "final_xy_dist": 0.005058106296848694,
+      "forward_ms_mean": 23.122926669505734
+    },
+    {
+      "seed": 100062,
+      "success": true,
+      "success_ref": true,
+      "steps": 178,
+      "num_forward": 9,
+      "final_xy_dist": 0.002927200569614618,
+      "forward_ms_mean": 23.10164190000958
+    },
+    {
+      "seed": 100063,
+      "success": true,
+      "success_ref": true,
+      "steps": 196,
+      "num_forward": 10,
+      "final_xy_dist": 0.004919698494576748,
+      "forward_ms_mean": 23.123674595262855
+    },
+    {
+      "seed": 100064,
+      "success": true,
+      "success_ref": true,
+      "steps": 183,
+      "num_forward": 10,
+      "final_xy_dist": 0.010852735697698533,
+      "forward_ms_mean": 23.051857703831047
+    },
+    {
+      "seed": 100065,
+      "success": true,
+      "success_ref": true,
+      "steps": 166,
+      "num_forward": 9,
+      "final_xy_dist": 0.0015369261196480305,
+      "forward_ms_mean": 23.027289542369545
+    },
+    {
+      "seed": 100066,
+      "success": true,
+      "success_ref": true,
+      "steps": 199,
+      "num_forward": 10,
+      "final_xy_dist": 0.003949090458571483,
+      "forward_ms_mean": 22.850908618420362
+    },
+    {
+      "seed": 100067,
+      "success": true,
+      "success_ref": true,
+      "steps": 171,
+      "num_forward": 9,
+      "final_xy_dist": 0.007063219998840591,
+      "forward_ms_mean": 22.913629124458467
+    },
+    {
+      "seed": 100068,
+      "success": true,
+      "success_ref": true,
+      "steps": 216,
+      "num_forward": 11,
+      "final_xy_dist": 0.004221666760692764,
+      "forward_ms_mean": 22.92177038775249
+    },
+    {
+      "seed": 100069,
+      "success": true,
+      "success_ref": true,
+      "steps": 163,
+      "num_forward": 9,
+      "final_xy_dist": 0.011200895380121076,
+      "forward_ms_mean": 22.956653342892725
+    },
+    {
+      "seed": 100070,
+      "success": true,
+      "success_ref": true,
+      "steps": 176,
+      "num_forward": 9,
+      "final_xy_dist": 0.009151205491100746,
+      "forward_ms_mean": 22.948013346952695
+    },
+    {
+      "seed": 100071,
+      "success": true,
+      "success_ref": true,
+      "steps": 168,
+      "num_forward": 9,
+      "final_xy_dist": 0.0032374830451872578,
+      "forward_ms_mean": 23.121122891704243
+    },
+    {
+      "seed": 100072,
+      "success": true,
+      "success_ref": true,
+      "steps": 172,
+      "num_forward": 9,
+      "final_xy_dist": 0.00625993809543685,
+      "forward_ms_mean": 23.017780674207543
+    },
+    {
+      "seed": 100073,
+      "success": true,
+      "success_ref": false,
+      "steps": 160,
+      "num_forward": 8,
+      "final_xy_dist": 0.017847548550614774,
+      "forward_ms_mean": 23.104356121621095
+    },
+    {
+      "seed": 100074,
+      "success": true,
+      "success_ref": true,
+      "steps": 195,
+      "num_forward": 10,
+      "final_xy_dist": 0.005383484396991279,
+      "forward_ms_mean": 23.060943407472223
+    },
+    {
+      "seed": 100075,
+      "success": true,
+      "success_ref": true,
+      "steps": 200,
+      "num_forward": 10,
+      "final_xy_dist": 0.012712963336143692,
+      "forward_ms_mean": 23.028153576888144
+    },
+    {
+      "seed": 100076,
+      "success": true,
+      "success_ref": true,
+      "steps": 231,
+      "num_forward": 12,
+      "final_xy_dist": 0.0038763538861753947,
+      "forward_ms_mean": 23.078280316743378
+    },
+    {
+      "seed": 100077,
+      "success": true,
+      "success_ref": false,
+      "steps": 179,
+      "num_forward": 9,
+      "final_xy_dist": 0.015063103175046368,
+      "forward_ms_mean": 25.26659756484959
+    },
+    {
+      "seed": 100078,
+      "success": true,
+      "success_ref": true,
+      "steps": 207,
+      "num_forward": 11,
+      "final_xy_dist": 0.013003231521534807,
+      "forward_ms_mean": 24.168173729611393
+    },
+    {
+      "seed": 100079,
+      "success": true,
+      "success_ref": true,
+      "steps": 182,
+      "num_forward": 10,
+      "final_xy_dist": 0.005351137749882179,
+      "forward_ms_mean": 24.170944513753057
+    },
+    {
+      "seed": 100080,
+      "success": true,
+      "success_ref": false,
+      "steps": 173,
+      "num_forward": 9,
+      "final_xy_dist": 0.015706742463708536,
+      "forward_ms_mean": 24.345065117813647
+    },
+    {
+      "seed": 100081,
+      "success": true,
+      "success_ref": true,
+      "steps": 192,
+      "num_forward": 10,
+      "final_xy_dist": 0.006896361316799022,
+      "forward_ms_mean": 24.15686830645427
+    },
+    {
+      "seed": 100082,
+      "success": true,
+      "success_ref": false,
+      "steps": 180,
+      "num_forward": 9,
+      "final_xy_dist": 0.01605178672274237,
+      "forward_ms_mean": 24.357734752508502
+    },
+    {
+      "seed": 100083,
+      "success": true,
+      "success_ref": false,
+      "steps": 206,
+      "num_forward": 11,
+      "final_xy_dist": 0.01509745737650737,
+      "forward_ms_mean": 24.26312554796988
+    },
+    {
+      "seed": 100084,
+      "success": true,
+      "success_ref": true,
+      "steps": 241,
+      "num_forward": 13,
+      "final_xy_dist": 0.007895095866148148,
+      "forward_ms_mean": 24.219560168253686
+    },
+    {
+      "seed": 100085,
+      "success": true,
+      "success_ref": true,
+      "steps": 167,
+      "num_forward": 9,
+      "final_xy_dist": 0.012846444802237287,
+      "forward_ms_mean": 24.459219007338916
+    },
+    {
+      "seed": 100086,
+      "success": true,
+      "success_ref": false,
+      "steps": 216,
+      "num_forward": 11,
+      "final_xy_dist": 0.020939122257053654,
+      "forward_ms_mean": 24.189738292162392
+    },
+    {
+      "seed": 100087,
+      "success": true,
+      "success_ref": true,
+      "steps": 167,
+      "num_forward": 9,
+      "final_xy_dist": 0.004592658968231941,
+      "forward_ms_mean": 24.399234227732652
+    },
+    {
+      "seed": 100088,
+      "success": true,
+      "success_ref": true,
+      "steps": 185,
+      "num_forward": 10,
+      "final_xy_dist": 0.005453512823558498,
+      "forward_ms_mean": 24.295236205216497
+    },
+    {
+      "seed": 100089,
+      "success": true,
+      "success_ref": true,
+      "steps": 162,
+      "num_forward": 9,
+      "final_xy_dist": 0.009424313359605209,
+      "forward_ms_mean": 24.327362900496357
+    },
+    {
+      "seed": 100090,
+      "success": true,
+      "success_ref": true,
+      "steps": 191,
+      "num_forward": 10,
+      "final_xy_dist": 0.008111861117924142,
+      "forward_ms_mean": 24.407796992454678
+    },
+    {
+      "seed": 100091,
+      "success": true,
+      "success_ref": true,
+      "steps": 190,
+      "num_forward": 10,
+      "final_xy_dist": 0.006545124509132174,
+      "forward_ms_mean": 24.38038521213457
+    },
+    {
+      "seed": 100092,
+      "success": true,
+      "success_ref": true,
+      "steps": 193,
+      "num_forward": 10,
+      "final_xy_dist": 0.0015920736541675685,
+      "forward_ms_mean": 24.57881091395393
+    },
+    {
+      "seed": 100093,
+      "success": true,
+      "success_ref": true,
+      "steps": 169,
+      "num_forward": 9,
+      "final_xy_dist": 0.004998833256027165,
+      "forward_ms_mean": 24.56496730964217
+    },
+    {
+      "seed": 100094,
+      "success": true,
+      "success_ref": true,
+      "steps": 201,
+      "num_forward": 11,
+      "final_xy_dist": 0.010639947701447336,
+      "forward_ms_mean": 24.578691269694403
+    },
+    {
+      "seed": 100095,
+      "success": true,
+      "success_ref": true,
+      "steps": 231,
+      "num_forward": 12,
+      "final_xy_dist": 0.004230448568217172,
+      "forward_ms_mean": 24.505389844610665
+    },
+    {
+      "seed": 100096,
+      "success": true,
+      "success_ref": true,
+      "steps": 195,
+      "num_forward": 10,
+      "final_xy_dist": 0.003981703855541207,
+      "forward_ms_mean": 24.63299810187891
+    },
+    {
+      "seed": 100097,
+      "success": true,
+      "success_ref": true,
+      "steps": 200,
+      "num_forward": 10,
+      "final_xy_dist": 0.00707875583761012,
+      "forward_ms_mean": 24.467713956255466
+    },
+    {
+      "seed": 100098,
+      "success": true,
+      "success_ref": true,
+      "steps": 161,
+      "num_forward": 9,
+      "final_xy_dist": 0.012118713789376942,
+      "forward_ms_mean": 24.60185102083617
+    },
+    {
+      "seed": 100099,
+      "success": true,
+      "success_ref": true,
+      "steps": 162,
+      "num_forward": 9,
+      "final_xy_dist": 0.004305865072233726,
+      "forward_ms_mean": 24.357567774131894
+    }
+  ],
+  "config": {
+    "seed": 0,
+    "policy": {
+      "name": "spiking_act",
+      "backbone": "resnet18",
+      "encoder": {
+        "name": "spiking_lif_transformer",
+        "T": 4,
+        "neuron": {
+          "name": "spiking_lif",
+          "tau": 2.0,
+          "threshold": 0.5,
+          "decay_input": false,
+          "detach_reset": true
+        },
+        "signed_neuron": {
+          "name": "spiking_signed_lif",
+          "tau": 2.0,
+          "threshold": 0.5,
+          "decay_input": false,
+          "detach_reset": true
+        }
+      },
+      "decoder": "transformer",
+      "head": "linear",
+      "cvae_encoder": "transformer",
+      "hidden_dim": 512,
+      "nheads": 8,
+      "dim_feedforward": 3200,
+      "enc_layers": 4,
+      "dec_layers": 1,
+      "latent_dim": 32,
+      "chunk_size": 40,
+      "dropout": 0.1,
+      "activation": "relu",
+      "norm": "layernorm",
+      "backbone_norm": "frozen_batchnorm2d",
+      "pretrained_backbone": true
+    },
+    "train": {
+      "log_every": 100,
+      "val_every": 1000,
+      "val_batches": 50,
+      "num_workers": 2,
+      "grad_clip": null,
+      "kl_weight": 10.0,
+      "lr": 1e-05,
+      "lr_backbone": 1e-05,
+      "weight_decay": 0.0001,
+      "batch_size": 8,
+      "num_steps": 100000,
+      "ckpt_every": 5000,
+      "micro_batch_size": 2,
+      "precision": "fp16",
+      "sampler": "epoch permutations indexed by update step"
+    },
+    "data": {
+      "episodes_dir": "data/episodes",
+      "stats": "data/dataset_stats.json",
+      "splits": "data/splits.json",
+      "num_episodes": 200
+    },
+    "meta": {
+      "interface_version": "0.1",
+      "git_commit": "65027f1",
+      "config_file": "policy/spiking_act/configs/encoder.yaml",
+      "trainer": "policy.spiking_act.train",
+      "device": "cuda",
+      "lif_cuda_implementation": "auto",
+      "torch_version": "2.15.0+cu132",
+      "spikingjelly_version": "2.1.0",
+      "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+    }
+  }
+}

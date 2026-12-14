@@ -1,0 +1,113 @@
+{
+  "run": "runs/b_t4_backbone_only_100k",
+  "completed_kst": "2026-12-12T09:54:10+09:00",
+  "artifacts": [
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_backbone_only_100k/RESULTS.md",
+      "original_local_path": "runs/b_t4_backbone_only_100k/RESULTS.md",
+      "original_sha256": "8d561f9f5f64daa5f9d5d4b9d02de8c1436ee79cc3de6a6074ea1bd5cd8fc99e",
+      "published_sha256": "8d561f9f5f64daa5f9d5d4b9d02de8c1436ee79cc3de6a6074ea1bd5cd8fc99e",
+      "transformation": "Only workspace absolute path prefix removed; metric values unchanged"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_backbone_only_100k/summary.json",
+      "original_local_path": "runs/b_t4_backbone_only_100k/summary.json",
+      "original_sha256": "163021ed6b79097a768700397a77edbc6a650dce3d23fc5e70737ca7c244f8bf",
+      "published_sha256": "9ffbd431e2ea6a30b34ffa0d734863ff42eebc41ee400333b9d7a7da42c041a3",
+      "transformation": "Only workspace absolute path prefix removed; metric values unchanged"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_backbone_only_100k/suite_manifest.json",
+      "original_local_path": "runs/b_t4_backbone_only_100k/suite_manifest.json",
+      "original_sha256": "cd20babbd12029bf7c2257cdef078044b36554e0947f7fc82f3dd9202dc0bf0a",
+      "published_sha256": "a5e18f7d777792b9504125cad5a255d13bddc127ddc248be13b6697379357e69",
+      "transformation": "Only workspace absolute path prefix removed; metric values unchanged"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_backbone_only_100k/status.json",
+      "original_local_path": "runs/b_t4_backbone_only_100k/status.json",
+      "original_sha256": "d0e5168d424db90d25c7eff97d1cf6407a0cffa1d9fbf34b47fba87a58cc37c3",
+      "published_sha256": "a1ca4d4a1fe489f05c4a272c814b57b3bb04fa564726cce3ba31789d2df9f6f6",
+      "transformation": "Only workspace absolute path prefix removed; metric values unchanged"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_backbone_only_100k/results.png",
+      "original_local_path": "runs/b_t4_backbone_only_100k/results.png",
+      "original_sha256": "297b364e819e7e45cdbc215aadbf03d1a6264856d7f6cb72a312ef93dd562f1c",
+      "published_sha256": "297b364e819e7e45cdbc215aadbf03d1a6264856d7f6cb72a312ef93dd562f1c",
+      "transformation": "Copied unchanged"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_backbone_only_100k/backbone_only/config.yaml",
+      "original_local_path": "runs/b_t4_backbone_only_100k/backbone_only/config.yaml",
+      "original_sha256": "243f3d2546697be2c8c66a41e37251d4a685bf75f64dc6e2c11fe50c90a5c32a",
+      "published_sha256": "1a48bc7c4a1099f14ccdae6acecfa9e769ec6de85e82a168ab3949592bd3ec3e",
+      "transformation": "Only workspace absolute path prefix removed; metric values unchanged"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_backbone_only_100k/backbone_only/metrics.jsonl",
+      "original_local_path": "runs/b_t4_backbone_only_100k/backbone_only/metrics.jsonl",
+      "original_sha256": "53f9aab7eaee33b70b5c632fc73af034f2eda36afa8fe67915906a0e812bd413",
+      "published_sha256": "53f9aab7eaee33b70b5c632fc73af034f2eda36afa8fe67915906a0e812bd413",
+      "transformation": "Only workspace absolute path prefix removed; metric values unchanged"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_backbone_only_100k/backbone_only/selection.json",
+      "original_local_path": "runs/b_t4_backbone_only_100k/backbone_only/selection.json",
+      "original_sha256": "a075d8270fb5c44d63e98647ef309285b8c8e5eabc8428c43942032fd3cf063b",
+      "published_sha256": "b840f0f149ad925a72525b95bdb28f0f0e505da40e5b4e4783fe3f541854e36d",
+      "transformation": "Only workspace absolute path prefix removed; metric values unchanged"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_backbone_only_100k/backbone_only/energy.json",
+      "original_local_path": "runs/b_t4_backbone_only_100k/backbone_only/energy.json",
+      "original_sha256": "06fae4c798da191857fe392f4b86f02db492f79c2d31721395814b6869b1fa4f",
+      "published_sha256": "1662396c3dd4660776be28bf9275ab61820b86e7adf7c72b9fef41b52c8cb51d",
+      "transformation": "Only workspace absolute path prefix removed; metric values unchanged"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_backbone_only_100k/backbone_only/eval_official/results.json",
+      "original_local_path": "runs/b_t4_backbone_only_100k/backbone_only/eval_official/results.json",
+      "original_sha256": "cf495f4b93f1e06895097c132fb5b938af662796a2beba16739fcaf103481ba8",
+      "published_sha256": "405f3b0f01e2ca590e50d811980d8a6bfb3f8f9d82c4b53a62d4c9ab3e2f7b17",
+      "transformation": "Only workspace absolute path prefix removed; metric values unchanged"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_backbone_only_100k/overfit_backbone_only/config.yaml",
+      "original_local_path": "runs/b_t4_backbone_only_100k/overfit_backbone_only/config.yaml",
+      "original_sha256": "8ad09d71f540554d76abd57835e8a9fa3ac0f90336d70852401836282f603e77",
+      "published_sha256": "b04c807570791f4fa41c1ceb94f08735da93c2e882f112dc0f1685c20edbc291",
+      "transformation": "Only workspace absolute path prefix removed; metric values unchanged"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_backbone_only_100k/overfit_backbone_only/metrics.jsonl",
+      "original_local_path": "runs/b_t4_backbone_only_100k/overfit_backbone_only/metrics.jsonl",
+      "original_sha256": "cb92a63a4d023a7d1f009975a834bb8fdea3bfb75c3e1ae27575d82b6b5aeef0",
+      "published_sha256": "cb92a63a4d023a7d1f009975a834bb8fdea3bfb75c3e1ae27575d82b6b5aeef0",
+      "transformation": "Only workspace absolute path prefix removed; metric values unchanged"
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_backbone_only_100k/overfit_backbone_only/eval_seed0/results.json",
+      "original_local_path": "runs/b_t4_backbone_only_100k/overfit_backbone_only/eval_seed0/results.json",
+      "original_sha256": "05985b6f8d56868097b4a8a75ee948f259c4b022ed70b6e800f387a193977a6b",
+      "published_sha256": "864e829d984a4700253e63edb16ac78b5b499be46a856635f51949e80ccc8592",
+      "transformation": "Only workspace absolute path prefix removed; metric values unchanged"
+    }
+  ],
+  "graph_generator": "policy/spiking_act/three_case.py:write_report",
+  "graph_generator_sha256": "237fc0627bd5763046ba81a63fb015bbc42b70d371074290c7ae7bdb35b13dc6",
+  "graph_inputs": [
+    "backbone_only/metrics.jsonl",
+    "backbone_only/eval_official/results.json",
+    "backbone_only/energy.json",
+    "backbone_only/selection.json"
+  ],
+  "common_obs_local_path": "runs/b_t4/encoder/eval_official/obs_dump.pt",
+  "common_obs_sha256": "70c3a4e0f9fdfd59ea0816bd79d72713e89b71c56cabe374bef27104a4917291",
+  "omitted_local_artifacts": [
+    "data/episodes/*.hdf5",
+    "runs/b_t4_backbone_only_100k/**/*.pt",
+    "runs/b_t4_backbone_only_100k/**/*.mp4",
+    "runs/b_t4/encoder/eval_official/obs_dump.pt"
+  ]
+}

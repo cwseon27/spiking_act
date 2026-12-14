@@ -1,0 +1,762 @@
+{
+  "samples": 200,
+  "costs_pj": {
+    "mac": 4.6,
+    "ac": 0.9
+  },
+  "total": {
+    "dense_equivalent_mac": 6282094592.0,
+    "analog_mac": 6282094592.0,
+    "synaptic_ac": 0.0,
+    "energy_mj": 28.897635123199997
+  },
+  "modules": {
+    "backbone": {
+      "dense_equivalent_mac": 5656576000.0,
+      "analog_mac": 5656576000.0,
+      "synaptic_ac": 0.0,
+      "energy_mj": 26.020249599999996
+    },
+    "glue": {
+      "dense_equivalent_mac": 10240.0,
+      "analog_mac": 10240.0,
+      "synaptic_ac": 0.0,
+      "energy_mj": 4.7104e-05
+    },
+    "encoder": {
+      "dense_equivalent_mac": 563355648.0,
+      "analog_mac": 563355648.0,
+      "synaptic_ac": 0.0,
+      "energy_mj": 2.5914359808
+    },
+    "decoder": {
+      "dense_equivalent_mac": 62070784.0,
+      "analog_mac": 62070784.0,
+      "synaptic_ac": 0.0,
+      "energy_mj": 0.2855256064
+    },
+    "head": {
+      "dense_equivalent_mac": 81920.0,
+      "analog_mac": 81920.0,
+      "synaptic_ac": 0.0,
+      "energy_mj": 0.000376832
+    }
+  },
+  "layers": {
+    "backbone.trunk.conv1": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 361267200.0,
+      "analog_mac": 361267200.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 1.66182912
+    },
+    "backbone.trunk.layer1.0.conv1": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 353894400.0,
+      "analog_mac": 353894400.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 1.62791424
+    },
+    "backbone.trunk.layer1.0.conv2": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 353894400.0,
+      "analog_mac": 353894400.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 1.62791424
+    },
+    "backbone.trunk.layer1.1.conv1": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 353894400.0,
+      "analog_mac": 353894400.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 1.62791424
+    },
+    "backbone.trunk.layer1.1.conv2": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 353894400.0,
+      "analog_mac": 353894400.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 1.62791424
+    },
+    "backbone.trunk.layer2.0.downsample.0": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 19660800.0,
+      "analog_mac": 19660800.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.09043968000000001
+    },
+    "backbone.trunk.layer2.0.conv1": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 176947200.0,
+      "analog_mac": 176947200.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.81395712
+    },
+    "backbone.trunk.layer2.0.conv2": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 353894400.0,
+      "analog_mac": 353894400.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 1.62791424
+    },
+    "backbone.trunk.layer2.1.conv1": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 353894400.0,
+      "analog_mac": 353894400.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 1.62791424
+    },
+    "backbone.trunk.layer2.1.conv2": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 353894400.0,
+      "analog_mac": 353894400.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 1.62791424
+    },
+    "backbone.trunk.layer3.0.downsample.0": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 19660800.0,
+      "analog_mac": 19660800.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.09043968000000001
+    },
+    "backbone.trunk.layer3.0.conv1": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 176947200.0,
+      "analog_mac": 176947200.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.81395712
+    },
+    "backbone.trunk.layer3.0.conv2": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 353894400.0,
+      "analog_mac": 353894400.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 1.62791424
+    },
+    "backbone.trunk.layer3.1.conv1": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 353894400.0,
+      "analog_mac": 353894400.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 1.62791424
+    },
+    "backbone.trunk.layer3.1.conv2": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 353894400.0,
+      "analog_mac": 353894400.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 1.62791424
+    },
+    "backbone.trunk.layer4.0.downsample.0": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 20971520.0,
+      "analog_mac": 20971520.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.096468992
+    },
+    "backbone.trunk.layer4.0.conv1": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 188743680.0,
+      "analog_mac": 188743680.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.868220928
+    },
+    "backbone.trunk.layer4.0.conv2": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 377487360.0,
+      "analog_mac": 377487360.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 1.736441856
+    },
+    "backbone.trunk.layer4.1.conv1": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 377487360.0,
+      "analog_mac": 377487360.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 1.736441856
+    },
+    "backbone.trunk.layer4.1.conv2": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 377487360.0,
+      "analog_mac": 377487360.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 1.736441856
+    },
+    "backbone.input_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 20971520.0,
+      "analog_mac": 20971520.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.096468992
+    },
+    "latent_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 8192.0,
+      "analog_mac": 8192.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 3.76832e-05
+    },
+    "state_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 2048.0,
+      "analog_mac": 2048.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 9.4208e-06
+    },
+    "encoder.layers.0.self_attn.q_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 10616832.0,
+      "analog_mac": 10616832.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.0488374272
+    },
+    "encoder.layers.0.self_attn.k_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 10616832.0,
+      "analog_mac": 10616832.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.0488374272
+    },
+    "encoder.layers.0.self_attn.v_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 10616832.0,
+      "analog_mac": 10616832.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.0488374272
+    },
+    "encoder.layers.0.self_attn.out_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 10616832.0,
+      "analog_mac": 10616832.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.0488374272
+    },
+    "encoder.layers.0.self_attn": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 13436928.0,
+      "analog_mac": 13436928.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.0618098688
+    },
+    "encoder.layers.0.ffn.fc1": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 42467328.0,
+      "analog_mac": 42467328.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.1953497088
+    },
+    "encoder.layers.0.ffn.fc2": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 42467328.0,
+      "analog_mac": 42467328.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.1953497088
+    },
+    "encoder.layers.1.self_attn.q_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 10616832.0,
+      "analog_mac": 10616832.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.0488374272
+    },
+    "encoder.layers.1.self_attn.k_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 10616832.0,
+      "analog_mac": 10616832.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.0488374272
+    },
+    "encoder.layers.1.self_attn.v_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 10616832.0,
+      "analog_mac": 10616832.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.0488374272
+    },
+    "encoder.layers.1.self_attn.out_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 10616832.0,
+      "analog_mac": 10616832.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.0488374272
+    },
+    "encoder.layers.1.self_attn": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 13436928.0,
+      "analog_mac": 13436928.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.0618098688
+    },
+    "encoder.layers.1.ffn.fc1": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 42467328.0,
+      "analog_mac": 42467328.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.1953497088
+    },
+    "encoder.layers.1.ffn.fc2": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 42467328.0,
+      "analog_mac": 42467328.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.1953497088
+    },
+    "encoder.layers.2.self_attn.q_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 10616832.0,
+      "analog_mac": 10616832.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.0488374272
+    },
+    "encoder.layers.2.self_attn.k_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 10616832.0,
+      "analog_mac": 10616832.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.0488374272
+    },
+    "encoder.layers.2.self_attn.v_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 10616832.0,
+      "analog_mac": 10616832.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.0488374272
+    },
+    "encoder.layers.2.self_attn.out_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 10616832.0,
+      "analog_mac": 10616832.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.0488374272
+    },
+    "encoder.layers.2.self_attn": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 13436928.0,
+      "analog_mac": 13436928.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.0618098688
+    },
+    "encoder.layers.2.ffn.fc1": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 42467328.0,
+      "analog_mac": 42467328.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.1953497088
+    },
+    "encoder.layers.2.ffn.fc2": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 42467328.0,
+      "analog_mac": 42467328.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.1953497088
+    },
+    "encoder.layers.3.self_attn.q_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 10616832.0,
+      "analog_mac": 10616832.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.0488374272
+    },
+    "encoder.layers.3.self_attn.k_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 10616832.0,
+      "analog_mac": 10616832.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.0488374272
+    },
+    "encoder.layers.3.self_attn.v_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 10616832.0,
+      "analog_mac": 10616832.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.0488374272
+    },
+    "encoder.layers.3.self_attn.out_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 10616832.0,
+      "analog_mac": 10616832.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.0488374272
+    },
+    "encoder.layers.3.self_attn": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 13436928.0,
+      "analog_mac": 13436928.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.0618098688
+    },
+    "encoder.layers.3.ffn.fc1": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 42467328.0,
+      "analog_mac": 42467328.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.1953497088
+    },
+    "encoder.layers.3.ffn.fc2": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 42467328.0,
+      "analog_mac": 42467328.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.1953497088
+    },
+    "decoder.layers.0.self_attn.q_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 2621440.0,
+      "analog_mac": 2621440.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.012058624
+    },
+    "decoder.layers.0.self_attn.k_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 2621440.0,
+      "analog_mac": 2621440.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.012058624
+    },
+    "decoder.layers.0.self_attn.v_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 2621440.0,
+      "analog_mac": 2621440.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.012058624
+    },
+    "decoder.layers.0.self_attn.out_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 2621440.0,
+      "analog_mac": 2621440.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.012058624
+    },
+    "decoder.layers.0.self_attn": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 819200.0,
+      "analog_mac": 819200.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.00376832
+    },
+    "decoder.layers.0.cross_attn.q_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 2621440.0,
+      "analog_mac": 2621440.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.012058624
+    },
+    "decoder.layers.0.cross_attn.k_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 10616832.0,
+      "analog_mac": 10616832.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.0488374272
+    },
+    "decoder.layers.0.cross_attn.v_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 10616832.0,
+      "analog_mac": 10616832.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.0488374272
+    },
+    "decoder.layers.0.cross_attn.out_proj": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 2621440.0,
+      "analog_mac": 2621440.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.012058624
+    },
+    "decoder.layers.0.cross_attn": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 3317760.0,
+      "analog_mac": 3317760.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.015261696
+    },
+    "decoder.layers.0.ffn.fc1": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 10485760.0,
+      "analog_mac": 10485760.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.048234496
+    },
+    "decoder.layers.0.ffn.fc2": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 10485760.0,
+      "analog_mac": 10485760.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.048234496
+    },
+    "head": {
+      "calls": 1.0,
+      "dense_equivalent_mac": 81920.0,
+      "analog_mac": 81920.0,
+      "synaptic_ac": 0.0,
+      "input_events": 0.0,
+      "input_elements": 0.0,
+      "input_event_rate": null,
+      "energy_mj": 0.000376832
+    }
+  },
+  "firing_rates": {},
+  "method": "actual-call-counts; exact nonzero event fanouts; signed events use add/subtract",
+  "excluded": [
+    "normalization",
+    "softmax",
+    "bias",
+    "neuron updates",
+    "elementwise additions",
+    "memory access",
+    "preprocessing",
+    "environment",
+    "cvae_encoder"
+  ],
+  "interpretation": "Theoretical arithmetic energy on assumed event-driven 45 nm hardware; not GPU power.",
+  "ckpt": "/media/dam2/cw_ws/spiking_act_1210_jay/runs/small/ctrl_s0/step_005000.pt",
+  "ckpt_sha256": "59dda23f07311b0cfb9c4ef46c18df25fb42ac19de9adf11446f29e727be492e",
+  "ckpt_step": 5000,
+  "policy": {
+    "name": "act",
+    "backbone": "resnet18",
+    "encoder": "transformer",
+    "decoder": "transformer",
+    "head": "linear",
+    "cvae_encoder": "transformer",
+    "hidden_dim": 256,
+    "nheads": 8,
+    "dim_feedforward": 1024,
+    "enc_layers": 4,
+    "dec_layers": 1,
+    "latent_dim": 32,
+    "chunk_size": 40,
+    "dropout": 0.1,
+    "activation": "relu",
+    "norm": "layernorm",
+    "backbone_norm": "frozen_batchnorm2d",
+    "pretrained_backbone": true
+  },
+  "interface_version": "0.1",
+  "obs": "/media/dam2/cw_ws/spiking_act_1210_jay/runs/v12/ref/snn-act_act_baseline_v1.2/small_ann/obs_dump.pt",
+  "obs_sha256": "0265ea5a453ed809094b75a81c03b4edad8f5a3312b48fd130bc1a459d5d3e90",
+  "obs_source_policy": "act",
+  "obs_source_ckpt": "runs/act_small_n200_s0/step_080000.pt",
+  "results": "/media/dam2/cw_ws/spiking_act_1210_jay/runs/small/ctrl_s0/eval_official/results.json",
+  "seed_set": "official",
+  "eval_summary": {
+    "episodes": 100,
+    "success_rate": 1.0,
+    "success_rate_ref_1p5cm": 0.94,
+    "num_success": 100,
+    "num_success_ref_1p5cm": 94,
+    "num_forward_mean": 9.52,
+    "num_forward_total": 952,
+    "steps_mean": 181.35,
+    "final_xy_dist_mean": 0.00703319062251239,
+    "final_xy_dist_median": 0.006207381647384152,
+    "forward_ms_mean": 2.1832810430582823,
+    "failure_counts": {
+      "grasp": 0,
+      "drop": 0,
+      "place": 0,
+      "timeout": 0
+    },
+    "region_hard": {
+      "episodes": 28,
+      "success_rate": 1.0,
+      "success_rate_ref_1p5cm": 0.8571428571428571
+    },
+    "region_easy": {
+      "episodes": 72,
+      "success_rate": 1.0,
+      "success_rate_ref_1p5cm": 0.9722222222222222
+    },
+    "success_ref_tol": 0.015
+  },
+  "energy_per_episode_mj": 275.10548637286394
+}

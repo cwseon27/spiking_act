@@ -1,0 +1,901 @@
+seed: 2
+policy:
+  name: spiking_act
+  backbone:
+    name: spiking_resnet18_cal
+    T: 4
+    neuron:
+      name: spiking_lif
+      tau: 2.0
+      threshold: 1.0
+      decay_input: false
+      detach_reset: true
+    thresholds:
+      trunk.act1: 1.0656304359436035
+      trunk.layer1.0.act1: 0.6000000238418579
+      trunk.layer1.0.act2: 1.6117517948150635
+      trunk.layer1.1.act1: 0.7345860600471497
+      trunk.layer1.1.act2: 2.182370662689209
+      trunk.layer2.0.act1: 1.097957968711853
+      trunk.layer2.0.act2: 1.479777455329895
+      trunk.layer2.1.act1: 1.1248342990875244
+      trunk.layer2.1.act2: 1.828558325767517
+      trunk.layer3.0.act1: 1.3285326957702637
+      trunk.layer3.0.act2: 1.459496259689331
+      trunk.layer3.1.act1: 1.1047587394714355
+      trunk.layer3.1.act2: 1.6581017971038818
+      trunk.layer4.0.act1: 1.0566143989562988
+      trunk.layer4.0.act2: 2.309398889541626
+      trunk.layer4.1.act1: 1.2641081809997559
+      trunk.layer4.1.act2: 17.036327362060547
+  encoder: transformer
+  decoder: transformer
+  head: linear
+  cvae_encoder: transformer
+  hidden_dim: 256
+  nheads: 8
+  dim_feedforward: 1024
+  enc_layers: 4
+  dec_layers: 1
+  latent_dim: 32
+  chunk_size: 40
+  dropout: 0.1
+  activation: relu
+  norm: layernorm
+  backbone_norm: affine_frozen_batchnorm2d
+  pretrained_backbone: true
+train:
+  log_every: 100
+  val_every: 1000
+  val_batches: 50
+  num_workers: 6
+  grad_clip: null
+  kl_weight: 10.0
+  lr: 1.0e-05
+  lr_backbone: 1.0e-05
+  weight_decay: 0.0001
+  batch_size: 8
+  num_steps: 30000
+  ckpt_every: 5000
+data:
+  episodes_dir: data/episodes
+  stats: data/dataset_stats.json
+  splits: data/splits.json
+  num_episodes: 200
+calibration:
+  source: train_split
+  calib_obs: /media/dam2/cw_ws/spiking_act_1210_jay/runs/small/calib_obs_train.pt
+  calib_obs_sha256: 3c872d52474f0abea83574ddd49acc248e2485ffbfb583181eeeddf70cf16d26
+  selection: 'numpy default_rng(0): episodes = choice(splits.train, 200, replace=False);
+    frame = integers(num_steps) per episode'
+  frames:
+  - episode: 168
+    seed: 168
+    frame: 114
+    num_steps: 216
+  - episode: 192
+    seed: 192
+    frame: 116
+    num_steps: 197
+  - episode: 138
+    seed: 138
+    frame: 171
+    num_steps: 178
+  - episode: 6
+    seed: 6
+    frame: 55
+    num_steps: 175
+  - episode: 166
+    seed: 166
+    frame: 149
+    num_steps: 187
+  - episode: 170
+    seed: 170
+    frame: 35
+    num_steps: 191
+  - episode: 28
+    seed: 28
+    frame: 70
+    num_steps: 196
+  - episode: 116
+    seed: 116
+    frame: 120
+    num_steps: 179
+  - episode: 115
+    seed: 115
+    frame: 106
+    num_steps: 184
+  - episode: 51
+    seed: 51
+    frame: 38
+    num_steps: 195
+  - episode: 5
+    seed: 5
+    frame: 113
+    num_steps: 172
+  - episode: 195
+    seed: 195
+    frame: 109
+    num_steps: 189
+  - episode: 172
+    seed: 172
+    frame: 138
+    num_steps: 151
+  - episode: 93
+    seed: 93
+    frame: 108
+    num_steps: 180
+  - episode: 34
+    seed: 34
+    frame: 161
+    num_steps: 183
+  - episode: 72
+    seed: 72
+    frame: 209
+    num_steps: 218
+  - episode: 41
+    seed: 41
+    frame: 15
+    num_steps: 177
+  - episode: 169
+    seed: 169
+    frame: 12
+    num_steps: 170
+  - episode: 20
+    seed: 20
+    frame: 90
+    num_steps: 180
+  - episode: 107
+    seed: 107
+    frame: 93
+    num_steps: 187
+  - episode: 14
+    seed: 14
+    frame: 97
+    num_steps: 175
+  - episode: 46
+    seed: 46
+    frame: 168
+    num_steps: 226
+  - episode: 48
+    seed: 48
+    frame: 46
+    num_steps: 147
+  - episode: 186
+    seed: 186
+    frame: 30
+    num_steps: 170
+  - episode: 22
+    seed: 22
+    frame: 137
+    num_steps: 202
+  - episode: 91
+    seed: 91
+    frame: 71
+    num_steps: 184
+  - episode: 18
+    seed: 18
+    frame: 174
+    num_steps: 188
+  - episode: 196
+    seed: 196
+    frame: 11
+    num_steps: 188
+  - episode: 71
+    seed: 71
+    frame: 119
+    num_steps: 168
+  - episode: 144
+    seed: 144
+    frame: 141
+    num_steps: 195
+  - episode: 1
+    seed: 1
+    frame: 52
+    num_steps: 194
+  - episode: 193
+    seed: 193
+    frame: 16
+    num_steps: 190
+  - episode: 127
+    seed: 127
+    frame: 67
+    num_steps: 211
+  - episode: 79
+    seed: 79
+    frame: 72
+    num_steps: 183
+  - episode: 57
+    seed: 57
+    frame: 156
+    num_steps: 160
+  - episode: 132
+    seed: 132
+    frame: 144
+    num_steps: 165
+  - episode: 179
+    seed: 179
+    frame: 42
+    num_steps: 182
+  - episode: 56
+    seed: 56
+    frame: 96
+    num_steps: 204
+  - episode: 43
+    seed: 43
+    frame: 108
+    num_steps: 181
+  - episode: 120
+    seed: 120
+    frame: 183
+    num_steps: 201
+  - episode: 39
+    seed: 39
+    frame: 25
+    num_steps: 186
+  - episode: 110
+    seed: 110
+    frame: 131
+    num_steps: 172
+  - episode: 89
+    seed: 89
+    frame: 151
+    num_steps: 164
+  - episode: 187
+    seed: 187
+    frame: 180
+    num_steps: 197
+  - episode: 74
+    seed: 74
+    frame: 47
+    num_steps: 173
+  - episode: 130
+    seed: 130
+    frame: 25
+    num_steps: 204
+  - episode: 12
+    seed: 12
+    frame: 103
+    num_steps: 174
+  - episode: 149
+    seed: 149
+    frame: 15
+    num_steps: 209
+  - episode: 189
+    seed: 189
+    frame: 24
+    num_steps: 187
+  - episode: 140
+    seed: 140
+    frame: 11
+    num_steps: 167
+  - episode: 13
+    seed: 13
+    frame: 39
+    num_steps: 185
+  - episode: 113
+    seed: 113
+    frame: 167
+    num_steps: 193
+  - episode: 99
+    seed: 99
+    frame: 104
+    num_steps: 155
+  - episode: 176
+    seed: 176
+    frame: 116
+    num_steps: 184
+  - episode: 104
+    seed: 104
+    frame: 188
+    num_steps: 191
+  - episode: 63
+    seed: 63
+    frame: 94
+    num_steps: 190
+  - episode: 165
+    seed: 165
+    frame: 6
+    num_steps: 161
+  - episode: 19
+    seed: 19
+    frame: 32
+    num_steps: 197
+  - episode: 78
+    seed: 78
+    frame: 43
+    num_steps: 169
+  - episode: 146
+    seed: 146
+    frame: 121
+    num_steps: 181
+  - episode: 83
+    seed: 83
+    frame: 67
+    num_steps: 190
+  - episode: 69
+    seed: 69
+    frame: 58
+    num_steps: 183
+  - episode: 139
+    seed: 139
+    frame: 21
+    num_steps: 189
+  - episode: 112
+    seed: 112
+    frame: 120
+    num_steps: 170
+  - episode: 76
+    seed: 76
+    frame: 4
+    num_steps: 180
+  - episode: 141
+    seed: 141
+    frame: 79
+    num_steps: 172
+  - episode: 121
+    seed: 121
+    frame: 122
+    num_steps: 165
+  - episode: 152
+    seed: 152
+    frame: 97
+    num_steps: 192
+  - episode: 97
+    seed: 97
+    frame: 109
+    num_steps: 160
+  - episode: 157
+    seed: 157
+    frame: 139
+    num_steps: 177
+  - episode: 49
+    seed: 49
+    frame: 38
+    num_steps: 172
+  - episode: 124
+    seed: 124
+    frame: 18
+    num_steps: 201
+  - episode: 197
+    seed: 197
+    frame: 9
+    num_steps: 168
+  - episode: 36
+    seed: 36
+    frame: 102
+    num_steps: 177
+  - episode: 23
+    seed: 23
+    frame: 44
+    num_steps: 167
+  - episode: 143
+    seed: 143
+    frame: 34
+    num_steps: 177
+  - episode: 137
+    seed: 137
+    frame: 130
+    num_steps: 178
+  - episode: 29
+    seed: 29
+    frame: 136
+    num_steps: 169
+  - episode: 145
+    seed: 145
+    frame: 179
+    num_steps: 188
+  - episode: 105
+    seed: 105
+    frame: 88
+    num_steps: 181
+  - episode: 33
+    seed: 33
+    frame: 85
+    num_steps: 164
+  - episode: 70
+    seed: 70
+    frame: 180
+    num_steps: 183
+  - episode: 3
+    seed: 3
+    frame: 92
+    num_steps: 183
+  - episode: 94
+    seed: 94
+    frame: 29
+    num_steps: 163
+  - episode: 66
+    seed: 66
+    frame: 48
+    num_steps: 191
+  - episode: 102
+    seed: 102
+    frame: 179
+    num_steps: 186
+  - episode: 55
+    seed: 55
+    frame: 7
+    num_steps: 180
+  - episode: 61
+    seed: 61
+    frame: 135
+    num_steps: 169
+  - episode: 84
+    seed: 84
+    frame: 107
+    num_steps: 166
+  - episode: 92
+    seed: 92
+    frame: 93
+    num_steps: 194
+  - episode: 47
+    seed: 47
+    frame: 140
+    num_steps: 169
+  - episode: 60
+    seed: 60
+    frame: 167
+    num_steps: 206
+  - episode: 24
+    seed: 24
+    frame: 77
+    num_steps: 176
+  - episode: 181
+    seed: 181
+    frame: 121
+    num_steps: 201
+  - episode: 159
+    seed: 159
+    frame: 133
+    num_steps: 175
+  - episode: 180
+    seed: 180
+    frame: 125
+    num_steps: 192
+  - episode: 118
+    seed: 118
+    frame: 89
+    num_steps: 185
+  - episode: 0
+    seed: 0
+    frame: 164
+    num_steps: 180
+  - episode: 11
+    seed: 11
+    frame: 160
+    num_steps: 182
+  - episode: 190
+    seed: 190
+    frame: 12
+    num_steps: 192
+  - episode: 167
+    seed: 167
+    frame: 90
+    num_steps: 165
+  - episode: 42
+    seed: 42
+    frame: 151
+    num_steps: 181
+  - episode: 81
+    seed: 81
+    frame: 16
+    num_steps: 196
+  - episode: 151
+    seed: 151
+    frame: 57
+    num_steps: 151
+  - episode: 182
+    seed: 182
+    frame: 95
+    num_steps: 187
+  - episode: 133
+    seed: 133
+    frame: 61
+    num_steps: 189
+  - episode: 160
+    seed: 160
+    frame: 123
+    num_steps: 178
+  - episode: 98
+    seed: 98
+    frame: 197
+    num_steps: 199
+  - episode: 175
+    seed: 175
+    frame: 72
+    num_steps: 198
+  - episode: 119
+    seed: 119
+    frame: 138
+    num_steps: 177
+  - episode: 90
+    seed: 90
+    frame: 20
+    num_steps: 178
+  - episode: 16
+    seed: 16
+    frame: 93
+    num_steps: 193
+  - episode: 106
+    seed: 106
+    frame: 1
+    num_steps: 223
+  - episode: 96
+    seed: 96
+    frame: 70
+    num_steps: 166
+  - episode: 183
+    seed: 183
+    frame: 2
+    num_steps: 174
+  - episode: 68
+    seed: 68
+    frame: 159
+    num_steps: 182
+  - episode: 184
+    seed: 184
+    frame: 157
+    num_steps: 162
+  - episode: 65
+    seed: 65
+    frame: 15
+    num_steps: 184
+  - episode: 9
+    seed: 9
+    frame: 143
+    num_steps: 175
+  - episode: 199
+    seed: 199
+    frame: 129
+    num_steps: 183
+  - episode: 123
+    seed: 123
+    frame: 60
+    num_steps: 200
+  - episode: 161
+    seed: 161
+    frame: 134
+    num_steps: 170
+  - episode: 87
+    seed: 87
+    frame: 209
+    num_steps: 218
+  - episode: 77
+    seed: 77
+    frame: 141
+    num_steps: 177
+  - episode: 173
+    seed: 173
+    frame: 129
+    num_steps: 187
+  - episode: 134
+    seed: 134
+    frame: 52
+    num_steps: 163
+  - episode: 62
+    seed: 62
+    frame: 110
+    num_steps: 183
+  - episode: 52
+    seed: 52
+    frame: 117
+    num_steps: 148
+  - episode: 58
+    seed: 58
+    frame: 135
+    num_steps: 189
+  - episode: 37
+    seed: 37
+    frame: 42
+    num_steps: 189
+  - episode: 59
+    seed: 59
+    frame: 86
+    num_steps: 210
+  - episode: 73
+    seed: 73
+    frame: 72
+    num_steps: 199
+  - episode: 8
+    seed: 8
+    frame: 137
+    num_steps: 198
+  - episode: 108
+    seed: 108
+    frame: 77
+    num_steps: 186
+  - episode: 158
+    seed: 158
+    frame: 70
+    num_steps: 169
+  - episode: 75
+    seed: 75
+    frame: 105
+    num_steps: 195
+  - episode: 117
+    seed: 117
+    frame: 120
+    num_steps: 208
+  - episode: 194
+    seed: 194
+    frame: 20
+    num_steps: 183
+  - episode: 111
+    seed: 111
+    frame: 165
+    num_steps: 179
+  - episode: 153
+    seed: 153
+    frame: 68
+    num_steps: 169
+  - episode: 191
+    seed: 191
+    frame: 31
+    num_steps: 181
+  - episode: 142
+    seed: 142
+    frame: 0
+    num_steps: 179
+  - episode: 17
+    seed: 17
+    frame: 78
+    num_steps: 180
+  - episode: 178
+    seed: 178
+    frame: 148
+    num_steps: 200
+  - episode: 31
+    seed: 31
+    frame: 57
+    num_steps: 193
+  - episode: 129
+    seed: 129
+    frame: 153
+    num_steps: 180
+  - episode: 30
+    seed: 30
+    frame: 35
+    num_steps: 180
+  - episode: 156
+    seed: 156
+    frame: 28
+    num_steps: 207
+  - episode: 40
+    seed: 40
+    frame: 64
+    num_steps: 165
+  - episode: 38
+    seed: 38
+    frame: 135
+    num_steps: 192
+  - episode: 114
+    seed: 114
+    frame: 49
+    num_steps: 165
+  - episode: 85
+    seed: 85
+    frame: 137
+    num_steps: 167
+  - episode: 21
+    seed: 21
+    frame: 3
+    num_steps: 178
+  - episode: 148
+    seed: 148
+    frame: 174
+    num_steps: 178
+  - episode: 135
+    seed: 135
+    frame: 8
+    num_steps: 186
+  - episode: 67
+    seed: 67
+    frame: 165
+    num_steps: 196
+  - episode: 35
+    seed: 35
+    frame: 0
+    num_steps: 167
+  - episode: 54
+    seed: 54
+    frame: 84
+    num_steps: 199
+  - episode: 103
+    seed: 103
+    frame: 57
+    num_steps: 186
+  - episode: 163
+    seed: 163
+    frame: 188
+    num_steps: 192
+  - episode: 100
+    seed: 100
+    frame: 121
+    num_steps: 186
+  - episode: 136
+    seed: 136
+    frame: 207
+    num_steps: 213
+  - episode: 188
+    seed: 188
+    frame: 67
+    num_steps: 162
+  - episode: 10
+    seed: 10
+    frame: 90
+    num_steps: 179
+  - episode: 44
+    seed: 44
+    frame: 89
+    num_steps: 178
+  - episode: 154
+    seed: 154
+    frame: 139
+    num_steps: 185
+  - episode: 150
+    seed: 150
+    frame: 83
+    num_steps: 164
+  - episode: 86
+    seed: 86
+    frame: 185
+    num_steps: 203
+  - episode: 25
+    seed: 25
+    frame: 43
+    num_steps: 228
+  - episode: 128
+    seed: 128
+    frame: 69
+    num_steps: 146
+  - episode: 15
+    seed: 15
+    frame: 39
+    num_steps: 160
+  - episode: 2
+    seed: 2
+    frame: 155
+    num_steps: 180
+  - episode: 53
+    seed: 53
+    frame: 29
+    num_steps: 216
+  - episode: 125
+    seed: 125
+    frame: 110
+    num_steps: 158
+  - episode: 162
+    seed: 162
+    frame: 164
+    num_steps: 180
+  - episode: 4
+    seed: 4
+    frame: 51
+    num_steps: 174
+  - episode: 88
+    seed: 88
+    frame: 43
+    num_steps: 157
+  - episode: 109
+    seed: 109
+    frame: 136
+    num_steps: 178
+  - episode: 32
+    seed: 32
+    frame: 95
+    num_steps: 161
+  - episode: 131
+    seed: 131
+    frame: 85
+    num_steps: 150
+  - episode: 147
+    seed: 147
+    frame: 170
+    num_steps: 193
+  - episode: 7
+    seed: 7
+    frame: 15
+    num_steps: 169
+  - episode: 126
+    seed: 126
+    frame: 46
+    num_steps: 170
+  - episode: 171
+    seed: 171
+    frame: 61
+    num_steps: 156
+  - episode: 27
+    seed: 27
+    frame: 190
+    num_steps: 208
+  - episode: 82
+    seed: 82
+    frame: 13
+    num_steps: 187
+  - episode: 122
+    seed: 122
+    frame: 88
+    num_steps: 195
+  - episode: 101
+    seed: 101
+    frame: 83
+    num_steps: 176
+  - episode: 80
+    seed: 80
+    frame: 2
+    num_steps: 193
+  - episode: 50
+    seed: 50
+    frame: 73
+    num_steps: 172
+  - episode: 185
+    seed: 185
+    frame: 100
+    num_steps: 155
+  - episode: 177
+    seed: 177
+    frame: 71
+    num_steps: 168
+  - episode: 26
+    seed: 26
+    frame: 52
+    num_steps: 172
+  - episode: 155
+    seed: 155
+    frame: 103
+    num_steps: 177
+  - episode: 174
+    seed: 174
+    frame: 174
+    num_steps: 178
+  - episode: 198
+    seed: 198
+    frame: 24
+    num_steps: 200
+  - episode: 64
+    seed: 64
+    frame: 52
+    num_steps: 185
+  - episode: 95
+    seed: 95
+    frame: 171
+    num_steps: 184
+  - episode: 45
+    seed: 45
+    frame: 52
+    num_steps: 177
+  - episode: 164
+    seed: 164
+    frame: 125
+    num_steps: 183
+  check:
+    source: train_split
+    frames: 200
+    episodes: 200
+    max_seed: 199
+  ann: /media/dam2/cw_ws/spiking_act/runs/act_small_n200_s2/step_080000.pt
+  ann_sha256: 4e714a89ad740ff083f9fec75ce5b8bfd35f9b6ea3512aebf9d9f531cad7c5e3
+  ann_step: 80000
+  method: theta = p99 of positive ReLU outputs per LIF site; <=200000 values per batch
+    (seed 0)
+  thresholds:
+    trunk.act1: 1.0656304359436035
+    trunk.layer1.0.act1: 0.6000000238418579
+    trunk.layer1.0.act2: 1.6117517948150635
+    trunk.layer1.1.act1: 0.7345860600471497
+    trunk.layer1.1.act2: 2.182370662689209
+    trunk.layer2.0.act1: 1.097957968711853
+    trunk.layer2.0.act2: 1.479777455329895
+    trunk.layer2.1.act1: 1.1248342990875244
+    trunk.layer2.1.act2: 1.828558325767517
+    trunk.layer3.0.act1: 1.3285326957702637
+    trunk.layer3.0.act2: 1.459496259689331
+    trunk.layer3.1.act1: 1.1047587394714355
+    trunk.layer3.1.act2: 1.6581017971038818
+    trunk.layer4.0.act1: 1.0566143989562988
+    trunk.layer4.0.act2: 2.309398889541626
+    trunk.layer4.1.act1: 1.2641081809997559
+    trunk.layer4.1.act2: 17.036327362060547
+note: 'c2: clean calibration (train split), BN affine trainable, distill layer1-4,
+  train seed 2'

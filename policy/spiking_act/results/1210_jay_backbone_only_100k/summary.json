@@ -1,0 +1,2526 @@
+{
+  "plan": {
+    "cases": [
+      "backbone_only"
+    ],
+    "out": "runs/b_t4_backbone_only_100k",
+    "device": "cuda",
+    "overfit_steps": 10000,
+    "main_steps": 100000,
+    "main_initialization": "independent ImageNet-backbone initialization; not the 1-episode overfit weights",
+    "backbone_readout": "mean_t(input_proj(spikes_t)); real-valued (B,N,D) tokens",
+    "encoder_readout": "mean_t(hidden_t); real-valued (B,S,D) memory",
+    "exec_horizon": 20,
+    "temporal_ensembling": false,
+    "automatic_monitoring": false,
+    "external_common_obs": "runs/b_t4/encoder/eval_official/obs_dump.pt",
+    "stages": [
+      {
+        "id": "overfit_train_backbone_only",
+        "kind": "train",
+        "case": "backbone_only",
+        "cmd": [
+          ".venv/bin/python",
+          "-u",
+          "-m",
+          "policy.spiking_act.train",
+          "--config",
+          "policy/spiking_act/configs/three_case_100k/backbone_only.yaml",
+          "--out",
+          "runs/b_t4_backbone_only_100k/overfit_backbone_only",
+          "--steps",
+          "10000",
+          "--num-episodes",
+          "1",
+          "--val-batches",
+          "1",
+          "--micro-batch-size",
+          "2",
+          "--workers",
+          "2",
+          "--precision",
+          "fp16",
+          "--device",
+          "cuda"
+        ],
+        "checkpoint": "runs/b_t4_backbone_only_100k/overfit_backbone_only/last.pt",
+        "steps": 10000
+      },
+      {
+        "id": "overfit_eval_backbone_only",
+        "kind": "overfit_eval",
+        "case": "backbone_only",
+        "checkpoint": "runs/b_t4_backbone_only_100k/overfit_backbone_only/last.pt",
+        "results": "runs/b_t4_backbone_only_100k/overfit_backbone_only/eval_seed0/results.json",
+        "cmd": [
+          ".venv/bin/python",
+          "-u",
+          "eval.py",
+          "--policy",
+          "spiking_act",
+          "--ckpt",
+          "runs/b_t4_backbone_only_100k/overfit_backbone_only/last.pt",
+          "--seeds",
+          "0",
+          "--save-video",
+          "1",
+          "--out",
+          "runs/b_t4_backbone_only_100k/overfit_backbone_only/eval_seed0",
+          "--device",
+          "cuda"
+        ]
+      },
+      {
+        "id": "overfit_gate_backbone_only",
+        "kind": "gate",
+        "case": "backbone_only",
+        "results": "runs/b_t4_backbone_only_100k/overfit_backbone_only/eval_seed0/results.json"
+      },
+      {
+        "id": "main_train_backbone_only",
+        "kind": "train",
+        "case": "backbone_only",
+        "steps": 100000,
+        "checkpoint": "runs/b_t4_backbone_only_100k/backbone_only/last.pt",
+        "cmd": [
+          ".venv/bin/python",
+          "-u",
+          "-m",
+          "policy.spiking_act.train",
+          "--config",
+          "policy/spiking_act/configs/three_case_100k/backbone_only.yaml",
+          "--out",
+          "runs/b_t4_backbone_only_100k/backbone_only",
+          "--steps",
+          "100000",
+          "--num-episodes",
+          "200",
+          "--micro-batch-size",
+          "2",
+          "--workers",
+          "2",
+          "--precision",
+          "fp16",
+          "--device",
+          "cuda"
+        ]
+      },
+      {
+        "id": "select_and_eval_backbone_only",
+        "kind": "select",
+        "case": "backbone_only",
+        "cmd": [
+          ".venv/bin/python",
+          "-u",
+          "-m",
+          "policy.spiking_act.select",
+          "--run",
+          "runs/b_t4_backbone_only_100k/backbone_only",
+          "--final",
+          "--device",
+          "cuda"
+        ]
+      },
+      {
+        "id": "energy_backbone_only",
+        "kind": "energy",
+        "case": "backbone_only",
+        "checkpoint": "runs/b_t4_backbone_only_100k/backbone_only/selected.pt",
+        "obs": "runs/b_t4/encoder/eval_official/obs_dump.pt",
+        "results": "runs/b_t4_backbone_only_100k/backbone_only/energy.json",
+        "cmd": [
+          ".venv/bin/python",
+          "-u",
+          "-m",
+          "energy",
+          "--ckpt",
+          "runs/b_t4_backbone_only_100k/backbone_only/selected.pt",
+          "--obs",
+          "runs/b_t4/encoder/eval_official/obs_dump.pt",
+          "--results",
+          "runs/b_t4_backbone_only_100k/backbone_only/eval_official/results.json",
+          "--out",
+          "runs/b_t4_backbone_only_100k/backbone_only/energy.json",
+          "--device",
+          "cuda"
+        ]
+      },
+      {
+        "id": "report",
+        "kind": "report"
+      }
+    ]
+  },
+  "cases": {
+    "backbone_only": {
+      "selection": {
+        "selected_step": 90000,
+        "selected_sha256": "3f1bb426fd3d63435b9c0536e9caf01321b8f7bff266a3673e72399794dbda1c",
+        "candidates": [
+          {
+            "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/step_005000.pt",
+            "step": 5000,
+            "sha256": "51602eb11aaa027dbf56f15e2cdc28bf3ed9b4473448bc7ef7bbafd78014b2e2",
+            "summary": {
+              "episodes": 20,
+              "success_rate": 0.0,
+              "success_rate_ref_1p5cm": 0.0,
+              "num_success": 0,
+              "num_success_ref_1p5cm": 0,
+              "num_forward_mean": 15.0,
+              "num_forward_total": 300,
+              "steps_mean": 300.0,
+              "final_xy_dist_mean": 0.14357045660550635,
+              "final_xy_dist_median": 0.13372399912541122,
+              "forward_ms_mean": 23.458320968008287,
+              "success_ref_tol": 0.015
+            }
+          },
+          {
+            "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/step_010000.pt",
+            "step": 10000,
+            "sha256": "5abb75efb474b1f4151b805dc7ead0a876227bca0088591912489df9dfe0ed15",
+            "summary": {
+              "episodes": 20,
+              "success_rate": 0.0,
+              "success_rate_ref_1p5cm": 0.0,
+              "num_success": 0,
+              "num_success_ref_1p5cm": 0,
+              "num_forward_mean": 15.0,
+              "num_forward_total": 300,
+              "steps_mean": 300.0,
+              "final_xy_dist_mean": 0.14676244701886898,
+              "final_xy_dist_median": 0.14187420157904396,
+              "forward_ms_mean": 23.453850190465648,
+              "success_ref_tol": 0.015
+            }
+          },
+          {
+            "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/step_015000.pt",
+            "step": 15000,
+            "sha256": "1acc563652dc33c4e100d51e08ff63f9ccf4c30f0dfa1c5e3951c75d7e88c750",
+            "summary": {
+              "episodes": 20,
+              "success_rate": 0.15,
+              "success_rate_ref_1p5cm": 0.15,
+              "num_success": 3,
+              "num_success_ref_1p5cm": 3,
+              "num_forward_mean": 14.1,
+              "num_forward_total": 282,
+              "steps_mean": 281.2,
+              "final_xy_dist_mean": 0.11473188408388665,
+              "final_xy_dist_median": 0.12473963537549113,
+              "forward_ms_mean": 23.46110229509779,
+              "success_ref_tol": 0.015
+            }
+          },
+          {
+            "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/step_020000.pt",
+            "step": 20000,
+            "sha256": "e226404495376144d598e85227f789970f6e5ccfaf9c3957da6431452ae8b3d7",
+            "summary": {
+              "episodes": 20,
+              "success_rate": 0.15,
+              "success_rate_ref_1p5cm": 0.15,
+              "num_success": 3,
+              "num_success_ref_1p5cm": 3,
+              "num_forward_mean": 14.25,
+              "num_forward_total": 285,
+              "steps_mean": 283.65,
+              "final_xy_dist_mean": 0.12523030957328174,
+              "final_xy_dist_median": 0.1327348614581531,
+              "forward_ms_mean": 23.465633439294045,
+              "success_ref_tol": 0.015
+            }
+          },
+          {
+            "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/step_025000.pt",
+            "step": 25000,
+            "sha256": "563b345fb1b4e35e7022ee3a67edb2f8145d1de83c163759d6a14c2f84051fcc",
+            "summary": {
+              "episodes": 20,
+              "success_rate": 0.45,
+              "success_rate_ref_1p5cm": 0.05,
+              "num_success": 9,
+              "num_success_ref_1p5cm": 1,
+              "num_forward_mean": 12.75,
+              "num_forward_total": 255,
+              "steps_mean": 251.65,
+              "final_xy_dist_mean": 0.07900838506456852,
+              "final_xy_dist_median": 0.059483802821835956,
+              "forward_ms_mean": 23.459117486167493,
+              "success_ref_tol": 0.015
+            }
+          },
+          {
+            "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/step_030000.pt",
+            "step": 30000,
+            "sha256": "c0e74d55753d2fea06fdc9a23f2b74a1205b8014d0758cba43b8ccdbf2cd4064",
+            "summary": {
+              "episodes": 20,
+              "success_rate": 0.1,
+              "success_rate_ref_1p5cm": 0.1,
+              "num_success": 2,
+              "num_success_ref_1p5cm": 2,
+              "num_forward_mean": 14.5,
+              "num_forward_total": 290,
+              "steps_mean": 289.2,
+              "final_xy_dist_mean": 0.13937318679267824,
+              "final_xy_dist_median": 0.14374155927783233,
+              "forward_ms_mean": 23.45337859354913,
+              "success_ref_tol": 0.015
+            }
+          },
+          {
+            "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/step_035000.pt",
+            "step": 35000,
+            "sha256": "469c283833be0190117baf5158e847ba6ea2840a1ae0f499499330e445da807b",
+            "summary": {
+              "episodes": 20,
+              "success_rate": 0.05,
+              "success_rate_ref_1p5cm": 0.05,
+              "num_success": 1,
+              "num_success_ref_1p5cm": 1,
+              "num_forward_mean": 14.8,
+              "num_forward_total": 296,
+              "steps_mean": 295.3,
+              "final_xy_dist_mean": 0.13123391224441086,
+              "final_xy_dist_median": 0.13202578230424666,
+              "forward_ms_mean": 23.462463159177624,
+              "success_ref_tol": 0.015
+            }
+          },
+          {
+            "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/step_040000.pt",
+            "step": 40000,
+            "sha256": "079836711171e8febc4b9861ec711c186e9701e8f5b72c142bfa634b482d590c",
+            "summary": {
+              "episodes": 20,
+              "success_rate": 0.75,
+              "success_rate_ref_1p5cm": 0.45,
+              "num_success": 15,
+              "num_success_ref_1p5cm": 9,
+              "num_forward_mean": 11.0,
+              "num_forward_total": 220,
+              "steps_mean": 211.45,
+              "final_xy_dist_mean": 0.04169891755674892,
+              "final_xy_dist_median": 0.016162925182175034,
+              "forward_ms_mean": 23.481149540998324,
+              "success_ref_tol": 0.015
+            }
+          },
+          {
+            "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/step_045000.pt",
+            "step": 45000,
+            "sha256": "1d8a1237df24ca7d1521270c0922acff047ec0b63611a1c2a8e2dab001e8df98",
+            "summary": {
+              "episodes": 20,
+              "success_rate": 0.45,
+              "success_rate_ref_1p5cm": 0.15,
+              "num_success": 9,
+              "num_success_ref_1p5cm": 3,
+              "num_forward_mean": 12.55,
+              "num_forward_total": 251,
+              "steps_mean": 247.85,
+              "final_xy_dist_mean": 0.07550892758681246,
+              "final_xy_dist_median": 0.04100986606038077,
+              "forward_ms_mean": 23.448376936980317,
+              "success_ref_tol": 0.015
+            }
+          },
+          {
+            "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/step_050000.pt",
+            "step": 50000,
+            "sha256": "496993d1b86718b3eefdecd25b054686bc666e9526b88e139901fbe7c7da70a1",
+            "summary": {
+              "episodes": 20,
+              "success_rate": 0.45,
+              "success_rate_ref_1p5cm": 0.2,
+              "num_success": 9,
+              "num_success_ref_1p5cm": 4,
+              "num_forward_mean": 12.6,
+              "num_forward_total": 252,
+              "steps_mean": 248.8,
+              "final_xy_dist_mean": 0.08069710655551796,
+              "final_xy_dist_median": 0.0426391886771902,
+              "forward_ms_mean": 23.473497793828653,
+              "success_ref_tol": 0.015
+            }
+          },
+          {
+            "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/step_055000.pt",
+            "step": 55000,
+            "sha256": "7007cf32e7676ba7d5dad67827ae769b7c16bc1e08ad6135e6493dbae1316170",
+            "summary": {
+              "episodes": 20,
+              "success_rate": 0.5,
+              "success_rate_ref_1p5cm": 0.35,
+              "num_success": 10,
+              "num_success_ref_1p5cm": 7,
+              "num_forward_mean": 12.55,
+              "num_forward_total": 251,
+              "steps_mean": 245.85,
+              "final_xy_dist_mean": 0.07578064871700388,
+              "final_xy_dist_median": 0.034348602918627874,
+              "forward_ms_mean": 23.447646278020162,
+              "success_ref_tol": 0.015
+            }
+          },
+          {
+            "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/step_060000.pt",
+            "step": 60000,
+            "sha256": "91a3f221a7822260aaafd26c74ae40f1a44eeafec8e015a32d6b869b99cd353a",
+            "summary": {
+              "episodes": 20,
+              "success_rate": 0.9,
+              "success_rate_ref_1p5cm": 0.55,
+              "num_success": 18,
+              "num_success_ref_1p5cm": 11,
+              "num_forward_mean": 10.25,
+              "num_forward_total": 205,
+              "steps_mean": 194.95,
+              "final_xy_dist_mean": 0.02137944167651858,
+              "final_xy_dist_median": 0.014876166382693484,
+              "forward_ms_mean": 23.49036677552368,
+              "success_ref_tol": 0.015
+            }
+          },
+          {
+            "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/step_065000.pt",
+            "step": 65000,
+            "sha256": "322d03bee24ca052c7a122cf4f05b54d84ff9e6a9f5c869ab7d28301923e9870",
+            "summary": {
+              "episodes": 20,
+              "success_rate": 0.4,
+              "success_rate_ref_1p5cm": 0.25,
+              "num_success": 8,
+              "num_success_ref_1p5cm": 5,
+              "num_forward_mean": 12.75,
+              "num_forward_total": 255,
+              "steps_mean": 251.6,
+              "final_xy_dist_mean": 0.09309183509252568,
+              "final_xy_dist_median": 0.11143283042727034,
+              "forward_ms_mean": 23.479294972752946,
+              "success_ref_tol": 0.015
+            }
+          },
+          {
+            "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/step_070000.pt",
+            "step": 70000,
+            "sha256": "e340947ca496e77aa992a84a3037558b4ee443fcb1d517dd15f05246a359821c",
+            "summary": {
+              "episodes": 20,
+              "success_rate": 0.55,
+              "success_rate_ref_1p5cm": 0.4,
+              "num_success": 11,
+              "num_success_ref_1p5cm": 8,
+              "num_forward_mean": 12.05,
+              "num_forward_total": 241,
+              "steps_mean": 236.15,
+              "final_xy_dist_mean": 0.06990627631178577,
+              "final_xy_dist_median": 0.017527251063355738,
+              "forward_ms_mean": 23.464578095655373,
+              "success_ref_tol": 0.015
+            }
+          },
+          {
+            "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/step_075000.pt",
+            "step": 75000,
+            "sha256": "86813f4dcba6927d79d558f29c93c08f6d7c3de22a16fd81f21e2730031f77f7",
+            "summary": {
+              "episodes": 20,
+              "success_rate": 0.55,
+              "success_rate_ref_1p5cm": 0.35,
+              "num_success": 11,
+              "num_success_ref_1p5cm": 7,
+              "num_forward_mean": 12.2,
+              "num_forward_total": 244,
+              "steps_mean": 240.55,
+              "final_xy_dist_mean": 0.06489805190787082,
+              "final_xy_dist_median": 0.021921722885924977,
+              "forward_ms_mean": 23.444189913947174,
+              "success_ref_tol": 0.015
+            }
+          },
+          {
+            "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/step_080000.pt",
+            "step": 80000,
+            "sha256": "23500d915808972329d7c7f55ee2f4392cc1a8fba5c2d83d6ad6409685dad1dd",
+            "summary": {
+              "episodes": 20,
+              "success_rate": 0.7,
+              "success_rate_ref_1p5cm": 0.5,
+              "num_success": 14,
+              "num_success_ref_1p5cm": 10,
+              "num_forward_mean": 11.35,
+              "num_forward_total": 227,
+              "steps_mean": 221.45,
+              "final_xy_dist_mean": 0.045215939404129074,
+              "final_xy_dist_median": 0.01453434231516042,
+              "forward_ms_mean": 23.44492724105496,
+              "success_ref_tol": 0.015
+            }
+          },
+          {
+            "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/step_085000.pt",
+            "step": 85000,
+            "sha256": "d449f93dd26f5dc8d55ae3b8c3efbc02283086f9a0f21a25c49738eed212db08",
+            "summary": {
+              "episodes": 20,
+              "success_rate": 0.85,
+              "success_rate_ref_1p5cm": 0.7,
+              "num_success": 17,
+              "num_success_ref_1p5cm": 14,
+              "num_forward_mean": 10.3,
+              "num_forward_total": 206,
+              "steps_mean": 199.0,
+              "final_xy_dist_mean": 0.03230135209175814,
+              "final_xy_dist_median": 0.0076628733744362855,
+              "forward_ms_mean": 23.439546492045704,
+              "success_ref_tol": 0.015
+            }
+          },
+          {
+            "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/step_090000.pt",
+            "step": 90000,
+            "sha256": "3f1bb426fd3d63435b9c0536e9caf01321b8f7bff266a3673e72399794dbda1c",
+            "summary": {
+              "episodes": 20,
+              "success_rate": 0.9,
+              "success_rate_ref_1p5cm": 0.85,
+              "num_success": 18,
+              "num_success_ref_1p5cm": 17,
+              "num_forward_mean": 10.0,
+              "num_forward_total": 200,
+              "steps_mean": 192.55,
+              "final_xy_dist_mean": 0.02133088516038297,
+              "final_xy_dist_median": 0.009597961120195566,
+              "forward_ms_mean": 23.46541718346557,
+              "success_ref_tol": 0.015
+            }
+          },
+          {
+            "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/best.pt",
+            "step": 93000,
+            "sha256": "9c1107dbbc84d2c5fd87797f47784425c65950643a3494fbd5e030c3493916dc",
+            "summary": {
+              "episodes": 20,
+              "success_rate": 0.9,
+              "success_rate_ref_1p5cm": 0.7,
+              "num_success": 18,
+              "num_success_ref_1p5cm": 14,
+              "num_forward_mean": 10.1,
+              "num_forward_total": 202,
+              "steps_mean": 195.65,
+              "final_xy_dist_mean": 0.02506381886194455,
+              "final_xy_dist_median": 0.01236381132067038,
+              "forward_ms_mean": 23.449317341256766,
+              "success_ref_tol": 0.015
+            }
+          },
+          {
+            "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/step_095000.pt",
+            "step": 95000,
+            "sha256": "d0985db2db09323e875fce28e50fa5a72527346ad7c26870860c4a0c9bf7fc9b",
+            "summary": {
+              "episodes": 20,
+              "success_rate": 0.8,
+              "success_rate_ref_1p5cm": 0.7,
+              "num_success": 16,
+              "num_success_ref_1p5cm": 14,
+              "num_forward_mean": 11.25,
+              "num_forward_total": 225,
+              "steps_mean": 217.95,
+              "final_xy_dist_mean": 0.037437149248577335,
+              "final_xy_dist_median": 0.011016274636745335,
+              "forward_ms_mean": 23.432348375821622,
+              "success_ref_tol": 0.015
+            }
+          },
+          {
+            "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/step_100000.pt",
+            "step": 100000,
+            "sha256": "a47e3b4ae37b611312a22c0ea1ad70c3601dd76854e3f8d54a50e90715e725a3",
+            "summary": {
+              "episodes": 20,
+              "success_rate": 0.9,
+              "success_rate_ref_1p5cm": 0.7,
+              "num_success": 18,
+              "num_success_ref_1p5cm": 14,
+              "num_forward_mean": 10.35,
+              "num_forward_total": 207,
+              "steps_mean": 196.95,
+              "final_xy_dist_mean": 0.02406089155100278,
+              "final_xy_dist_median": 0.010435648199542083,
+              "forward_ms_mean": 23.4615500226033,
+              "success_ref_tol": 0.015
+            }
+          }
+        ],
+        "rule": "dev success rate descending, final xy median ascending, step ascending",
+        "official_used_for_selection": false
+      },
+      "evaluation": {
+        "policy": "spiking_act",
+        "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/selected.pt",
+        "ckpt_step": 90000,
+        "interface_version": "0.1",
+        "official_seeds": true,
+        "seed_set": "official",
+        "seeds": [
+          100000,
+          100001,
+          100002,
+          100003,
+          100004,
+          100005,
+          100006,
+          100007,
+          100008,
+          100009,
+          100010,
+          100011,
+          100012,
+          100013,
+          100014,
+          100015,
+          100016,
+          100017,
+          100018,
+          100019,
+          100020,
+          100021,
+          100022,
+          100023,
+          100024,
+          100025,
+          100026,
+          100027,
+          100028,
+          100029,
+          100030,
+          100031,
+          100032,
+          100033,
+          100034,
+          100035,
+          100036,
+          100037,
+          100038,
+          100039,
+          100040,
+          100041,
+          100042,
+          100043,
+          100044,
+          100045,
+          100046,
+          100047,
+          100048,
+          100049,
+          100050,
+          100051,
+          100052,
+          100053,
+          100054,
+          100055,
+          100056,
+          100057,
+          100058,
+          100059,
+          100060,
+          100061,
+          100062,
+          100063,
+          100064,
+          100065,
+          100066,
+          100067,
+          100068,
+          100069,
+          100070,
+          100071,
+          100072,
+          100073,
+          100074,
+          100075,
+          100076,
+          100077,
+          100078,
+          100079,
+          100080,
+          100081,
+          100082,
+          100083,
+          100084,
+          100085,
+          100086,
+          100087,
+          100088,
+          100089,
+          100090,
+          100091,
+          100092,
+          100093,
+          100094,
+          100095,
+          100096,
+          100097,
+          100098,
+          100099
+        ],
+        "eval": {
+          "seeds_file": "configs/eval_seeds.json",
+          "official_episodes": 100,
+          "exec_horizon": 20,
+          "temporal_ensembling": false,
+          "temporal_ensembling_k": 0.01,
+          "success_ref_tol": 0.015
+        },
+        "device": "cuda",
+        "summary": {
+          "episodes": 100,
+          "success_rate": 0.76,
+          "success_rate_ref_1p5cm": 0.55,
+          "num_success": 76,
+          "num_success_ref_1p5cm": 55,
+          "num_forward_mean": 10.95,
+          "num_forward_total": 1095,
+          "steps_mean": 211.01,
+          "final_xy_dist_mean": 0.04390677626487252,
+          "final_xy_dist_median": 0.013569574503000562,
+          "forward_ms_mean": 23.443096104025372,
+          "success_ref_tol": 0.015
+        },
+        "episodes": [
+          {
+            "seed": 100000,
+            "success": true,
+            "success_ref": false,
+            "steps": 192,
+            "num_forward": 10,
+            "final_xy_dist": 0.021203939059088763,
+            "forward_ms_mean": 24.670173588674515
+          },
+          {
+            "seed": 100001,
+            "success": true,
+            "success_ref": true,
+            "steps": 202,
+            "num_forward": 11,
+            "final_xy_dist": 0.009087419096778855,
+            "forward_ms_mean": 23.39389329691502
+          },
+          {
+            "seed": 100002,
+            "success": true,
+            "success_ref": true,
+            "steps": 165,
+            "num_forward": 9,
+            "final_xy_dist": 0.00844427506618328,
+            "forward_ms_mean": 23.407124215736985
+          },
+          {
+            "seed": 100003,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.11700801483802582,
+            "forward_ms_mean": 23.402828342902165
+          },
+          {
+            "seed": 100004,
+            "success": true,
+            "success_ref": false,
+            "steps": 170,
+            "num_forward": 9,
+            "final_xy_dist": 0.018716636831203202,
+            "forward_ms_mean": 23.433296553169686
+          },
+          {
+            "seed": 100005,
+            "success": true,
+            "success_ref": false,
+            "steps": 178,
+            "num_forward": 9,
+            "final_xy_dist": 0.0153389063421987,
+            "forward_ms_mean": 23.438316899248296
+          },
+          {
+            "seed": 100006,
+            "success": true,
+            "success_ref": false,
+            "steps": 187,
+            "num_forward": 10,
+            "final_xy_dist": 0.01793720785749363,
+            "forward_ms_mean": 23.428477789275348
+          },
+          {
+            "seed": 100007,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.18692591740763206,
+            "forward_ms_mean": 23.4202331242462
+          },
+          {
+            "seed": 100008,
+            "success": true,
+            "success_ref": true,
+            "steps": 190,
+            "num_forward": 10,
+            "final_xy_dist": 0.005250864433148713,
+            "forward_ms_mean": 23.42210909118876
+          },
+          {
+            "seed": 100009,
+            "success": true,
+            "success_ref": false,
+            "steps": 184,
+            "num_forward": 10,
+            "final_xy_dist": 0.01627971171535199,
+            "forward_ms_mean": 23.421865911222994
+          },
+          {
+            "seed": 100010,
+            "success": true,
+            "success_ref": true,
+            "steps": 188,
+            "num_forward": 10,
+            "final_xy_dist": 0.013665325390557028,
+            "forward_ms_mean": 23.4284732141532
+          },
+          {
+            "seed": 100011,
+            "success": true,
+            "success_ref": true,
+            "steps": 168,
+            "num_forward": 9,
+            "final_xy_dist": 0.009094125878281971,
+            "forward_ms_mean": 23.41739022328208
+          },
+          {
+            "seed": 100012,
+            "success": true,
+            "success_ref": false,
+            "steps": 184,
+            "num_forward": 10,
+            "final_xy_dist": 0.015741932143871897,
+            "forward_ms_mean": 23.419008415658027
+          },
+          {
+            "seed": 100013,
+            "success": true,
+            "success_ref": true,
+            "steps": 201,
+            "num_forward": 11,
+            "final_xy_dist": 0.014179742937396286,
+            "forward_ms_mean": 23.447554008188572
+          },
+          {
+            "seed": 100014,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.128529360193572,
+            "forward_ms_mean": 23.439056146889925
+          },
+          {
+            "seed": 100015,
+            "success": true,
+            "success_ref": true,
+            "steps": 188,
+            "num_forward": 10,
+            "final_xy_dist": 0.0004938396282564056,
+            "forward_ms_mean": 23.427290515974164
+          },
+          {
+            "seed": 100016,
+            "success": true,
+            "success_ref": false,
+            "steps": 168,
+            "num_forward": 9,
+            "final_xy_dist": 0.0193509274369042,
+            "forward_ms_mean": 23.4318058937788
+          },
+          {
+            "seed": 100017,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.12013566767109382,
+            "forward_ms_mean": 23.430584122737248
+          },
+          {
+            "seed": 100018,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.04282763343660032,
+            "forward_ms_mean": 23.430400574579835
+          },
+          {
+            "seed": 100019,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.17218262509114932,
+            "forward_ms_mean": 23.430324912381668
+          },
+          {
+            "seed": 100020,
+            "success": true,
+            "success_ref": true,
+            "steps": 181,
+            "num_forward": 10,
+            "final_xy_dist": 0.0014523938362967256,
+            "forward_ms_mean": 23.43658198369667
+          },
+          {
+            "seed": 100021,
+            "success": true,
+            "success_ref": true,
+            "steps": 190,
+            "num_forward": 10,
+            "final_xy_dist": 0.009644584889952174,
+            "forward_ms_mean": 23.421864805277437
+          },
+          {
+            "seed": 100022,
+            "success": true,
+            "success_ref": false,
+            "steps": 168,
+            "num_forward": 9,
+            "final_xy_dist": 0.017531637805461027,
+            "forward_ms_mean": 23.42513433864547
+          },
+          {
+            "seed": 100023,
+            "success": true,
+            "success_ref": true,
+            "steps": 163,
+            "num_forward": 9,
+            "final_xy_dist": 0.0054391466324698,
+            "forward_ms_mean": 23.43398467120197
+          },
+          {
+            "seed": 100024,
+            "success": true,
+            "success_ref": false,
+            "steps": 161,
+            "num_forward": 9,
+            "final_xy_dist": 0.026909592927120043,
+            "forward_ms_mean": 23.41572513493399
+          },
+          {
+            "seed": 100025,
+            "success": true,
+            "success_ref": true,
+            "steps": 204,
+            "num_forward": 11,
+            "final_xy_dist": 0.013286457771171678,
+            "forward_ms_mean": 23.436721742407165
+          },
+          {
+            "seed": 100026,
+            "success": true,
+            "success_ref": true,
+            "steps": 179,
+            "num_forward": 9,
+            "final_xy_dist": 0.00594772232753199,
+            "forward_ms_mean": 23.46185611612681
+          },
+          {
+            "seed": 100027,
+            "success": true,
+            "success_ref": true,
+            "steps": 196,
+            "num_forward": 10,
+            "final_xy_dist": 0.006464128480302047,
+            "forward_ms_mean": 23.41412977548316
+          },
+          {
+            "seed": 100028,
+            "success": true,
+            "success_ref": true,
+            "steps": 179,
+            "num_forward": 9,
+            "final_xy_dist": 0.003762002072925735,
+            "forward_ms_mean": 23.423961661238636
+          },
+          {
+            "seed": 100029,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.13547942286154924,
+            "forward_ms_mean": 23.434630478732288
+          },
+          {
+            "seed": 100030,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.16334431451736506,
+            "forward_ms_mean": 23.423211672343314
+          },
+          {
+            "seed": 100031,
+            "success": true,
+            "success_ref": true,
+            "steps": 178,
+            "num_forward": 9,
+            "final_xy_dist": 0.010040318644195006,
+            "forward_ms_mean": 23.431755757580202
+          },
+          {
+            "seed": 100032,
+            "success": true,
+            "success_ref": false,
+            "steps": 162,
+            "num_forward": 9,
+            "final_xy_dist": 0.018648202874867983,
+            "forward_ms_mean": 23.429523454979062
+          },
+          {
+            "seed": 100033,
+            "success": true,
+            "success_ref": false,
+            "steps": 166,
+            "num_forward": 9,
+            "final_xy_dist": 0.02062234231027802,
+            "forward_ms_mean": 23.43314055663844
+          },
+          {
+            "seed": 100034,
+            "success": true,
+            "success_ref": true,
+            "steps": 170,
+            "num_forward": 9,
+            "final_xy_dist": 0.005314502534281589,
+            "forward_ms_mean": 23.45580724067986
+          },
+          {
+            "seed": 100035,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.14377332328367237,
+            "forward_ms_mean": 23.429553482371073
+          },
+          {
+            "seed": 100036,
+            "success": true,
+            "success_ref": true,
+            "steps": 208,
+            "num_forward": 11,
+            "final_xy_dist": 0.009993087796106734,
+            "forward_ms_mean": 23.43506035818295
+          },
+          {
+            "seed": 100037,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.16334459590530453,
+            "forward_ms_mean": 23.441016860306263
+          },
+          {
+            "seed": 100038,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.19116852390775366,
+            "forward_ms_mean": 23.428533598780632
+          },
+          {
+            "seed": 100039,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.13274861908976543,
+            "forward_ms_mean": 23.419582898107667
+          },
+          {
+            "seed": 100040,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.21948901242223307,
+            "forward_ms_mean": 23.42722866839419
+          },
+          {
+            "seed": 100041,
+            "success": true,
+            "success_ref": true,
+            "steps": 198,
+            "num_forward": 10,
+            "final_xy_dist": 0.01028895952161095,
+            "forward_ms_mean": 23.425044980831444
+          },
+          {
+            "seed": 100042,
+            "success": true,
+            "success_ref": true,
+            "steps": 165,
+            "num_forward": 9,
+            "final_xy_dist": 0.004199533976277866,
+            "forward_ms_mean": 23.448354357646572
+          },
+          {
+            "seed": 100043,
+            "success": true,
+            "success_ref": true,
+            "steps": 200,
+            "num_forward": 10,
+            "final_xy_dist": 0.00735816608790255,
+            "forward_ms_mean": 23.435922991484404
+          },
+          {
+            "seed": 100044,
+            "success": true,
+            "success_ref": false,
+            "steps": 215,
+            "num_forward": 11,
+            "final_xy_dist": 0.01868102153060326,
+            "forward_ms_mean": 23.430496644736692
+          },
+          {
+            "seed": 100045,
+            "success": true,
+            "success_ref": true,
+            "steps": 184,
+            "num_forward": 10,
+            "final_xy_dist": 0.009634341316860917,
+            "forward_ms_mean": 23.430248198565096
+          },
+          {
+            "seed": 100046,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.10130089132901472,
+            "forward_ms_mean": 23.438627932531137
+          },
+          {
+            "seed": 100047,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.044292983750443216,
+            "forward_ms_mean": 23.434833607946832
+          },
+          {
+            "seed": 100048,
+            "success": true,
+            "success_ref": true,
+            "steps": 177,
+            "num_forward": 9,
+            "final_xy_dist": 0.012924751343159326,
+            "forward_ms_mean": 23.421562794182037
+          },
+          {
+            "seed": 100049,
+            "success": true,
+            "success_ref": false,
+            "steps": 173,
+            "num_forward": 9,
+            "final_xy_dist": 0.01596658315630315,
+            "forward_ms_mean": 23.41903945327633
+          },
+          {
+            "seed": 100050,
+            "success": true,
+            "success_ref": true,
+            "steps": 181,
+            "num_forward": 10,
+            "final_xy_dist": 0.007866775342243875,
+            "forward_ms_mean": 23.423898208420724
+          },
+          {
+            "seed": 100051,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.2193146627211069,
+            "forward_ms_mean": 23.448273919833202
+          },
+          {
+            "seed": 100052,
+            "success": true,
+            "success_ref": false,
+            "steps": 176,
+            "num_forward": 9,
+            "final_xy_dist": 0.020256126196938656,
+            "forward_ms_mean": 23.42364220466051
+          },
+          {
+            "seed": 100053,
+            "success": true,
+            "success_ref": true,
+            "steps": 188,
+            "num_forward": 10,
+            "final_xy_dist": 0.0058663994517659974,
+            "forward_ms_mean": 23.424440913368016
+          },
+          {
+            "seed": 100054,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.22458306858853416,
+            "forward_ms_mean": 23.43057368416339
+          },
+          {
+            "seed": 100055,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.2371551930552656,
+            "forward_ms_mean": 23.43181672040373
+          },
+          {
+            "seed": 100056,
+            "success": true,
+            "success_ref": true,
+            "steps": 190,
+            "num_forward": 10,
+            "final_xy_dist": 0.007693235964485557,
+            "forward_ms_mean": 23.419403505977243
+          },
+          {
+            "seed": 100057,
+            "success": true,
+            "success_ref": false,
+            "steps": 181,
+            "num_forward": 10,
+            "final_xy_dist": 0.015654464620983424,
+            "forward_ms_mean": 23.430437908973545
+          },
+          {
+            "seed": 100058,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.09776855520587423,
+            "forward_ms_mean": 23.44195698387921
+          },
+          {
+            "seed": 100059,
+            "success": true,
+            "success_ref": true,
+            "steps": 169,
+            "num_forward": 9,
+            "final_xy_dist": 0.010496953293070679,
+            "forward_ms_mean": 23.418266843590473
+          },
+          {
+            "seed": 100060,
+            "success": true,
+            "success_ref": true,
+            "steps": 171,
+            "num_forward": 9,
+            "final_xy_dist": 0.012809857380527503,
+            "forward_ms_mean": 23.43402367033478
+          },
+          {
+            "seed": 100061,
+            "success": true,
+            "success_ref": true,
+            "steps": 170,
+            "num_forward": 9,
+            "final_xy_dist": 0.012252264324604786,
+            "forward_ms_mean": 23.42391597469234
+          },
+          {
+            "seed": 100062,
+            "success": true,
+            "success_ref": true,
+            "steps": 189,
+            "num_forward": 10,
+            "final_xy_dist": 0.002505989665823879,
+            "forward_ms_mean": 23.431712808087468
+          },
+          {
+            "seed": 100063,
+            "success": true,
+            "success_ref": true,
+            "steps": 186,
+            "num_forward": 10,
+            "final_xy_dist": 0.008564853280840884,
+            "forward_ms_mean": 23.42489621369168
+          },
+          {
+            "seed": 100064,
+            "success": true,
+            "success_ref": true,
+            "steps": 177,
+            "num_forward": 9,
+            "final_xy_dist": 0.008300921265617713,
+            "forward_ms_mean": 23.43857622084518
+          },
+          {
+            "seed": 100065,
+            "success": true,
+            "success_ref": true,
+            "steps": 161,
+            "num_forward": 9,
+            "final_xy_dist": 0.005196050595222725,
+            "forward_ms_mean": 23.42570222552038
+          },
+          {
+            "seed": 100066,
+            "success": true,
+            "success_ref": true,
+            "steps": 162,
+            "num_forward": 9,
+            "final_xy_dist": 0.014255387579758038,
+            "forward_ms_mean": 23.451993125490844
+          },
+          {
+            "seed": 100067,
+            "success": true,
+            "success_ref": true,
+            "steps": 165,
+            "num_forward": 9,
+            "final_xy_dist": 0.007554321889564202,
+            "forward_ms_mean": 23.428158019669354
+          },
+          {
+            "seed": 100068,
+            "success": true,
+            "success_ref": true,
+            "steps": 195,
+            "num_forward": 10,
+            "final_xy_dist": 0.009509015553505395,
+            "forward_ms_mean": 23.433361388742924
+          },
+          {
+            "seed": 100069,
+            "success": true,
+            "success_ref": true,
+            "steps": 168,
+            "num_forward": 9,
+            "final_xy_dist": 0.012613526760680852,
+            "forward_ms_mean": 23.435951779699987
+          },
+          {
+            "seed": 100070,
+            "success": true,
+            "success_ref": true,
+            "steps": 164,
+            "num_forward": 9,
+            "final_xy_dist": 0.014104745272793926,
+            "forward_ms_mean": 23.433300899341702
+          },
+          {
+            "seed": 100071,
+            "success": true,
+            "success_ref": true,
+            "steps": 155,
+            "num_forward": 8,
+            "final_xy_dist": 0.01338700700198485,
+            "forward_ms_mean": 23.441735000233166
+          },
+          {
+            "seed": 100072,
+            "success": true,
+            "success_ref": true,
+            "steps": 168,
+            "num_forward": 9,
+            "final_xy_dist": 0.011357210227939821,
+            "forward_ms_mean": 23.428224350532723
+          },
+          {
+            "seed": 100073,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.1154114636488258,
+            "forward_ms_mean": 23.43751814526816
+          },
+          {
+            "seed": 100074,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.19635272362892478,
+            "forward_ms_mean": 23.42810657961915
+          },
+          {
+            "seed": 100075,
+            "success": true,
+            "success_ref": true,
+            "steps": 176,
+            "num_forward": 9,
+            "final_xy_dist": 0.011939027847579593,
+            "forward_ms_mean": 23.43756289014386
+          },
+          {
+            "seed": 100076,
+            "success": true,
+            "success_ref": true,
+            "steps": 224,
+            "num_forward": 12,
+            "final_xy_dist": 0.008705500316987113,
+            "forward_ms_mean": 23.437918580990907
+          },
+          {
+            "seed": 100077,
+            "success": true,
+            "success_ref": true,
+            "steps": 187,
+            "num_forward": 10,
+            "final_xy_dist": 0.004642326983404075,
+            "forward_ms_mean": 23.439978598617017
+          },
+          {
+            "seed": 100078,
+            "success": true,
+            "success_ref": true,
+            "steps": 184,
+            "num_forward": 10,
+            "final_xy_dist": 0.005586963558012902,
+            "forward_ms_mean": 23.433198512066156
+          },
+          {
+            "seed": 100079,
+            "success": true,
+            "success_ref": true,
+            "steps": 178,
+            "num_forward": 9,
+            "final_xy_dist": 0.009847111700847073,
+            "forward_ms_mean": 23.415464118847417
+          },
+          {
+            "seed": 100080,
+            "success": true,
+            "success_ref": true,
+            "steps": 172,
+            "num_forward": 9,
+            "final_xy_dist": 0.01052539383932514,
+            "forward_ms_mean": 23.42691937358015
+          },
+          {
+            "seed": 100081,
+            "success": true,
+            "success_ref": false,
+            "steps": 188,
+            "num_forward": 10,
+            "final_xy_dist": 0.017420994869258716,
+            "forward_ms_mean": 23.42336851870641
+          },
+          {
+            "seed": 100082,
+            "success": true,
+            "success_ref": false,
+            "steps": 295,
+            "num_forward": 15,
+            "final_xy_dist": 0.029574281939861852,
+            "forward_ms_mean": 23.42951953566323
+          },
+          {
+            "seed": 100083,
+            "success": true,
+            "success_ref": true,
+            "steps": 209,
+            "num_forward": 11,
+            "final_xy_dist": 0.006567790315738517,
+            "forward_ms_mean": 23.426336172798816
+          },
+          {
+            "seed": 100084,
+            "success": true,
+            "success_ref": true,
+            "steps": 183,
+            "num_forward": 10,
+            "final_xy_dist": 0.012947323254627083,
+            "forward_ms_mean": 23.425377695821226
+          },
+          {
+            "seed": 100085,
+            "success": true,
+            "success_ref": true,
+            "steps": 151,
+            "num_forward": 8,
+            "final_xy_dist": 0.0058698550792478385,
+            "forward_ms_mean": 23.45396285818424
+          },
+          {
+            "seed": 100086,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.10509298119935899,
+            "forward_ms_mean": 23.431140145597357
+          },
+          {
+            "seed": 100087,
+            "success": true,
+            "success_ref": true,
+            "steps": 169,
+            "num_forward": 9,
+            "final_xy_dist": 0.006845900514640863,
+            "forward_ms_mean": 23.440843228147262
+          },
+          {
+            "seed": 100088,
+            "success": true,
+            "success_ref": true,
+            "steps": 194,
+            "num_forward": 10,
+            "final_xy_dist": 0.007863616861319226,
+            "forward_ms_mean": 23.43358612852171
+          },
+          {
+            "seed": 100089,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.12584883497504307,
+            "forward_ms_mean": 23.421281133778393
+          },
+          {
+            "seed": 100090,
+            "success": true,
+            "success_ref": false,
+            "steps": 183,
+            "num_forward": 10,
+            "final_xy_dist": 0.027185843059148323,
+            "forward_ms_mean": 23.424830194562674
+          },
+          {
+            "seed": 100091,
+            "success": true,
+            "success_ref": true,
+            "steps": 188,
+            "num_forward": 10,
+            "final_xy_dist": 0.004615659413850673,
+            "forward_ms_mean": 23.44749141484499
+          },
+          {
+            "seed": 100092,
+            "success": false,
+            "success_ref": false,
+            "steps": 300,
+            "num_forward": 15,
+            "final_xy_dist": 0.1100280368671867,
+            "forward_ms_mean": 23.430271392377716
+          },
+          {
+            "seed": 100093,
+            "success": true,
+            "success_ref": true,
+            "steps": 158,
+            "num_forward": 8,
+            "final_xy_dist": 0.014807874665919155,
+            "forward_ms_mean": 23.433408481650986
+          },
+          {
+            "seed": 100094,
+            "success": true,
+            "success_ref": true,
+            "steps": 239,
+            "num_forward": 12,
+            "final_xy_dist": 0.012267446558950517,
+            "forward_ms_mean": 23.441353822515037
+          },
+          {
+            "seed": 100095,
+            "success": true,
+            "success_ref": true,
+            "steps": 222,
+            "num_forward": 12,
+            "final_xy_dist": 0.008263044135786886,
+            "forward_ms_mean": 23.431046759166446
+          },
+          {
+            "seed": 100096,
+            "success": true,
+            "success_ref": true,
+            "steps": 198,
+            "num_forward": 10,
+            "final_xy_dist": 0.013473823615444098,
+            "forward_ms_mean": 23.450970801059157
+          },
+          {
+            "seed": 100097,
+            "success": true,
+            "success_ref": false,
+            "steps": 179,
+            "num_forward": 9,
+            "final_xy_dist": 0.016957078220702564,
+            "forward_ms_mean": 23.432222350190084
+          },
+          {
+            "seed": 100098,
+            "success": true,
+            "success_ref": false,
+            "steps": 158,
+            "num_forward": 8,
+            "final_xy_dist": 0.017490928172801023,
+            "forward_ms_mean": 23.42712235986255
+          },
+          {
+            "seed": 100099,
+            "success": true,
+            "success_ref": false,
+            "steps": 168,
+            "num_forward": 9,
+            "final_xy_dist": 0.0240339786477584,
+            "forward_ms_mean": 23.44120498229232
+          }
+        ],
+        "config": {
+          "seed": 0,
+          "policy": {
+            "name": "spiking_act",
+            "backbone": {
+              "name": "spiking_resnet18",
+              "T": 4,
+              "neuron": {
+                "name": "spiking_lif",
+                "tau": 2.0,
+                "threshold": 1.0,
+                "decay_input": false,
+                "detach_reset": true
+              }
+            },
+            "encoder": "transformer",
+            "decoder": "transformer",
+            "head": "linear",
+            "cvae_encoder": "transformer",
+            "hidden_dim": 512,
+            "nheads": 8,
+            "dim_feedforward": 3200,
+            "enc_layers": 4,
+            "dec_layers": 1,
+            "latent_dim": 32,
+            "chunk_size": 40,
+            "dropout": 0.1,
+            "activation": "relu",
+            "norm": "layernorm",
+            "backbone_norm": "frozen_batchnorm2d",
+            "pretrained_backbone": true
+          },
+          "train": {
+            "log_every": 100,
+            "val_every": 1000,
+            "val_batches": 50,
+            "num_workers": 2,
+            "grad_clip": null,
+            "kl_weight": 10.0,
+            "lr": 1e-05,
+            "lr_backbone": 1e-05,
+            "weight_decay": 0.0001,
+            "batch_size": 8,
+            "num_steps": 100000,
+            "ckpt_every": 5000,
+            "micro_batch_size": 2,
+            "precision": "fp16",
+            "sampler": "epoch permutations indexed by update step"
+          },
+          "data": {
+            "episodes_dir": "data/episodes",
+            "stats": "data/dataset_stats.json",
+            "splits": "data/splits.json",
+            "num_episodes": 200
+          },
+          "meta": {
+            "interface_version": "0.1",
+            "git_commit": "65027f1",
+            "config_file": "policy/spiking_act/configs/three_case_100k/backbone_only.yaml",
+            "trainer": "policy.spiking_act.train",
+            "device": "cuda",
+            "lif_cuda_implementation": "auto",
+            "torch_version": "2.15.0+cu132",
+            "spikingjelly_version": "2.1.0",
+            "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+          }
+        }
+      },
+      "energy": {
+        "samples": 64,
+        "costs_pj": {
+          "mac": 4.6,
+          "ac": 0.9
+        },
+        "total": {
+          "dense_equivalent_mac": 24824107008.0,
+          "analog_mac": 3558985728.0,
+          "synaptic_ac": 2077534005.0,
+          "energy_mj": 18.241114953300002
+        },
+        "modules": {
+          "backbone": {
+            "dense_equivalent_mac": 21626388480.0,
+            "analog_mac": 361267200.0,
+            "synaptic_ac": 2077534005.0,
+            "energy_mj": 3.5316097245000004
+          },
+          "glue": {
+            "dense_equivalent_mac": 20480.0,
+            "analog_mac": 20480.0,
+            "synaptic_ac": 0.0,
+            "energy_mj": 9.4208e-05
+          },
+          "encoder": {
+            "dense_equivalent_mac": 2910339072.0,
+            "analog_mac": 2910339072.0,
+            "synaptic_ac": 0.0,
+            "energy_mj": 13.3875597312
+          },
+          "decoder": {
+            "dense_equivalent_mac": 287195136.0,
+            "analog_mac": 287195136.0,
+            "synaptic_ac": 0.0,
+            "energy_mj": 1.3210976256
+          },
+          "head": {
+            "dense_equivalent_mac": 163840.0,
+            "analog_mac": 163840.0,
+            "synaptic_ac": 0.0,
+            "energy_mj": 0.000753664
+          }
+        },
+        "layers": {
+          "backbone.trunk.conv1": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 361267200.0,
+            "analog_mac": 361267200.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 1.66182912
+          },
+          "backbone.trunk.layer1.0.conv1": {
+            "calls": 4.0,
+            "dense_equivalent_mac": 1415577600.0,
+            "analog_mac": 0.0,
+            "synaptic_ac": 135020524.0,
+            "input_events": 240229.171875,
+            "input_elements": 2457600.0,
+            "input_event_rate": 0.0977495002746582,
+            "energy_mj": 0.12151847160000001
+          },
+          "backbone.trunk.layer1.0.conv2": {
+            "calls": 4.0,
+            "dense_equivalent_mac": 1415577600.0,
+            "analog_mac": 0.0,
+            "synaptic_ac": 194022605.0,
+            "input_events": 342558.6875,
+            "input_elements": 2457600.0,
+            "input_event_rate": 0.13938748677571614,
+            "energy_mj": 0.17462034450000002
+          },
+          "backbone.trunk.layer1.1.conv1": {
+            "calls": 4.0,
+            "dense_equivalent_mac": 1415577600.0,
+            "analog_mac": 0.0,
+            "synaptic_ac": 288838635.0,
+            "input_events": 510892.625,
+            "input_elements": 2457600.0,
+            "input_event_rate": 0.2078827412923177,
+            "energy_mj": 0.2599547715
+          },
+          "backbone.trunk.layer1.1.conv2": {
+            "calls": 4.0,
+            "dense_equivalent_mac": 1415577600.0,
+            "analog_mac": 0.0,
+            "synaptic_ac": 124777947.0,
+            "input_events": 221070.625,
+            "input_elements": 2457600.0,
+            "input_event_rate": 0.08995386759440104,
+            "energy_mj": 0.1123001523
+          },
+          "backbone.trunk.layer2.0.downsample.0": {
+            "calls": 4.0,
+            "dense_equivalent_mac": 78643200.0,
+            "analog_mac": 0.0,
+            "synaptic_ac": 22562152.0,
+            "input_events": 701474.203125,
+            "input_elements": 2457600.0,
+            "input_event_rate": 0.2854305839538574,
+            "energy_mj": 0.0203059368
+          },
+          "backbone.trunk.layer2.0.conv1": {
+            "calls": 4.0,
+            "dense_equivalent_mac": 707788800.0,
+            "analog_mac": 0.0,
+            "synaptic_ac": 198446940.0,
+            "input_events": 701474.203125,
+            "input_elements": 2457600.0,
+            "input_event_rate": 0.2854305839538574,
+            "energy_mj": 0.17860224600000002
+          },
+          "backbone.trunk.layer2.0.conv2": {
+            "calls": 4.0,
+            "dense_equivalent_mac": 1415577600.0,
+            "analog_mac": 0.0,
+            "synaptic_ac": 23579226.0,
+            "input_events": 21188.59375,
+            "input_elements": 1228800.0,
+            "input_event_rate": 0.017243321736653647,
+            "energy_mj": 0.021221303400000002
+          },
+          "backbone.trunk.layer2.1.conv1": {
+            "calls": 4.0,
+            "dense_equivalent_mac": 1415577600.0,
+            "analog_mac": 0.0,
+            "synaptic_ac": 172122054.0,
+            "input_events": 155368.109375,
+            "input_elements": 1228800.0,
+            "input_event_rate": 0.12643889109293618,
+            "energy_mj": 0.1549098486
+          },
+          "backbone.trunk.layer2.1.conv2": {
+            "calls": 4.0,
+            "dense_equivalent_mac": 1415577600.0,
+            "analog_mac": 0.0,
+            "synaptic_ac": 48311254.0,
+            "input_events": 42817.0625,
+            "input_elements": 1228800.0,
+            "input_event_rate": 0.034844614664713544,
+            "energy_mj": 0.0434801286
+          },
+          "backbone.trunk.layer3.0.downsample.0": {
+            "calls": 4.0,
+            "dense_equivalent_mac": 78643200.0,
+            "analog_mac": 0.0,
+            "synaptic_ac": 8592940.0,
+            "input_events": 133736.15625,
+            "input_elements": 1228800.0,
+            "input_event_rate": 0.10883476257324219,
+            "energy_mj": 0.007733646
+          },
+          "backbone.trunk.layer3.0.conv1": {
+            "calls": 4.0,
+            "dense_equivalent_mac": 707788800.0,
+            "analog_mac": 0.0,
+            "synaptic_ac": 74563636.0,
+            "input_events": 133736.15625,
+            "input_elements": 1228800.0,
+            "input_event_rate": 0.10883476257324219,
+            "energy_mj": 0.0671072724
+          },
+          "backbone.trunk.layer3.0.conv2": {
+            "calls": 4.0,
+            "dense_equivalent_mac": 1415577600.0,
+            "analog_mac": 0.0,
+            "synaptic_ac": 71150852.0,
+            "input_events": 32509.078125,
+            "input_elements": 614400.0,
+            "input_event_rate": 0.05291191101074219,
+            "energy_mj": 0.0640357668
+          },
+          "backbone.trunk.layer3.1.conv1": {
+            "calls": 4.0,
+            "dense_equivalent_mac": 1415577600.0,
+            "analog_mac": 0.0,
+            "synaptic_ac": 114512160.0,
+            "input_events": 52041.75,
+            "input_elements": 614400.0,
+            "input_event_rate": 0.084703369140625,
+            "energy_mj": 0.103060944
+          },
+          "backbone.trunk.layer3.1.conv2": {
+            "calls": 4.0,
+            "dense_equivalent_mac": 1415577600.0,
+            "analog_mac": 0.0,
+            "synaptic_ac": 78172600.0,
+            "input_events": 35239.4375,
+            "input_elements": 614400.0,
+            "input_event_rate": 0.057355855305989585,
+            "energy_mj": 0.07035534
+          },
+          "backbone.trunk.layer4.0.downsample.0": {
+            "calls": 4.0,
+            "dense_equivalent_mac": 83886080.0,
+            "analog_mac": 0.0,
+            "synaptic_ac": 11050520.0,
+            "input_events": 83788.328125,
+            "input_elements": 614400.0,
+            "input_event_rate": 0.13637423197428386,
+            "energy_mj": 0.009945468
+          },
+          "backbone.trunk.layer4.0.conv1": {
+            "calls": 4.0,
+            "dense_equivalent_mac": 754974720.0,
+            "analog_mac": 0.0,
+            "synaptic_ac": 93993536.0,
+            "input_events": 83788.328125,
+            "input_elements": 614400.0,
+            "input_event_rate": 0.13637423197428386,
+            "energy_mj": 0.08459418240000001
+          },
+          "backbone.trunk.layer4.0.conv2": {
+            "calls": 4.0,
+            "dense_equivalent_mac": 1509949440.0,
+            "analog_mac": 0.0,
+            "synaptic_ac": 99876120.0,
+            "input_events": 23158.328125,
+            "input_elements": 327680.0,
+            "input_event_rate": 0.07067360877990722,
+            "energy_mj": 0.089888508
+          },
+          "backbone.trunk.layer4.1.conv1": {
+            "calls": 4.0,
+            "dense_equivalent_mac": 1509949440.0,
+            "analog_mac": 0.0,
+            "synaptic_ac": 166662464.0,
+            "input_events": 40952.234375,
+            "input_elements": 327680.0,
+            "input_event_rate": 0.1249763011932373,
+            "energy_mj": 0.1499962176
+          },
+          "backbone.trunk.layer4.1.conv2": {
+            "calls": 4.0,
+            "dense_equivalent_mac": 1509949440.0,
+            "analog_mac": 0.0,
+            "synaptic_ac": 104101864.0,
+            "input_events": 24878.109375,
+            "input_elements": 327680.0,
+            "input_event_rate": 0.07592196464538574,
+            "energy_mj": 0.09369167760000001
+          },
+          "backbone.input_proj": {
+            "calls": 4.0,
+            "dense_equivalent_mac": 167772160.0,
+            "analog_mac": 0.0,
+            "synaptic_ac": 47175976.0,
+            "input_events": 92140.578125,
+            "input_elements": 327680.0,
+            "input_event_rate": 0.28119072914123533,
+            "energy_mj": 0.0424583784
+          },
+          "latent_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 16384.0,
+            "analog_mac": 16384.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 7.53664e-05
+          },
+          "state_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 4096.0,
+            "analog_mac": 4096.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 1.88416e-05
+          },
+          "encoder.layers.0.self_attn.q_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 42467328.0,
+            "analog_mac": 42467328.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.1953497088
+          },
+          "encoder.layers.0.self_attn.k_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 42467328.0,
+            "analog_mac": 42467328.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.1953497088
+          },
+          "encoder.layers.0.self_attn.v_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 42467328.0,
+            "analog_mac": 42467328.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.1953497088
+          },
+          "encoder.layers.0.self_attn.out_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 42467328.0,
+            "analog_mac": 42467328.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.1953497088
+          },
+          "encoder.layers.0.self_attn": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 26873856.0,
+            "analog_mac": 26873856.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.1236197376
+          },
+          "encoder.layers.0.ffn.fc1": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 265420800.0,
+            "analog_mac": 265420800.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 1.22093568
+          },
+          "encoder.layers.0.ffn.fc2": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 265420800.0,
+            "analog_mac": 265420800.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 1.22093568
+          },
+          "encoder.layers.1.self_attn.q_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 42467328.0,
+            "analog_mac": 42467328.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.1953497088
+          },
+          "encoder.layers.1.self_attn.k_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 42467328.0,
+            "analog_mac": 42467328.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.1953497088
+          },
+          "encoder.layers.1.self_attn.v_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 42467328.0,
+            "analog_mac": 42467328.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.1953497088
+          },
+          "encoder.layers.1.self_attn.out_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 42467328.0,
+            "analog_mac": 42467328.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.1953497088
+          },
+          "encoder.layers.1.self_attn": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 26873856.0,
+            "analog_mac": 26873856.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.1236197376
+          },
+          "encoder.layers.1.ffn.fc1": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 265420800.0,
+            "analog_mac": 265420800.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 1.22093568
+          },
+          "encoder.layers.1.ffn.fc2": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 265420800.0,
+            "analog_mac": 265420800.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 1.22093568
+          },
+          "encoder.layers.2.self_attn.q_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 42467328.0,
+            "analog_mac": 42467328.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.1953497088
+          },
+          "encoder.layers.2.self_attn.k_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 42467328.0,
+            "analog_mac": 42467328.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.1953497088
+          },
+          "encoder.layers.2.self_attn.v_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 42467328.0,
+            "analog_mac": 42467328.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.1953497088
+          },
+          "encoder.layers.2.self_attn.out_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 42467328.0,
+            "analog_mac": 42467328.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.1953497088
+          },
+          "encoder.layers.2.self_attn": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 26873856.0,
+            "analog_mac": 26873856.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.1236197376
+          },
+          "encoder.layers.2.ffn.fc1": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 265420800.0,
+            "analog_mac": 265420800.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 1.22093568
+          },
+          "encoder.layers.2.ffn.fc2": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 265420800.0,
+            "analog_mac": 265420800.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 1.22093568
+          },
+          "encoder.layers.3.self_attn.q_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 42467328.0,
+            "analog_mac": 42467328.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.1953497088
+          },
+          "encoder.layers.3.self_attn.k_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 42467328.0,
+            "analog_mac": 42467328.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.1953497088
+          },
+          "encoder.layers.3.self_attn.v_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 42467328.0,
+            "analog_mac": 42467328.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.1953497088
+          },
+          "encoder.layers.3.self_attn.out_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 42467328.0,
+            "analog_mac": 42467328.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.1953497088
+          },
+          "encoder.layers.3.self_attn": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 26873856.0,
+            "analog_mac": 26873856.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.1236197376
+          },
+          "encoder.layers.3.ffn.fc1": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 265420800.0,
+            "analog_mac": 265420800.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 1.22093568
+          },
+          "encoder.layers.3.ffn.fc2": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 265420800.0,
+            "analog_mac": 265420800.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 1.22093568
+          },
+          "decoder.layers.0.self_attn.q_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 10485760.0,
+            "analog_mac": 10485760.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.048234496
+          },
+          "decoder.layers.0.self_attn.k_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 10485760.0,
+            "analog_mac": 10485760.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.048234496
+          },
+          "decoder.layers.0.self_attn.v_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 10485760.0,
+            "analog_mac": 10485760.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.048234496
+          },
+          "decoder.layers.0.self_attn.out_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 10485760.0,
+            "analog_mac": 10485760.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.048234496
+          },
+          "decoder.layers.0.self_attn": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 1638400.0,
+            "analog_mac": 1638400.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.00753664
+          },
+          "decoder.layers.0.cross_attn.q_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 10485760.0,
+            "analog_mac": 10485760.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.048234496
+          },
+          "decoder.layers.0.cross_attn.k_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 42467328.0,
+            "analog_mac": 42467328.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.1953497088
+          },
+          "decoder.layers.0.cross_attn.v_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 42467328.0,
+            "analog_mac": 42467328.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.1953497088
+          },
+          "decoder.layers.0.cross_attn.out_proj": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 10485760.0,
+            "analog_mac": 10485760.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.048234496
+          },
+          "decoder.layers.0.cross_attn": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 6635520.0,
+            "analog_mac": 6635520.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.030523392
+          },
+          "decoder.layers.0.ffn.fc1": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 65536000.0,
+            "analog_mac": 65536000.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.3014656
+          },
+          "decoder.layers.0.ffn.fc2": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 65536000.0,
+            "analog_mac": 65536000.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.3014656
+          },
+          "head": {
+            "calls": 1.0,
+            "dense_equivalent_mac": 163840.0,
+            "analog_mac": 163840.0,
+            "synaptic_ac": 0.0,
+            "input_events": 0.0,
+            "input_elements": 0.0,
+            "input_event_rate": null,
+            "energy_mj": 0.000753664
+          }
+        },
+        "firing_rates": {
+          "backbone.trunk.act1": {
+            "events": 39750356,
+            "elements": 629145600,
+            "calls": 256,
+            "event_rate": 0.06318148930867513
+          },
+          "backbone.trunk.layer1.0.act1": {
+            "events": 21923756,
+            "elements": 157286400,
+            "calls": 256,
+            "event_rate": 0.13938748677571614
+          },
+          "backbone.trunk.layer1.0.act2": {
+            "events": 32697128,
+            "elements": 157286400,
+            "calls": 256,
+            "event_rate": 0.2078827412923177
+          },
+          "backbone.trunk.layer1.1.act1": {
+            "events": 14148520,
+            "elements": 157286400,
+            "calls": 256,
+            "event_rate": 0.08995386759440104
+          },
+          "backbone.trunk.layer1.1.act2": {
+            "events": 44894349,
+            "elements": 157286400,
+            "calls": 256,
+            "event_rate": 0.2854305839538574
+          },
+          "backbone.trunk.layer2.0.act1": {
+            "events": 1356070,
+            "elements": 78643200,
+            "calls": 256,
+            "event_rate": 0.017243321736653647
+          },
+          "backbone.trunk.layer2.0.act2": {
+            "events": 9943559,
+            "elements": 78643200,
+            "calls": 256,
+            "event_rate": 0.12643889109293618
+          },
+          "backbone.trunk.layer2.1.act1": {
+            "events": 2740292,
+            "elements": 78643200,
+            "calls": 256,
+            "event_rate": 0.034844614664713544
+          },
+          "backbone.trunk.layer2.1.act2": {
+            "events": 8559114,
+            "elements": 78643200,
+            "calls": 256,
+            "event_rate": 0.10883476257324219
+          },
+          "backbone.trunk.layer3.0.act1": {
+            "events": 2080581,
+            "elements": 39321600,
+            "calls": 256,
+            "event_rate": 0.05291191101074219
+          },
+          "backbone.trunk.layer3.0.act2": {
+            "events": 3330672,
+            "elements": 39321600,
+            "calls": 256,
+            "event_rate": 0.084703369140625
+          },
+          "backbone.trunk.layer3.1.act1": {
+            "events": 2255324,
+            "elements": 39321600,
+            "calls": 256,
+            "event_rate": 0.057355855305989585
+          },
+          "backbone.trunk.layer3.1.act2": {
+            "events": 5362453,
+            "elements": 39321600,
+            "calls": 256,
+            "event_rate": 0.13637423197428386
+          },
+          "backbone.trunk.layer4.0.act1": {
+            "events": 1482133,
+            "elements": 20971520,
+            "calls": 256,
+            "event_rate": 0.07067360877990722
+          },
+          "backbone.trunk.layer4.0.act2": {
+            "events": 2620943,
+            "elements": 20971520,
+            "calls": 256,
+            "event_rate": 0.1249763011932373
+          },
+          "backbone.trunk.layer4.1.act1": {
+            "events": 1592199,
+            "elements": 20971520,
+            "calls": 256,
+            "event_rate": 0.07592196464538574
+          },
+          "backbone.trunk.layer4.1.act2": {
+            "events": 5896997,
+            "elements": 20971520,
+            "calls": 256,
+            "event_rate": 0.28119072914123533
+          }
+        },
+        "method": "actual-call-counts; exact nonzero event fanouts; signed events use add/subtract",
+        "excluded": [
+          "normalization",
+          "softmax",
+          "bias",
+          "neuron updates",
+          "elementwise additions",
+          "memory access",
+          "preprocessing",
+          "environment",
+          "cvae_encoder"
+        ],
+        "interpretation": "Theoretical arithmetic energy on assumed event-driven 45 nm hardware; not GPU power.",
+        "ckpt": "runs/b_t4_backbone_only_100k/backbone_only/selected.pt",
+        "ckpt_sha256": "3f1bb426fd3d63435b9c0536e9caf01321b8f7bff266a3673e72399794dbda1c",
+        "ckpt_step": 90000,
+        "policy": {
+          "name": "spiking_act",
+          "backbone": {
+            "name": "spiking_resnet18",
+            "T": 4,
+            "neuron": {
+              "name": "spiking_lif",
+              "tau": 2.0,
+              "threshold": 1.0,
+              "decay_input": false,
+              "detach_reset": true
+            }
+          },
+          "encoder": "transformer",
+          "decoder": "transformer",
+          "head": "linear",
+          "cvae_encoder": "transformer",
+          "hidden_dim": 512,
+          "nheads": 8,
+          "dim_feedforward": 3200,
+          "enc_layers": 4,
+          "dec_layers": 1,
+          "latent_dim": 32,
+          "chunk_size": 40,
+          "dropout": 0.1,
+          "activation": "relu",
+          "norm": "layernorm",
+          "backbone_norm": "frozen_batchnorm2d",
+          "pretrained_backbone": true
+        },
+        "interface_version": "0.1",
+        "obs": "runs/b_t4/encoder/eval_official/obs_dump.pt",
+        "obs_sha256": "70c3a4e0f9fdfd59ea0816bd79d72713e89b71c56cabe374bef27104a4917291",
+        "obs_source_policy": "spiking_act",
+        "obs_source_ckpt": "runs/b_t4/encoder/selected.pt",
+        "results": "runs/b_t4_backbone_only_100k/backbone_only/eval_official/results.json",
+        "seed_set": "official",
+        "eval_summary": {
+          "episodes": 100,
+          "success_rate": 0.76,
+          "success_rate_ref_1p5cm": 0.55,
+          "num_success": 76,
+          "num_success_ref_1p5cm": 55,
+          "num_forward_mean": 10.95,
+          "num_forward_total": 1095,
+          "steps_mean": 211.01,
+          "final_xy_dist_mean": 0.04390677626487252,
+          "final_xy_dist_median": 0.013569574503000562,
+          "forward_ms_mean": 23.443096104025372,
+          "success_ref_tol": 0.015
+        },
+        "energy_per_episode_mj": 199.740208738635
+      }
+    }
+  }
+}

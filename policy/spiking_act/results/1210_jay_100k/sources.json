@@ -1,0 +1,171 @@
+{
+  "run": "runs/b_t4_100k",
+  "completed_kst": "2026-12-11T19:38:53+09:00",
+  "scope": [
+    "encoder",
+    "encoder_backbone"
+  ],
+  "training": "Continuation from 30k to a total budget of 100k, restoring optimizer, AMP scaler, RNG and sampler position.",
+  "artifacts": [
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/RESULTS.md",
+      "original_local_path": "runs/b_t4_100k/RESULTS.md",
+      "original_sha256": "f3dbf5f6b9840537d5b69bc1e79840b526c5e6784215dcb1a87203eafd720519",
+      "published_sha256": "f3dbf5f6b9840537d5b69bc1e79840b526c5e6784215dcb1a87203eafd720519",
+      "transformation": "Only the local workspace absolute path prefix was removed from text metadata; metric values unchanged."
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/training_manifest.json",
+      "original_local_path": "runs/b_t4_100k/manifest.json",
+      "original_sha256": "5536c92e2099251b56be9d0db50b06a3dabbcf3749ae2d979d9d07835250b1e2",
+      "published_sha256": "5536c92e2099251b56be9d0db50b06a3dabbcf3749ae2d979d9d07835250b1e2",
+      "transformation": "Only the local workspace absolute path prefix was removed from text metadata; metric values unchanged."
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/continuation.json",
+      "original_local_path": "runs/b_t4_100k/continuation.json",
+      "original_sha256": "1c3949a0de90c380b8c02ad5da511144dc278b9f1685c20ae830ee8526a96230",
+      "published_sha256": "e640e0a40ca586e11c290145d875da11053d20d6e7571b2797c33ea53f5d33cb",
+      "transformation": "Only the local workspace absolute path prefix was removed from text metadata; metric values unchanged."
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/completion.json",
+      "original_local_path": "runs/b_t4_100k/continuation_status.json",
+      "original_sha256": "2cfd4af131f14cdd43195762fbd5d5081b606afe880706814a84adfe2618fa54",
+      "published_sha256": "82f41daa70e90c1e5e3b4cc2e823dc0f71afa4e85b76757ab0dd70f908dc9ed8",
+      "transformation": "Only the local workspace absolute path prefix was removed from text metadata; metric values unchanged."
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/comparison_30k_100k.json",
+      "original_local_path": "runs/b_t4_100k/comparison_30k_100k.json",
+      "original_sha256": "685caba586fda207abbc2be840d7aef8b6872de8820a62ed92e3f701e31044c2",
+      "published_sha256": "d7b3e479991dd1787f6d7a3ae5f1f1a96002cd22d3596b703efd3d4432164ddd",
+      "transformation": "Only the local workspace absolute path prefix was removed from text metadata; metric values unchanged."
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/summary.json",
+      "original_local_path": "runs/b_t4_100k/summary.json",
+      "original_sha256": "7328ba86c2035e6668e49ba6d028a2932e89d17a6e27ad5601b840a46a162b9c",
+      "published_sha256": "0d92d546f177d8cdb8fa5d334137ba125f5f664eb559c0da78a3766dff5ae0de",
+      "transformation": "Only the local workspace absolute path prefix was removed from text metadata; metric values unchanged."
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/ann_energy.json",
+      "original_local_path": "runs/b_t4_100k/ann_energy.json",
+      "original_sha256": "286a0d3afd3be0c709eb1f57b5cd8701efeb9af3b16b660e7857a0bbdd3822a5",
+      "published_sha256": "950856dadf65538ff009a74caff0e86a399b043fe33af3aa424da43cd64955b7",
+      "transformation": "Only the local workspace absolute path prefix was removed from text metadata; metric values unchanged."
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/dataset_rollout/results.json",
+      "original_local_path": "runs/b_t4_100k/dataset_rollout/results.json",
+      "original_sha256": "aa72a2d8f612c4b541b14a5149f422ead883a960977b1ddc209d921b86a53c5b",
+      "published_sha256": "946a153014c0a03e94c7ded618d88f811a019a2a5f1046f13b4288aa6478ea5d",
+      "transformation": "Only the local workspace absolute path prefix was removed from text metadata; metric values unchanged."
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/encoder/config.yaml",
+      "original_local_path": "runs/b_t4_100k/encoder/config.yaml",
+      "original_sha256": "5a7d7520bea06eebc4f7fd71d5d868cdecacfa816761ec5f0f3eab1059c16870",
+      "published_sha256": "bd3855aef1e07f6b0fb82802f0c1b839b07a55e59d64542def3f1175cb7f57c1",
+      "transformation": "Only the local workspace absolute path prefix was removed from text metadata; metric values unchanged."
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/encoder/metrics.jsonl",
+      "original_local_path": "runs/b_t4_100k/encoder/metrics.jsonl",
+      "original_sha256": "d70c0572f2d9ec4c72fc338084c112dedb1cadacada1d196e0275a8e52896995",
+      "published_sha256": "d70c0572f2d9ec4c72fc338084c112dedb1cadacada1d196e0275a8e52896995",
+      "transformation": "Only the local workspace absolute path prefix was removed from text metadata; metric values unchanged."
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/encoder/selection.json",
+      "original_local_path": "runs/b_t4_100k/encoder/selection.json",
+      "original_sha256": "f3f5ad884b742c527cab3856aa5b27ac8b00de8844d8df8f80244e28b1d200c7",
+      "published_sha256": "bf239114ae973f825795c84e233e767c7bf839aeca6170850df45e65a7574cfc",
+      "transformation": "Only the local workspace absolute path prefix was removed from text metadata; metric values unchanged."
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/encoder/energy.json",
+      "original_local_path": "runs/b_t4_100k/encoder/energy.json",
+      "original_sha256": "1124f46f15ed8b5eb5e4af85f20f3603fc5b5cd08b85931d3b4b99493bbd2de2",
+      "published_sha256": "3f1c5cbd0893924382c8418854471f28e337d511f2d84ffdedd366cfedcc8635",
+      "transformation": "Only the local workspace absolute path prefix was removed from text metadata; metric values unchanged."
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/encoder/eval_official/results.json",
+      "original_local_path": "runs/b_t4_100k/encoder/eval_official/results.json",
+      "original_sha256": "3a369786d5710c77117a84a1c0134f08cd3fd37c723d519226643ea0fc287df0",
+      "published_sha256": "d724f83eb10683ff0bf1fb99002f41b34a33866572463d3f31be94996f79582d",
+      "transformation": "Only the local workspace absolute path prefix was removed from text metadata; metric values unchanged."
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/encoder_backbone/config.yaml",
+      "original_local_path": "runs/b_t4_100k/encoder_backbone/config.yaml",
+      "original_sha256": "fd6f682647f98b56e9eca09e286851b001f6beb46adfb493028577496cb9878a",
+      "published_sha256": "21f5b82ba56e5d63afd06013ec87814a3e4252fe3ade38819bf46506bf8b210e",
+      "transformation": "Only the local workspace absolute path prefix was removed from text metadata; metric values unchanged."
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/encoder_backbone/metrics.jsonl",
+      "original_local_path": "runs/b_t4_100k/encoder_backbone/metrics.jsonl",
+      "original_sha256": "c6e82862354bda7bd91317923f56aa5209b648014e21da4d807b1292510aae86",
+      "published_sha256": "c6e82862354bda7bd91317923f56aa5209b648014e21da4d807b1292510aae86",
+      "transformation": "Only the local workspace absolute path prefix was removed from text metadata; metric values unchanged."
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/encoder_backbone/selection.json",
+      "original_local_path": "runs/b_t4_100k/encoder_backbone/selection.json",
+      "original_sha256": "4dbfe506b463f3b4e56242f127ea0f6d2b48a90ecc82702c6635747955ae29a4",
+      "published_sha256": "37a6e343a96af3a61eed090a42692342a272411a8413961fc53e7d0495f94f4f",
+      "transformation": "Only the local workspace absolute path prefix was removed from text metadata; metric values unchanged."
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/encoder_backbone/energy.json",
+      "original_local_path": "runs/b_t4_100k/encoder_backbone/energy.json",
+      "original_sha256": "390a69a5a9f0d1de78f05f4c1dc9f80c4557a013a1aba1c2d7a9abe1c48442eb",
+      "published_sha256": "824714bc83c67787c7e6dd94c70f9d593a276208b4cb560f252fa5d0fcbd829f",
+      "transformation": "Only the local workspace absolute path prefix was removed from text metadata; metric values unchanged."
+    },
+    {
+      "repository_path": "policy/spiking_act/results/1210_jay_100k/encoder_backbone/eval_official/results.json",
+      "original_local_path": "runs/b_t4_100k/encoder_backbone/eval_official/results.json",
+      "original_sha256": "826c582764ebf48497b80936358cb35dda3e596ed105c10672eb42841aa84bc0",
+      "published_sha256": "008a6fca0237c3d3599a28a55158a2db5b77b05d247defda750d01c953e27f8a",
+      "transformation": "Only the local workspace absolute path prefix was removed from text metadata; metric values unchanged."
+    },
+    {
+      "repository_path": "policy/spiking_act/assets/results_t4_100k_seed0.png",
+      "original_local_path": "runs/b_t4_100k/results.png",
+      "original_sha256": "3626ff7a78a043e7781bbd3bfa3e27253c1b3b18b2d6dddd4cb9ebede16ea7b4",
+      "published_sha256": "3626ff7a78a043e7781bbd3bfa3e27253c1b3b18b2d6dddd4cb9ebede16ea7b4",
+      "transformation": "Copied without modification.",
+      "generator": "policy/spiking_act/run.py:write_report",
+      "inputs": [
+        "policy/spiking_act/results/1210_jay_100k/encoder/metrics.jsonl",
+        "policy/spiking_act/results/1210_jay_100k/encoder/eval_official/results.json",
+        "policy/spiking_act/results/1210_jay_100k/encoder/energy.json",
+        "policy/spiking_act/results/1210_jay_100k/encoder/selection.json",
+        "policy/spiking_act/results/1210_jay_100k/encoder_backbone/metrics.jsonl",
+        "policy/spiking_act/results/1210_jay_100k/encoder_backbone/eval_official/results.json",
+        "policy/spiking_act/results/1210_jay_100k/encoder_backbone/energy.json",
+        "policy/spiking_act/results/1210_jay_100k/encoder_backbone/selection.json",
+        "policy/spiking_act/results/1210_jay_100k/ann_energy.json"
+      ]
+    }
+  ],
+  "common_obs_local_path": "runs/b_t4/encoder/eval_official/obs_dump.pt",
+  "common_obs_sha256": "70c3a4e0f9fdfd59ea0816bd79d72713e89b71c56cabe374bef27104a4917291",
+  "generators": {
+    "policy/spiking_act/run.py": "880492b281bebaea6490f56311121f1f206e0e954a97de761885438cbead0d41",
+    "policy/spiking_act/continue_training.py": "1d8a4f0a520372315a7baf863fc3c969c30beb84d1d4dc6e0ea305858012bf52",
+    "policy/spiking_act/dataset_rollout.py": "a370ff8cf170b624f1dc8ee3b5900953e1c49bd039b39ef19ce9c32016305d41"
+  },
+  "omitted_local_artifacts": [
+    "data/episodes/*.hdf5",
+    "runs/b_t4_100k/*/*.pt",
+    "runs/b_t4/encoder/eval_official/obs_dump.pt",
+    "runs/b_t4_100k/**/*.mp4",
+    "runs/b_t4_100k/dataset_rollout/**/*.npz"
+  ],
+  "figure_verification": "Recreated from published snapshots by policy.spiking_act.run.write_report; byte-identical PNG."
+}
