@@ -1,0 +1,268 @@
+{
+  "run": "runs/small/c0",
+  "rule": "후보: dev 3 cm 성공률 >= (실행 최고값 - 2%p) (최고값 기준 한 번만) -> 후보 중 1.5 cm 성공률 최대 -> 최종 xy 거리 중앙값 최소 -> 앞 step",
+  "rule_version": "v1.2",
+  "tol_3cm": 0.02,
+  "dev_seeds": [
+    200000,
+    200001,
+    200002,
+    200003,
+    200004,
+    200005,
+    200006,
+    200007,
+    200008,
+    200009,
+    200010,
+    200011,
+    200012,
+    200013,
+    200014,
+    200015,
+    200016,
+    200017,
+    200018,
+    200019,
+    200020,
+    200021,
+    200022,
+    200023,
+    200024,
+    200025,
+    200026,
+    200027,
+    200028,
+    200029,
+    200030,
+    200031,
+    200032,
+    200033,
+    200034,
+    200035,
+    200036,
+    200037,
+    200038,
+    200039,
+    200040,
+    200041,
+    200042,
+    200043,
+    200044,
+    200045,
+    200046,
+    200047,
+    200048,
+    200049,
+    200050,
+    200051,
+    200052,
+    200053,
+    200054,
+    200055,
+    200056,
+    200057,
+    200058,
+    200059,
+    200060,
+    200061,
+    200062,
+    200063,
+    200064,
+    200065,
+    200066,
+    200067,
+    200068,
+    200069,
+    200070,
+    200071,
+    200072,
+    200073,
+    200074,
+    200075,
+    200076,
+    200077,
+    200078,
+    200079,
+    200080,
+    200081,
+    200082,
+    200083,
+    200084,
+    200085,
+    200086,
+    200087,
+    200088,
+    200089,
+    200090,
+    200091,
+    200092,
+    200093,
+    200094,
+    200095,
+    200096,
+    200097,
+    200098,
+    200099
+  ],
+  "selected_step": 30000,
+  "selected_ckpt": "step_030000.pt",
+  "checkpoints": [
+    {
+      "step": 5000,
+      "ckpt": "step_005000.pt",
+      "success_rate": 0.01,
+      "success_rate_ref_1p5cm": 0.0,
+      "final_xy_dist_median": 0.11609581002029307,
+      "num_forward_mean": 15.0,
+      "failure_counts": {
+        "grasp": 60,
+        "drop": 3,
+        "place": 4,
+        "timeout": 32
+      },
+      "region_hard": {
+        "episodes": 24,
+        "success_rate": 0.0,
+        "success_rate_ref_1p5cm": 0.0
+      },
+      "region_easy": {
+        "episodes": 76,
+        "success_rate": 0.013157894736842105,
+        "success_rate_ref_1p5cm": 0.0
+      },
+      "val_l1_infer": 0.1640476919990033,
+      "candidate": false
+    },
+    {
+      "step": 10000,
+      "ckpt": "step_010000.pt",
+      "success_rate": 0.52,
+      "success_rate_ref_1p5cm": 0.19,
+      "final_xy_dist_median": 0.027249380175239,
+      "num_forward_mean": 12.6,
+      "failure_counts": {
+        "grasp": 35,
+        "drop": 0,
+        "place": 13,
+        "timeout": 0
+      },
+      "region_hard": {
+        "episodes": 24,
+        "success_rate": 0.4166666666666667,
+        "success_rate_ref_1p5cm": 0.16666666666666666
+      },
+      "region_easy": {
+        "episodes": 76,
+        "success_rate": 0.5526315789473685,
+        "success_rate_ref_1p5cm": 0.19736842105263158
+      },
+      "val_l1_infer": 0.10034109199885279,
+      "candidate": false
+    },
+    {
+      "step": 15000,
+      "ckpt": "step_015000.pt",
+      "success_rate": 0.61,
+      "success_rate_ref_1p5cm": 0.37,
+      "final_xy_dist_median": 0.02207734941065039,
+      "num_forward_mean": 11.45,
+      "failure_counts": {
+        "grasp": 30,
+        "drop": 1,
+        "place": 8,
+        "timeout": 0
+      },
+      "region_hard": {
+        "episodes": 24,
+        "success_rate": 0.2916666666666667,
+        "success_rate_ref_1p5cm": 0.16666666666666666
+      },
+      "region_easy": {
+        "episodes": 76,
+        "success_rate": 0.7105263157894737,
+        "success_rate_ref_1p5cm": 0.4342105263157895
+      },
+      "val_l1_infer": 0.08287805706262588,
+      "candidate": false
+    },
+    {
+      "step": 20000,
+      "ckpt": "step_020000.pt",
+      "success_rate": 0.92,
+      "success_rate_ref_1p5cm": 0.71,
+      "final_xy_dist_median": 0.010806486223356393,
+      "num_forward_mean": 10.37,
+      "failure_counts": {
+        "grasp": 7,
+        "drop": 0,
+        "place": 1,
+        "timeout": 0
+      },
+      "region_hard": {
+        "episodes": 24,
+        "success_rate": 0.75,
+        "success_rate_ref_1p5cm": 0.625
+      },
+      "region_easy": {
+        "episodes": 76,
+        "success_rate": 0.9736842105263158,
+        "success_rate_ref_1p5cm": 0.7368421052631579
+      },
+      "val_l1_infer": 0.07411551733035594,
+      "candidate": false
+    },
+    {
+      "step": 25000,
+      "ckpt": "step_025000.pt",
+      "success_rate": 0.96,
+      "success_rate_ref_1p5cm": 0.78,
+      "final_xy_dist_median": 0.008777958376351933,
+      "num_forward_mean": 9.96,
+      "failure_counts": {
+        "grasp": 4,
+        "drop": 0,
+        "place": 0,
+        "timeout": 0
+      },
+      "region_hard": {
+        "episodes": 24,
+        "success_rate": 0.8333333333333334,
+        "success_rate_ref_1p5cm": 0.5416666666666666
+      },
+      "region_easy": {
+        "episodes": 76,
+        "success_rate": 1.0,
+        "success_rate_ref_1p5cm": 0.8552631578947368
+      },
+      "val_l1_infer": 0.07096396659035235,
+      "candidate": true
+    },
+    {
+      "step": 30000,
+      "ckpt": "step_030000.pt",
+      "success_rate": 0.98,
+      "success_rate_ref_1p5cm": 0.85,
+      "final_xy_dist_median": 0.008353675496743877,
+      "num_forward_mean": 9.57,
+      "failure_counts": {
+        "grasp": 2,
+        "drop": 0,
+        "place": 0,
+        "timeout": 0
+      },
+      "region_hard": {
+        "episodes": 24,
+        "success_rate": 0.9166666666666666,
+        "success_rate_ref_1p5cm": 0.7083333333333334
+      },
+      "region_easy": {
+        "episodes": 76,
+        "success_rate": 1.0,
+        "success_rate_ref_1p5cm": 0.8947368421052632
+      },
+      "val_l1_infer": 0.06742051736451686,
+      "candidate": true
+    }
+  ]
+}

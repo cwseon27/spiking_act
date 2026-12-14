@@ -1,0 +1,4004 @@
+{
+  "policy": "spiking_act",
+  "ckpt": "/media/dam2/cw_ws/spiking_act_1210_jay/runs/small/c0/step_030000.pt",
+  "ckpt_step": 30000,
+  "interface_version": "0.1",
+  "official_seeds": true,
+  "seed_set": "official",
+  "seeds": [
+    100000,
+    100001,
+    100002,
+    100003,
+    100004,
+    100005,
+    100006,
+    100007,
+    100008,
+    100009,
+    100010,
+    100011,
+    100012,
+    100013,
+    100014,
+    100015,
+    100016,
+    100017,
+    100018,
+    100019,
+    100020,
+    100021,
+    100022,
+    100023,
+    100024,
+    100025,
+    100026,
+    100027,
+    100028,
+    100029,
+    100030,
+    100031,
+    100032,
+    100033,
+    100034,
+    100035,
+    100036,
+    100037,
+    100038,
+    100039,
+    100040,
+    100041,
+    100042,
+    100043,
+    100044,
+    100045,
+    100046,
+    100047,
+    100048,
+    100049,
+    100050,
+    100051,
+    100052,
+    100053,
+    100054,
+    100055,
+    100056,
+    100057,
+    100058,
+    100059,
+    100060,
+    100061,
+    100062,
+    100063,
+    100064,
+    100065,
+    100066,
+    100067,
+    100068,
+    100069,
+    100070,
+    100071,
+    100072,
+    100073,
+    100074,
+    100075,
+    100076,
+    100077,
+    100078,
+    100079,
+    100080,
+    100081,
+    100082,
+    100083,
+    100084,
+    100085,
+    100086,
+    100087,
+    100088,
+    100089,
+    100090,
+    100091,
+    100092,
+    100093,
+    100094,
+    100095,
+    100096,
+    100097,
+    100098,
+    100099
+  ],
+  "eval": {
+    "seeds_file": "configs/eval_seeds.json",
+    "official_episodes": 100,
+    "exec_horizon": 20,
+    "temporal_ensembling": false,
+    "temporal_ensembling_k": 0.01,
+    "success_ref_tol": 0.015,
+    "hard_region_deg": 35
+  },
+  "device": "cuda",
+  "summary": {
+    "episodes": 100,
+    "success_rate": 0.99,
+    "success_rate_ref_1p5cm": 0.89,
+    "num_success": 99,
+    "num_success_ref_1p5cm": 89,
+    "num_forward_mean": 9.46,
+    "num_forward_total": 946,
+    "steps_mean": 180.05,
+    "final_xy_dist_mean": 0.009918533296476989,
+    "final_xy_dist_median": 0.00843802034605787,
+    "forward_ms_mean": 20.166160278601836,
+    "failure_counts": {
+      "grasp": 1,
+      "drop": 0,
+      "place": 0,
+      "timeout": 0
+    },
+    "region_hard": {
+      "episodes": 28,
+      "success_rate": 0.9642857142857143,
+      "success_rate_ref_1p5cm": 0.8928571428571429
+    },
+    "region_easy": {
+      "episodes": 72,
+      "success_rate": 1.0,
+      "success_rate_ref_1p5cm": 0.8888888888888888
+    },
+    "success_ref_tol": 0.015
+  },
+  "episodes": [
+    {
+      "seed": 100000,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 14.777653171152235,
+      "region": "easy",
+      "steps": 182,
+      "num_forward": 10,
+      "final_xy_dist": 0.007519287077260441,
+      "forward_ms_mean": 19.486773223616183,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.102137871880858,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 167,
+        "gripper_cmd": 0.08928651611010234,
+        "closed": false,
+        "xy_to_target": 0.007517382583083565
+      },
+      "final_cube_z_err": -0.00010775542021544335,
+      "final_gripper_state": 0.15501990914344788,
+      "final_contact": false
+    },
+    {
+      "seed": 100001,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 18.703613359091715,
+      "region": "easy",
+      "steps": 195,
+      "num_forward": 10,
+      "final_xy_dist": 0.0009058312566654494,
+      "forward_ms_mean": 19.203527714125812,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.11240471525812647,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 180,
+        "gripper_cmd": 0.3006959358851115,
+        "closed": false,
+        "xy_to_target": 0.0009052024010322217
+      },
+      "final_cube_z_err": -0.00010775542021499926,
+      "final_gripper_state": 0.15889880061149597,
+      "final_contact": false
+    },
+    {
+      "seed": 100002,
+      "success": true,
+      "success_ref": false,
+      "grasp_yaw_offset_deg": 18.38264808604813,
+      "region": "easy",
+      "steps": 158,
+      "num_forward": 8,
+      "final_xy_dist": 0.022855661329922717,
+      "forward_ms_mean": 19.459623901639134,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09448900759115798,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 143,
+        "gripper_cmd": 0.2109567125638326,
+        "closed": false,
+        "xy_to_target": 0.02285513252813635
+      },
+      "final_cube_z_err": -0.00010775542021244575,
+      "final_gripper_state": 0.15518370270729065,
+      "final_contact": false
+    },
+    {
+      "seed": 100003,
+      "success": true,
+      "success_ref": false,
+      "grasp_yaw_offset_deg": 21.514473332949255,
+      "region": "easy",
+      "steps": 162,
+      "num_forward": 9,
+      "final_xy_dist": 0.019531075560366807,
+      "forward_ms_mean": 19.10637859772477,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.0732538149044787,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 147,
+        "gripper_cmd": 0.4270922640959422,
+        "closed": false,
+        "xy_to_target": 0.01956295547426792
+      },
+      "final_cube_z_err": -0.0001077554202162205,
+      "final_gripper_state": 0.15410327911376953,
+      "final_contact": false
+    },
+    {
+      "seed": 100004,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 22.615750867677384,
+      "region": "easy",
+      "steps": 176,
+      "num_forward": 9,
+      "final_xy_dist": 0.0048034911084555805,
+      "forward_ms_mean": 20.74015256948769,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10072540327100578,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 161,
+        "gripper_cmd": 0.20537503560384116,
+        "closed": false,
+        "xy_to_target": 0.004780249882507714
+      },
+      "final_cube_z_err": -0.00010775542021644255,
+      "final_gripper_state": 0.15519355237483978,
+      "final_contact": false
+    },
+    {
+      "seed": 100005,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 17.854919164192548,
+      "region": "easy",
+      "steps": 188,
+      "num_forward": 10,
+      "final_xy_dist": 0.006698099723810726,
+      "forward_ms_mean": 20.466563454829156,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.11276444745897586,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 173,
+        "gripper_cmd": 0.09292455514272054,
+        "closed": false,
+        "xy_to_target": 0.006698179572271058
+      },
+      "final_cube_z_err": -0.00010775542021633153,
+      "final_gripper_state": 0.149973064661026,
+      "final_contact": false
+    },
+    {
+      "seed": 100006,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 33.52547929051169,
+      "region": "easy",
+      "steps": 170,
+      "num_forward": 9,
+      "final_xy_dist": 0.009771748776547904,
+      "forward_ms_mean": 20.244151638406848,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.08939115818801725,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 155,
+        "gripper_cmd": 0.19295917948087057,
+        "closed": false,
+        "xy_to_target": 0.009775315546268577
+      },
+      "final_cube_z_err": -0.00010775542021544335,
+      "final_gripper_state": 0.15512964129447937,
+      "final_contact": false
+    },
+    {
+      "seed": 100007,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 20.345930586532344,
+      "region": "easy",
+      "steps": 178,
+      "num_forward": 9,
+      "final_xy_dist": 0.006833927222044995,
+      "forward_ms_mean": 19.442963336283963,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10700345166270132,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 163,
+        "gripper_cmd": 0.011983791987101236,
+        "closed": false,
+        "xy_to_target": 0.006834725860843057
+      },
+      "final_cube_z_err": -0.0001077554202152213,
+      "final_gripper_state": 0.15515194833278656,
+      "final_contact": false
+    },
+    {
+      "seed": 100008,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 42.38754289304866,
+      "region": "hard",
+      "steps": 173,
+      "num_forward": 9,
+      "final_xy_dist": 0.011283243855332959,
+      "forward_ms_mean": 20.42585329359604,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09835525491628762,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 158,
+        "gripper_cmd": 0.11791487534840901,
+        "closed": false,
+        "xy_to_target": 0.011280825627407344
+      },
+      "final_cube_z_err": -0.00010775542021633153,
+      "final_gripper_state": 0.15506047010421753,
+      "final_contact": false
+    },
+    {
+      "seed": 100009,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 31.284348240452484,
+      "region": "easy",
+      "steps": 182,
+      "num_forward": 10,
+      "final_xy_dist": 0.01055834652421649,
+      "forward_ms_mean": 20.174029422923923,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10316404759237287,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 167,
+        "gripper_cmd": 0.1693541705608368,
+        "closed": false,
+        "xy_to_target": 0.010557589676211784
+      },
+      "final_cube_z_err": -0.00010775542021633153,
+      "final_gripper_state": 0.1551414579153061,
+      "final_contact": false
+    },
+    {
+      "seed": 100010,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 0.6786700107381546,
+      "region": "easy",
+      "steps": 173,
+      "num_forward": 9,
+      "final_xy_dist": 0.006218370253475848,
+      "forward_ms_mean": 20.38892650873297,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.08634018863915795,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 158,
+        "gripper_cmd": 0.14214929938316345,
+        "closed": false,
+        "xy_to_target": 0.006217783849200887
+      },
+      "final_cube_z_err": -0.00010775542021633153,
+      "final_gripper_state": 0.1550370305776596,
+      "final_contact": false
+    },
+    {
+      "seed": 100011,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 22.30773498228496,
+      "region": "easy",
+      "steps": 178,
+      "num_forward": 9,
+      "final_xy_dist": 0.00965486720911657,
+      "forward_ms_mean": 21.16389130242169,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10057395969941064,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 163,
+        "gripper_cmd": 0.24066332976023355,
+        "closed": false,
+        "xy_to_target": 0.009656942299113647
+      },
+      "final_cube_z_err": -0.00010775542021089143,
+      "final_gripper_state": 0.1550600677728653,
+      "final_contact": false
+    },
+    {
+      "seed": 100012,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 17.936822728523868,
+      "region": "easy",
+      "steps": 195,
+      "num_forward": 10,
+      "final_xy_dist": 0.0036887142589417804,
+      "forward_ms_mean": 19.20479580294341,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10769726405463066,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 181,
+        "gripper_cmd": 0.13999210794766745,
+        "closed": false,
+        "xy_to_target": 0.003689404950055949
+      },
+      "final_cube_z_err": -0.00010775542021599846,
+      "final_gripper_state": 0.17941083014011383,
+      "final_contact": false
+    },
+    {
+      "seed": 100013,
+      "success": true,
+      "success_ref": false,
+      "grasp_yaw_offset_deg": 33.97550194266405,
+      "region": "easy",
+      "steps": 197,
+      "num_forward": 10,
+      "final_xy_dist": 0.016632478797307313,
+      "forward_ms_mean": 19.688656902872026,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10947743528156974,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 182,
+        "gripper_cmd": 0.12871640920639038,
+        "closed": false,
+        "xy_to_target": 0.01663151873977399
+      },
+      "final_cube_z_err": -0.0001077554202166646,
+      "final_gripper_state": 0.15402819216251373,
+      "final_contact": false
+    },
+    {
+      "seed": 100014,
+      "success": true,
+      "success_ref": false,
+      "grasp_yaw_offset_deg": 3.89387735131052,
+      "region": "easy",
+      "steps": 172,
+      "num_forward": 9,
+      "final_xy_dist": 0.018566641874706732,
+      "forward_ms_mean": 19.397782963804072,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09047184036083734,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 157,
+        "gripper_cmd": 0.18934730688730875,
+        "closed": false,
+        "xy_to_target": 0.01856833299308778
+      },
+      "final_cube_z_err": -0.00010775542021644255,
+      "final_gripper_state": 0.194780632853508,
+      "final_contact": false
+    },
+    {
+      "seed": 100015,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 35.20652405903178,
+      "region": "hard",
+      "steps": 191,
+      "num_forward": 10,
+      "final_xy_dist": 0.010089837109953332,
+      "forward_ms_mean": 20.880341180600226,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10258914315916624,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 176,
+        "gripper_cmd": 0.22865445415178934,
+        "closed": false,
+        "xy_to_target": 0.010088516441828238
+      },
+      "final_cube_z_err": -0.00010775542021477721,
+      "final_gripper_state": 0.15511906147003174,
+      "final_contact": false
+    },
+    {
+      "seed": 100016,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 19.852409864557995,
+      "region": "easy",
+      "steps": 161,
+      "num_forward": 9,
+      "final_xy_dist": 0.009156260107730515,
+      "forward_ms_mean": 21.52957485264374,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.08946293615359392,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 146,
+        "gripper_cmd": 0.28072277704874676,
+        "closed": false,
+        "xy_to_target": 0.009152290673189565
+      },
+      "final_cube_z_err": -0.00010775542021499926,
+      "final_gripper_state": 0.15742629766464233,
+      "final_contact": false
+    },
+    {
+      "seed": 100017,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 4.839391352935531,
+      "region": "easy",
+      "steps": 159,
+      "num_forward": 8,
+      "final_xy_dist": 0.010510042440897246,
+      "forward_ms_mean": 19.83330334769562,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.087217663960113,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 144,
+        "gripper_cmd": 0.2208635707696279,
+        "closed": false,
+        "xy_to_target": 0.010507882986474211
+      },
+      "final_cube_z_err": -0.00010775542021255677,
+      "final_gripper_state": 0.1551150232553482,
+      "final_contact": false
+    },
+    {
+      "seed": 100018,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 13.68952158985028,
+      "region": "easy",
+      "steps": 172,
+      "num_forward": 9,
+      "final_xy_dist": 0.007589645201039648,
+      "forward_ms_mean": 19.86739970743656,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09756669702447264,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 157,
+        "gripper_cmd": 0.1114523708820343,
+        "closed": false,
+        "xy_to_target": 0.007587042179791444
+      },
+      "final_cube_z_err": -0.00010775542021511028,
+      "final_gripper_state": 0.154374897480011,
+      "final_contact": false
+    },
+    {
+      "seed": 100019,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 12.310269348663745,
+      "region": "easy",
+      "steps": 180,
+      "num_forward": 9,
+      "final_xy_dist": 0.006431548996159287,
+      "forward_ms_mean": 20.496732581199872,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10591330844035686,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 165,
+        "gripper_cmd": 0.1291956106821696,
+        "closed": false,
+        "xy_to_target": 0.0064281469007773295
+      },
+      "final_cube_z_err": -0.00010775542021455517,
+      "final_gripper_state": 0.1517912596464157,
+      "final_contact": false
+    },
+    {
+      "seed": 100020,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 42.87790586616233,
+      "region": "hard",
+      "steps": 176,
+      "num_forward": 9,
+      "final_xy_dist": 0.006609869338380319,
+      "forward_ms_mean": 21.6361157492631,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10375333238743746,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 161,
+        "gripper_cmd": 0.17071225245793661,
+        "closed": false,
+        "xy_to_target": 0.006607210884021221
+      },
+      "final_cube_z_err": -0.00010775542021511028,
+      "final_gripper_state": 0.15344445407390594,
+      "final_contact": false
+    },
+    {
+      "seed": 100021,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 35.46575242907411,
+      "region": "hard",
+      "steps": 191,
+      "num_forward": 10,
+      "final_xy_dist": 0.005628495502326136,
+      "forward_ms_mean": 20.36588799674064,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.100094894996434,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 176,
+        "gripper_cmd": 0.16376004616419473,
+        "closed": false,
+        "xy_to_target": 0.005622463630467974
+      },
+      "final_cube_z_err": -0.00010775542021644255,
+      "final_gripper_state": 0.15500588715076447,
+      "final_contact": false
+    },
+    {
+      "seed": 100022,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 6.623992835904627,
+      "region": "easy",
+      "steps": 159,
+      "num_forward": 8,
+      "final_xy_dist": 0.008012537082452777,
+      "forward_ms_mean": 19.61598638445139,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09404093476891796,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 144,
+        "gripper_cmd": 0.18016085028648376,
+        "closed": false,
+        "xy_to_target": 0.008008627829965255
+      },
+      "final_cube_z_err": -0.0001077554202122237,
+      "final_gripper_state": 0.15513792634010315,
+      "final_contact": false
+    },
+    {
+      "seed": 100023,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 31.828724698593426,
+      "region": "easy",
+      "steps": 172,
+      "num_forward": 9,
+      "final_xy_dist": 0.00840500675140497,
+      "forward_ms_mean": 20.580992904595202,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09631472651828633,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 157,
+        "gripper_cmd": 0.16018865505854288,
+        "closed": false,
+        "xy_to_target": 0.008402305156023304
+      },
+      "final_cube_z_err": -0.00010775542021377801,
+      "final_gripper_state": 0.15508539974689484,
+      "final_contact": false
+    },
+    {
+      "seed": 100024,
+      "success": true,
+      "success_ref": false,
+      "grasp_yaw_offset_deg": 36.448713610245456,
+      "region": "hard",
+      "steps": 241,
+      "num_forward": 13,
+      "final_xy_dist": 0.019832944250690227,
+      "forward_ms_mean": 20.50279976370243,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09362134250220978,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 191,
+        "gripper_cmd": 0.6633935570716858,
+        "closed": true,
+        "xy_to_target": 0.017370853622037843
+      },
+      "final_cube_z_err": -0.00010775628345236973,
+      "final_gripper_state": 0.14349724352359772,
+      "final_contact": false
+    },
+    {
+      "seed": 100025,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 25.488956205647195,
+      "region": "easy",
+      "steps": 187,
+      "num_forward": 10,
+      "final_xy_dist": 0.004041093278276133,
+      "forward_ms_mean": 20.04849456716329,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10001847078665772,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 173,
+        "gripper_cmd": 0.10021982590357463,
+        "closed": false,
+        "xy_to_target": 0.004049499475626013
+      },
+      "final_cube_z_err": -0.00010775542021655357,
+      "final_gripper_state": 0.1820596307516098,
+      "final_contact": false
+    },
+    {
+      "seed": 100026,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 24.56326409943179,
+      "region": "easy",
+      "steps": 182,
+      "num_forward": 10,
+      "final_xy_dist": 0.012403393197702792,
+      "forward_ms_mean": 20.705092581920326,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09427521653279393,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 167,
+        "gripper_cmd": 0.11149220665295918,
+        "closed": false,
+        "xy_to_target": 0.012404307325086815
+      },
+      "final_cube_z_err": -0.00010775542021444415,
+      "final_gripper_state": 0.15489265322685242,
+      "final_contact": false
+    },
+    {
+      "seed": 100027,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 31.48578114505006,
+      "region": "easy",
+      "steps": 191,
+      "num_forward": 10,
+      "final_xy_dist": 0.005206702068596498,
+      "forward_ms_mean": 20.139046292752028,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.1030143828662471,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 176,
+        "gripper_cmd": 0.2613983651002248,
+        "closed": false,
+        "xy_to_target": 0.0052103679894369296
+      },
+      "final_cube_z_err": -0.0001077554202142221,
+      "final_gripper_state": 0.1550399661064148,
+      "final_contact": false
+    },
+    {
+      "seed": 100028,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 32.7124318730555,
+      "region": "easy",
+      "steps": 179,
+      "num_forward": 9,
+      "final_xy_dist": 0.0050650310699070205,
+      "forward_ms_mean": 20.702312778060634,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.0978473269389827,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 164,
+        "gripper_cmd": 0.1370853583017985,
+        "closed": false,
+        "xy_to_target": 0.005067590956128872
+      },
+      "final_cube_z_err": -0.00010775542021388904,
+      "final_gripper_state": 0.1500886231660843,
+      "final_contact": false
+    },
+    {
+      "seed": 100029,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 23.746222492237447,
+      "region": "easy",
+      "steps": 168,
+      "num_forward": 9,
+      "final_xy_dist": 0.005143143816227556,
+      "forward_ms_mean": 20.196230797511006,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.0868007508828066,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 153,
+        "gripper_cmd": 0.2571621537208557,
+        "closed": false,
+        "xy_to_target": 0.005140315247324048
+      },
+      "final_cube_z_err": -0.00010775542021488824,
+      "final_gripper_state": 0.15661612153053284,
+      "final_contact": false
+    },
+    {
+      "seed": 100030,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 14.131583161305938,
+      "region": "easy",
+      "steps": 172,
+      "num_forward": 9,
+      "final_xy_dist": 0.001490701454338842,
+      "forward_ms_mean": 20.412961228026283,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10167578035857307,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 157,
+        "gripper_cmd": 0.1121441125869751,
+        "closed": false,
+        "xy_to_target": 0.001504831414169776
+      },
+      "final_cube_z_err": -0.00010775542021566539,
+      "final_gripper_state": 0.15508250892162323,
+      "final_contact": false
+    },
+    {
+      "seed": 100031,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 44.14065181782155,
+      "region": "hard",
+      "steps": 163,
+      "num_forward": 9,
+      "final_xy_dist": 0.012793642317415447,
+      "forward_ms_mean": 20.504108630120754,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.08364489722692293,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 148,
+        "gripper_cmd": 0.1872391700744629,
+        "closed": false,
+        "xy_to_target": 0.012790359568769736
+      },
+      "final_cube_z_err": -0.00010775542021644255,
+      "final_gripper_state": 0.1549590528011322,
+      "final_contact": false
+    },
+    {
+      "seed": 100032,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 2.6396361518491456,
+      "region": "easy",
+      "steps": 178,
+      "num_forward": 9,
+      "final_xy_dist": 0.011282394698227886,
+      "forward_ms_mean": 20.444698114362026,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.1114133338297857,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 163,
+        "gripper_cmd": 0.17376020550727844,
+        "closed": false,
+        "xy_to_target": 0.011283399946097448
+      },
+      "final_cube_z_err": -0.00010775542021555437,
+      "final_gripper_state": 0.15506286919116974,
+      "final_contact": false
+    },
+    {
+      "seed": 100033,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 7.09566477171079,
+      "region": "easy",
+      "steps": 163,
+      "num_forward": 9,
+      "final_xy_dist": 0.006008823886751936,
+      "forward_ms_mean": 19.968444145181113,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09849141813341257,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 148,
+        "gripper_cmd": 0.10071962078412373,
+        "closed": false,
+        "xy_to_target": 0.0060093012119385855
+      },
+      "final_cube_z_err": -0.00010775542021400006,
+      "final_gripper_state": 0.1639683097600937,
+      "final_contact": false
+    },
+    {
+      "seed": 100034,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 9.297705872312962,
+      "region": "easy",
+      "steps": 174,
+      "num_forward": 9,
+      "final_xy_dist": 0.00847103394071077,
+      "forward_ms_mean": 20.328533809839023,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09311259864229095,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 159,
+        "gripper_cmd": 0.2762977083524068,
+        "closed": false,
+        "xy_to_target": 0.008472017631209555
+      },
+      "final_cube_z_err": -0.00010775542021655357,
+      "final_gripper_state": 0.15727733075618744,
+      "final_contact": false
+    },
+    {
+      "seed": 100035,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 13.2812730243766,
+      "region": "easy",
+      "steps": 173,
+      "num_forward": 9,
+      "final_xy_dist": 0.0029838101811357235,
+      "forward_ms_mean": 19.75581600951652,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10473558661889294,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 158,
+        "gripper_cmd": 0.293347825606664,
+        "closed": false,
+        "xy_to_target": 0.0029917543060721872
+      },
+      "final_cube_z_err": -0.00010775542021511028,
+      "final_gripper_state": 0.15976963937282562,
+      "final_contact": false
+    },
+    {
+      "seed": 100036,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 20.04079261123741,
+      "region": "easy",
+      "steps": 202,
+      "num_forward": 11,
+      "final_xy_dist": 0.006504721267717449,
+      "forward_ms_mean": 19.48236089877107,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.1076606699074474,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 187,
+        "gripper_cmd": 0.1516741911570231,
+        "closed": false,
+        "xy_to_target": 0.006502704802016263
+      },
+      "final_cube_z_err": -0.00010775542021644255,
+      "final_gripper_state": 0.15496176481246948,
+      "final_contact": false
+    },
+    {
+      "seed": 100037,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 3.3945303239152755,
+      "region": "easy",
+      "steps": 186,
+      "num_forward": 10,
+      "final_xy_dist": 0.006521651998862998,
+      "forward_ms_mean": 19.821470300666988,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10426694432522178,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 171,
+        "gripper_cmd": 0.3029223879178365,
+        "closed": false,
+        "xy_to_target": 0.006522998442920005
+      },
+      "final_cube_z_err": -0.00010775542021433313,
+      "final_gripper_state": 0.1714954674243927,
+      "final_contact": false
+    },
+    {
+      "seed": 100038,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 44.38211944037628,
+      "region": "hard",
+      "steps": 174,
+      "num_forward": 9,
+      "final_xy_dist": 0.002904694220360308,
+      "forward_ms_mean": 20.609888662066723,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09200319166861749,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 160,
+        "gripper_cmd": 0.29563941558202106,
+        "closed": false,
+        "xy_to_target": 0.002904266818139326
+      },
+      "final_cube_z_err": -0.0001077554202152213,
+      "final_gripper_state": 0.18307213485240936,
+      "final_contact": false
+    },
+    {
+      "seed": 100039,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 32.155475351711836,
+      "region": "easy",
+      "steps": 171,
+      "num_forward": 9,
+      "final_xy_dist": 0.0037006647509928523,
+      "forward_ms_mean": 20.187804966958034,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09476362900717218,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 156,
+        "gripper_cmd": 0.3131514588991801,
+        "closed": false,
+        "xy_to_target": 0.0037115350519196432
+      },
+      "final_cube_z_err": -0.00010775542021355597,
+      "final_gripper_state": 0.1671193689107895,
+      "final_contact": false
+    },
+    {
+      "seed": 100040,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 6.002684100003889,
+      "region": "easy",
+      "steps": 186,
+      "num_forward": 10,
+      "final_xy_dist": 0.0009104202745407475,
+      "forward_ms_mean": 20.637570484541357,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10474192079411039,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 171,
+        "gripper_cmd": 0.13036894798278809,
+        "closed": false,
+        "xy_to_target": 0.0009081805740885587
+      },
+      "final_cube_z_err": -0.0001077554202162205,
+      "final_gripper_state": 0.1500416398048401,
+      "final_contact": false
+    },
+    {
+      "seed": 100041,
+      "success": true,
+      "success_ref": false,
+      "grasp_yaw_offset_deg": 17.315162654327445,
+      "region": "easy",
+      "steps": 192,
+      "num_forward": 10,
+      "final_xy_dist": 0.01659396208794746,
+      "forward_ms_mean": 19.218194927088916,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10689248972091682,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 178,
+        "gripper_cmd": 0.03772786259651184,
+        "closed": false,
+        "xy_to_target": 0.016596691168004645
+      },
+      "final_cube_z_err": -0.00010775542021655357,
+      "final_gripper_state": 0.15392373502254486,
+      "final_contact": false
+    },
+    {
+      "seed": 100042,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 8.620250420631207,
+      "region": "easy",
+      "steps": 184,
+      "num_forward": 10,
+      "final_xy_dist": 0.007921549618154677,
+      "forward_ms_mean": 20.22823067381978,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10412105696366482,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 169,
+        "gripper_cmd": 0.27026071151097614,
+        "closed": false,
+        "xy_to_target": 0.007911605050434336
+      },
+      "final_cube_z_err": -0.00010775542021477721,
+      "final_gripper_state": 0.1606503427028656,
+      "final_contact": false
+    },
+    {
+      "seed": 100043,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 35.14245157914416,
+      "region": "hard",
+      "steps": 202,
+      "num_forward": 11,
+      "final_xy_dist": 0.008555553011769405,
+      "forward_ms_mean": 19.173838790844787,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10705339171285656,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 187,
+        "gripper_cmd": 0.0937282641728719,
+        "closed": false,
+        "xy_to_target": 0.008559117236748147
+      },
+      "final_cube_z_err": -0.00010775542021555437,
+      "final_gripper_state": 0.15452593564987183,
+      "final_contact": false
+    },
+    {
+      "seed": 100044,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 35.22119282215887,
+      "region": "hard",
+      "steps": 206,
+      "num_forward": 11,
+      "final_xy_dist": 0.007287347974646852,
+      "forward_ms_mean": 20.02171793190593,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.11024004901535635,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 191,
+        "gripper_cmd": 0.19629438718159994,
+        "closed": false,
+        "xy_to_target": 0.007288616573790948
+      },
+      "final_cube_z_err": -0.00010775542021444415,
+      "final_gripper_state": 0.15507495403289795,
+      "final_contact": false
+    },
+    {
+      "seed": 100045,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 34.507064552460086,
+      "region": "easy",
+      "steps": 186,
+      "num_forward": 10,
+      "final_xy_dist": 0.011765565456671097,
+      "forward_ms_mean": 19.354831986129284,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09890197908496957,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 171,
+        "gripper_cmd": 0.10614941517512004,
+        "closed": false,
+        "xy_to_target": 0.011760963369083704
+      },
+      "final_cube_z_err": -0.00010775542021433313,
+      "final_gripper_state": 0.1548113077878952,
+      "final_contact": false
+    },
+    {
+      "seed": 100046,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 41.29146501457055,
+      "region": "hard",
+      "steps": 189,
+      "num_forward": 10,
+      "final_xy_dist": 0.005411940206205252,
+      "forward_ms_mean": 19.135457300581038,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10995026446337387,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 175,
+        "gripper_cmd": 0.08961059649785359,
+        "closed": false,
+        "xy_to_target": 0.005406791741812095
+      },
+      "final_cube_z_err": -0.00010775542021644255,
+      "final_gripper_state": 0.1810425966978073,
+      "final_contact": false
+    },
+    {
+      "seed": 100047,
+      "success": true,
+      "success_ref": false,
+      "grasp_yaw_offset_deg": 27.39712837213606,
+      "region": "easy",
+      "steps": 156,
+      "num_forward": 8,
+      "final_xy_dist": 0.01595070164739604,
+      "forward_ms_mean": 20.71682273526676,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.07892674062805151,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 141,
+        "gripper_cmd": 0.4324047863483429,
+        "closed": false,
+        "xy_to_target": 0.01592750987786547
+      },
+      "final_cube_z_err": -0.00010775542021466619,
+      "final_gripper_state": 0.1631949245929718,
+      "final_contact": false
+    },
+    {
+      "seed": 100048,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 28.96845496450558,
+      "region": "easy",
+      "steps": 180,
+      "num_forward": 9,
+      "final_xy_dist": 0.007392792295899448,
+      "forward_ms_mean": 19.976433935678667,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09498741365500508,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 164,
+        "gripper_cmd": 0.5775994459788004,
+        "closed": true,
+        "xy_to_target": 0.007378527809798892
+      },
+      "final_cube_z_err": -0.00010775542021533233,
+      "final_gripper_state": 0.15470659732818604,
+      "final_contact": false
+    },
+    {
+      "seed": 100049,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 44.68985295278946,
+      "region": "hard",
+      "steps": 157,
+      "num_forward": 8,
+      "final_xy_dist": 0.00514681463447242,
+      "forward_ms_mean": 20.51015544566326,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.08876808504408208,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 142,
+        "gripper_cmd": 0.2111392617225647,
+        "closed": false,
+        "xy_to_target": 0.005149046619859612
+      },
+      "final_cube_z_err": -0.00010775542021533233,
+      "final_gripper_state": 0.15502385795116425,
+      "final_contact": false
+    },
+    {
+      "seed": 100050,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 9.536195694318417,
+      "region": "easy",
+      "steps": 173,
+      "num_forward": 9,
+      "final_xy_dist": 0.010650542323379617,
+      "forward_ms_mean": 19.968727422464227,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09274708631674856,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 158,
+        "gripper_cmd": 0.11880667010943095,
+        "closed": false,
+        "xy_to_target": 0.010650621264541334
+      },
+      "final_cube_z_err": -0.00010775542021555437,
+      "final_gripper_state": 0.15509194135665894,
+      "final_contact": false
+    },
+    {
+      "seed": 100051,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 10.525060385297975,
+      "region": "easy",
+      "steps": 185,
+      "num_forward": 10,
+      "final_xy_dist": 0.011078130651936706,
+      "forward_ms_mean": 21.06303139589727,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.1055750093701059,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 170,
+        "gripper_cmd": 0.20271030068397522,
+        "closed": false,
+        "xy_to_target": 0.011079892930035097
+      },
+      "final_cube_z_err": -0.00010775542021555437,
+      "final_gripper_state": 0.15506142377853394,
+      "final_contact": false
+    },
+    {
+      "seed": 100052,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 44.89293251696172,
+      "region": "hard",
+      "steps": 177,
+      "num_forward": 9,
+      "final_xy_dist": 0.008145057750111779,
+      "forward_ms_mean": 20.80459225301941,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09886418662368358,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 162,
+        "gripper_cmd": 0.20567520459493002,
+        "closed": false,
+        "xy_to_target": 0.008140954473840695
+      },
+      "final_cube_z_err": -0.00010775542021544335,
+      "final_gripper_state": 0.15516874194145203,
+      "final_contact": false
+    },
+    {
+      "seed": 100053,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 3.7789079312321476,
+      "region": "easy",
+      "steps": 176,
+      "num_forward": 9,
+      "final_xy_dist": 0.004815489265075715,
+      "forward_ms_mean": 20.86562515857319,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10806191099263619,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 161,
+        "gripper_cmd": 0.2842425008614858,
+        "closed": false,
+        "xy_to_target": 0.004816068598549177
+      },
+      "final_cube_z_err": -0.00010775542021344495,
+      "final_gripper_state": 0.15503950417041779,
+      "final_contact": false
+    },
+    {
+      "seed": 100054,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 0.7461665670144259,
+      "region": "easy",
+      "steps": 182,
+      "num_forward": 10,
+      "final_xy_dist": 0.004503562226725073,
+      "forward_ms_mean": 20.554148009978235,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10326106494417832,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 167,
+        "gripper_cmd": 0.2256280779838562,
+        "closed": false,
+        "xy_to_target": 0.004503493823745184
+      },
+      "final_cube_z_err": -0.00010775542021566539,
+      "final_gripper_state": 0.15064576268196106,
+      "final_contact": false
+    },
+    {
+      "seed": 100055,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 41.2706964287736,
+      "region": "hard",
+      "steps": 204,
+      "num_forward": 11,
+      "final_xy_dist": 0.008485203070572314,
+      "forward_ms_mean": 20.405250770801846,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.11022694633313558,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 189,
+        "gripper_cmd": 0.17039822538693747,
+        "closed": false,
+        "xy_to_target": 0.00847175737072452
+      },
+      "final_cube_z_err": -0.00010775542021566539,
+      "final_gripper_state": 0.15506935119628906,
+      "final_contact": false
+    },
+    {
+      "seed": 100056,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 40.420185101070395,
+      "region": "hard",
+      "steps": 178,
+      "num_forward": 9,
+      "final_xy_dist": 0.010546285126243796,
+      "forward_ms_mean": 21.080881771114136,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09253246513817094,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 163,
+        "gripper_cmd": 0.15785124897956848,
+        "closed": false,
+        "xy_to_target": 0.010546630082874637
+      },
+      "final_cube_z_err": -0.00010775542021633153,
+      "final_gripper_state": 0.15522350370883942,
+      "final_contact": false
+    },
+    {
+      "seed": 100057,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 5.374420971641039,
+      "region": "easy",
+      "steps": 174,
+      "num_forward": 9,
+      "final_xy_dist": 0.009620942757689373,
+      "forward_ms_mean": 20.411239005625248,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10137184081321872,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 159,
+        "gripper_cmd": 0.09802721937497456,
+        "closed": false,
+        "xy_to_target": 0.009621419966330076
+      },
+      "final_cube_z_err": -0.00010775542021633153,
+      "final_gripper_state": 0.15476663410663605,
+      "final_contact": false
+    },
+    {
+      "seed": 100058,
+      "success": true,
+      "success_ref": false,
+      "grasp_yaw_offset_deg": 36.154606174336266,
+      "region": "hard",
+      "steps": 163,
+      "num_forward": 9,
+      "final_xy_dist": 0.016213508258868817,
+      "forward_ms_mean": 19.720739995439846,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.07852157247419313,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 148,
+        "gripper_cmd": 0.30234262347221375,
+        "closed": false,
+        "xy_to_target": 0.01621159420377856
+      },
+      "final_cube_z_err": -0.00010775542021599846,
+      "final_gripper_state": 0.27233076095581055,
+      "final_contact": false
+    },
+    {
+      "seed": 100059,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 12.309004815051681,
+      "region": "easy",
+      "steps": 163,
+      "num_forward": 9,
+      "final_xy_dist": 0.008584111600681206,
+      "forward_ms_mean": 19.336429683284628,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09259855551832986,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 148,
+        "gripper_cmd": 0.3702557881673177,
+        "closed": false,
+        "xy_to_target": 0.00858633076117362
+      },
+      "final_cube_z_err": -0.00010775542021533233,
+      "final_gripper_state": 0.16098327934741974,
+      "final_contact": false
+    },
+    {
+      "seed": 100060,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 1.1260349053146603,
+      "region": "easy",
+      "steps": 185,
+      "num_forward": 10,
+      "final_xy_dist": 0.010823180176799873,
+      "forward_ms_mean": 19.578655203804374,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.0973864681732516,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 171,
+        "gripper_cmd": 0.06614580750465393,
+        "closed": false,
+        "xy_to_target": 0.010827334428025005
+      },
+      "final_cube_z_err": -0.00010775542021644255,
+      "final_gripper_state": 0.17995482683181763,
+      "final_contact": false
+    },
+    {
+      "seed": 100061,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 30.266024627340737,
+      "region": "easy",
+      "steps": 166,
+      "num_forward": 9,
+      "final_xy_dist": 0.004350755656112764,
+      "forward_ms_mean": 20.22669963642127,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.0977272540429568,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 151,
+        "gripper_cmd": 0.3087127010027568,
+        "closed": false,
+        "xy_to_target": 0.004350463472602684
+      },
+      "final_cube_z_err": -0.00010775542021511028,
+      "final_gripper_state": 0.16863849759101868,
+      "final_contact": false
+    },
+    {
+      "seed": 100062,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 26.57186089595602,
+      "region": "easy",
+      "steps": 179,
+      "num_forward": 9,
+      "final_xy_dist": 0.00515316411358261,
+      "forward_ms_mean": 19.9257487224208,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.1047837156406405,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 164,
+        "gripper_cmd": 0.39495961864789325,
+        "closed": false,
+        "xy_to_target": 0.005143611329466815
+      },
+      "final_cube_z_err": -0.00010775542021366699,
+      "final_gripper_state": 0.17515484988689423,
+      "final_contact": false
+    },
+    {
+      "seed": 100063,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 29.907237866967535,
+      "region": "easy",
+      "steps": 192,
+      "num_forward": 10,
+      "final_xy_dist": 0.009502728212067805,
+      "forward_ms_mean": 19.39083863981068,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10541255888418967,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 177,
+        "gripper_cmd": 0.13593441247940063,
+        "closed": false,
+        "xy_to_target": 0.009499920382411374
+      },
+      "final_cube_z_err": -0.00010775542021433313,
+      "final_gripper_state": 0.15514223277568817,
+      "final_contact": false
+    },
+    {
+      "seed": 100064,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 34.605735371388924,
+      "region": "easy",
+      "steps": 181,
+      "num_forward": 10,
+      "final_xy_dist": 0.011358333291154883,
+      "forward_ms_mean": 19.30727642029524,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09944697597966191,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 166,
+        "gripper_cmd": 0.13272294402122498,
+        "closed": false,
+        "xy_to_target": 0.011356082919875771
+      },
+      "final_cube_z_err": -0.0001077554202152213,
+      "final_gripper_state": 0.1511453539133072,
+      "final_contact": false
+    },
+    {
+      "seed": 100065,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 32.621916624248804,
+      "region": "easy",
+      "steps": 161,
+      "num_forward": 9,
+      "final_xy_dist": 0.005673062450240737,
+      "forward_ms_mean": 19.13599801870684,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09959565280621176,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 146,
+        "gripper_cmd": 0.17103026310602823,
+        "closed": false,
+        "xy_to_target": 0.005672093836063486
+      },
+      "final_cube_z_err": -0.00010775542021211268,
+      "final_gripper_state": 0.15510238707065582,
+      "final_contact": false
+    },
+    {
+      "seed": 100066,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 36.72548434601906,
+      "region": "hard",
+      "steps": 191,
+      "num_forward": 10,
+      "final_xy_dist": 0.005905609039777524,
+      "forward_ms_mean": 20.296166418120265,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09775745762294875,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 177,
+        "gripper_cmd": -0.0010648767153422038,
+        "closed": false,
+        "xy_to_target": 0.005905446944238432
+      },
+      "final_cube_z_err": -0.00010775542021655357,
+      "final_gripper_state": 0.15462198853492737,
+      "final_contact": false
+    },
+    {
+      "seed": 100067,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 9.249531025866547,
+      "region": "easy",
+      "steps": 186,
+      "num_forward": 10,
+      "final_xy_dist": 0.005098696566780105,
+      "forward_ms_mean": 19.275510008446872,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10802232284151049,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 171,
+        "gripper_cmd": 0.15622228384017944,
+        "closed": false,
+        "xy_to_target": 0.005101006705242496
+      },
+      "final_cube_z_err": -0.00010775542021544335,
+      "final_gripper_state": 0.15495972335338593,
+      "final_contact": false
+    },
+    {
+      "seed": 100068,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 44.00743652649158,
+      "region": "hard",
+      "steps": 178,
+      "num_forward": 9,
+      "final_xy_dist": 0.010626184812087599,
+      "forward_ms_mean": 20.433939889901215,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.08599605771690845,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 163,
+        "gripper_cmd": -0.0065168341000874834,
+        "closed": false,
+        "xy_to_target": 0.010622804444776354
+      },
+      "final_cube_z_err": -0.0001077554202152213,
+      "final_gripper_state": 0.15502846240997314,
+      "final_contact": false
+    },
+    {
+      "seed": 100069,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 40.31579716669266,
+      "region": "hard",
+      "steps": 163,
+      "num_forward": 9,
+      "final_xy_dist": 0.005760173880490531,
+      "forward_ms_mean": 20.707468217652703,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.08325993387036625,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 149,
+        "gripper_cmd": 0.1790184477965037,
+        "closed": false,
+        "xy_to_target": 0.005762574962336149
+      },
+      "final_cube_z_err": -0.00010775542021599846,
+      "final_gripper_state": 0.18240714073181152,
+      "final_contact": false
+    },
+    {
+      "seed": 100070,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 27.9284780319842,
+      "region": "easy",
+      "steps": 176,
+      "num_forward": 9,
+      "final_xy_dist": 0.014362414481337923,
+      "forward_ms_mean": 19.981971631447475,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10645982310733405,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 161,
+        "gripper_cmd": 0.31416988372802734,
+        "closed": false,
+        "xy_to_target": 0.01436201756361695
+      },
+      "final_cube_z_err": -0.00010775542021633153,
+      "final_gripper_state": 0.16487951576709747,
+      "final_contact": false
+    },
+    {
+      "seed": 100071,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 43.39880926465068,
+      "region": "hard",
+      "steps": 152,
+      "num_forward": 8,
+      "final_xy_dist": 0.01273731696806542,
+      "forward_ms_mean": 20.38738629198633,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.0823340152891724,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 137,
+        "gripper_cmd": 0.07661511500676473,
+        "closed": false,
+        "xy_to_target": 0.012737746384926352
+      },
+      "final_cube_z_err": -0.00010775542021644255,
+      "final_gripper_state": 0.1527600884437561,
+      "final_contact": false
+    },
+    {
+      "seed": 100072,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 15.67796844742337,
+      "region": "easy",
+      "steps": 170,
+      "num_forward": 9,
+      "final_xy_dist": 0.006248915695325909,
+      "forward_ms_mean": 20.13322648902734,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09499580810919918,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 155,
+        "gripper_cmd": 0.15528164307276407,
+        "closed": false,
+        "xy_to_target": 0.0062490384707030245
+      },
+      "final_cube_z_err": -0.00010775542021655357,
+      "final_gripper_state": 0.1546017825603485,
+      "final_contact": false
+    },
+    {
+      "seed": 100073,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 21.22014459390332,
+      "region": "easy",
+      "steps": 158,
+      "num_forward": 8,
+      "final_xy_dist": 0.010129634873109339,
+      "forward_ms_mean": 19.677336764289066,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.06883271087621247,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 143,
+        "gripper_cmd": 0.15300135811169943,
+        "closed": false,
+        "xy_to_target": 0.010128447905237996
+      },
+      "final_cube_z_err": -0.00010775542021644255,
+      "final_gripper_state": 0.1538023203611374,
+      "final_contact": false
+    },
+    {
+      "seed": 100074,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 37.265171667953084,
+      "region": "hard",
+      "steps": 182,
+      "num_forward": 10,
+      "final_xy_dist": 0.009613345011684208,
+      "forward_ms_mean": 20.06119228899479,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09318174857401919,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 168,
+        "gripper_cmd": 0.3326680362224579,
+        "closed": false,
+        "xy_to_target": 0.009610840153794015
+      },
+      "final_cube_z_err": -0.0001077554202162205,
+      "final_gripper_state": 0.18185777962207794,
+      "final_contact": false
+    },
+    {
+      "seed": 100075,
+      "success": true,
+      "success_ref": false,
+      "grasp_yaw_offset_deg": 21.564157424256447,
+      "region": "easy",
+      "steps": 170,
+      "num_forward": 9,
+      "final_xy_dist": 0.029281181072218932,
+      "forward_ms_mean": 20.664901757198905,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.0800353533540792,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 156,
+        "gripper_cmd": 0.15303129951159158,
+        "closed": false,
+        "xy_to_target": 0.029271361328565323
+      },
+      "final_cube_z_err": -0.00010775542021944015,
+      "final_gripper_state": 0.19990618526935577,
+      "final_contact": false
+    },
+    {
+      "seed": 100076,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 41.165130837134434,
+      "region": "hard",
+      "steps": 218,
+      "num_forward": 11,
+      "final_xy_dist": 0.003887303987742621,
+      "forward_ms_mean": 20.058722997253593,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.11527707073572148,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 203,
+        "gripper_cmd": 0.05113554000854492,
+        "closed": false,
+        "xy_to_target": 0.00388751575233686
+      },
+      "final_cube_z_err": -0.00010775542021544335,
+      "final_gripper_state": 0.15467433631420135,
+      "final_contact": false
+    },
+    {
+      "seed": 100077,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 5.784633363445166,
+      "region": "easy",
+      "steps": 171,
+      "num_forward": 9,
+      "final_xy_dist": 0.0052480617161510465,
+      "forward_ms_mean": 19.62090092193749,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.08647090340324194,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 156,
+        "gripper_cmd": 0.08516879876454671,
+        "closed": false,
+        "xy_to_target": 0.005247927822612158
+      },
+      "final_cube_z_err": -0.00010775542021533233,
+      "final_gripper_state": 0.15114301443099976,
+      "final_contact": false
+    },
+    {
+      "seed": 100078,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 36.43235610618461,
+      "region": "hard",
+      "steps": 189,
+      "num_forward": 10,
+      "final_xy_dist": 0.009099309650444856,
+      "forward_ms_mean": 19.152978411875665,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09933572298490446,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 174,
+        "gripper_cmd": 0.25650139649709064,
+        "closed": false,
+        "xy_to_target": 0.009101304193121542
+      },
+      "final_cube_z_err": -0.00010775542021400006,
+      "final_gripper_state": 0.15478810667991638,
+      "final_contact": false
+    },
+    {
+      "seed": 100079,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 9.018122367531232,
+      "region": "easy",
+      "steps": 178,
+      "num_forward": 9,
+      "final_xy_dist": 0.00928948687210846,
+      "forward_ms_mean": 20.191317941579555,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10520394686202363,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 163,
+        "gripper_cmd": 0.6120532155036926,
+        "closed": true,
+        "xy_to_target": 0.00929455780470614
+      },
+      "final_cube_z_err": -0.00010775542021400006,
+      "final_gripper_state": 0.1781330704689026,
+      "final_contact": false
+    },
+    {
+      "seed": 100080,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 7.401485878313144,
+      "region": "easy",
+      "steps": 170,
+      "num_forward": 9,
+      "final_xy_dist": 0.0018032884668707737,
+      "forward_ms_mean": 21.165544762172633,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09737723746139638,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 155,
+        "gripper_cmd": 0.20347797870635986,
+        "closed": false,
+        "xy_to_target": 0.0018019220948840042
+      },
+      "final_cube_z_err": -0.00010775542021355597,
+      "final_gripper_state": 0.15513454377651215,
+      "final_contact": false
+    },
+    {
+      "seed": 100081,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 31.140417117551927,
+      "region": "easy",
+      "steps": 191,
+      "num_forward": 10,
+      "final_xy_dist": 0.01015036563057168,
+      "forward_ms_mean": 20.194213488139212,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10563517279549485,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 176,
+        "gripper_cmd": 0.27831775943438214,
+        "closed": false,
+        "xy_to_target": 0.010148936744688405
+      },
+      "final_cube_z_err": -0.00010775542021388904,
+      "final_gripper_state": 0.1579914540052414,
+      "final_contact": false
+    },
+    {
+      "seed": 100082,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 14.9141122067815,
+      "region": "easy",
+      "steps": 185,
+      "num_forward": 10,
+      "final_xy_dist": 0.011362022095452723,
+      "forward_ms_mean": 19.992455700412393,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10417707132767397,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 170,
+        "gripper_cmd": 0.20513377587000528,
+        "closed": false,
+        "xy_to_target": 0.01136249774981649
+      },
+      "final_cube_z_err": -0.00010775542021466619,
+      "final_gripper_state": 0.1551482081413269,
+      "final_contact": false
+    },
+    {
+      "seed": 100083,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 24.647705276511996,
+      "region": "easy",
+      "steps": 197,
+      "num_forward": 10,
+      "final_xy_dist": 0.009436707102555553,
+      "forward_ms_mean": 19.847998511977494,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10597968515164281,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 180,
+        "gripper_cmd": 0.39235472679138184,
+        "closed": false,
+        "xy_to_target": 0.00944968931500699
+      },
+      "final_cube_z_err": -0.00010775542021577642,
+      "final_gripper_state": 0.18247057497501373,
+      "final_contact": false
+    },
+    {
+      "seed": 100084,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 42.17039252228963,
+      "region": "hard",
+      "steps": 180,
+      "num_forward": 9,
+      "final_xy_dist": 0.013006784106346701,
+      "forward_ms_mean": 19.95348288781113,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09026267259782118,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 165,
+        "gripper_cmd": 0.42690202593803406,
+        "closed": false,
+        "xy_to_target": 0.013009165899285836
+      },
+      "final_cube_z_err": -0.00010775542021577642,
+      "final_gripper_state": 0.167616605758667,
+      "final_contact": false
+    },
+    {
+      "seed": 100085,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 17.586767296356964,
+      "region": "easy",
+      "steps": 160,
+      "num_forward": 8,
+      "final_xy_dist": 0.013088452554287292,
+      "forward_ms_mean": 20.078543398994952,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.07672937899031897,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 145,
+        "gripper_cmd": 0.5190109411875407,
+        "closed": true,
+        "xy_to_target": 0.0130941086101387
+      },
+      "final_cube_z_err": -0.00010775542021588744,
+      "final_gripper_state": 0.16757018864154816,
+      "final_contact": false
+    },
+    {
+      "seed": 100086,
+      "success": false,
+      "success_ref": false,
+      "grasp_yaw_offset_deg": 42.79067180153006,
+      "region": "hard",
+      "steps": 300,
+      "num_forward": 15,
+      "final_xy_dist": 0.1188304960003068,
+      "forward_ms_mean": 20.263083341221016,
+      "failure_type": "grasp",
+      "lifted": false,
+      "max_lift": 0.007865270210667203,
+      "held_at_end": false,
+      "num_releases": 0,
+      "last_release": null,
+      "final_cube_z_err": -0.0001077554202152213,
+      "final_gripper_state": 0.9847362041473389,
+      "final_contact": false
+    },
+    {
+      "seed": 100087,
+      "success": true,
+      "success_ref": false,
+      "grasp_yaw_offset_deg": 6.861308920416355,
+      "region": "easy",
+      "steps": 151,
+      "num_forward": 8,
+      "final_xy_dist": 0.018313010811445634,
+      "forward_ms_mean": 20.277761039324105,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.07294738621636455,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 136,
+        "gripper_cmd": 0.09241414070129395,
+        "closed": false,
+        "xy_to_target": 0.0183144390674271
+      },
+      "final_cube_z_err": -0.00010775542021566539,
+      "final_gripper_state": 0.1485043615102768,
+      "final_contact": false
+    },
+    {
+      "seed": 100088,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 36.78080468389913,
+      "region": "hard",
+      "steps": 184,
+      "num_forward": 10,
+      "final_xy_dist": 0.0069253644464380825,
+      "forward_ms_mean": 20.616722968406975,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10945063918539623,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 169,
+        "gripper_cmd": 0.2479763130346934,
+        "closed": false,
+        "xy_to_target": 0.006932860692101152
+      },
+      "final_cube_z_err": -0.00010775542021599846,
+      "final_gripper_state": 0.15495020151138306,
+      "final_contact": false
+    },
+    {
+      "seed": 100089,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 8.746632749359145,
+      "region": "easy",
+      "steps": 157,
+      "num_forward": 8,
+      "final_xy_dist": 0.0046766319030272195,
+      "forward_ms_mean": 21.29072751267813,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.08645469102663585,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 142,
+        "gripper_cmd": 0.17420382301012674,
+        "closed": false,
+        "xy_to_target": 0.004674735309145531
+      },
+      "final_cube_z_err": -0.00010775542021544335,
+      "final_gripper_state": 0.15436862409114838,
+      "final_contact": false
+    },
+    {
+      "seed": 100090,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 22.211277562733844,
+      "region": "easy",
+      "steps": 182,
+      "num_forward": 10,
+      "final_xy_dist": 0.006682434683318191,
+      "forward_ms_mean": 21.68211282696575,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10256523061548418,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 167,
+        "gripper_cmd": 0.1680163343747457,
+        "closed": false,
+        "xy_to_target": 0.006679293217914215
+      },
+      "final_cube_z_err": -0.00010775542021189063,
+      "final_gripper_state": 0.15490782260894775,
+      "final_contact": false
+    },
+    {
+      "seed": 100091,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 0.05776641278788719,
+      "region": "easy",
+      "steps": 190,
+      "num_forward": 10,
+      "final_xy_dist": 0.006757652439119274,
+      "forward_ms_mean": 20.16266486607492,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.1026986934688905,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 175,
+        "gripper_cmd": 0.3127918442090352,
+        "closed": false,
+        "xy_to_target": 0.00675316078756461
+      },
+      "final_cube_z_err": -0.00010775542021477721,
+      "final_gripper_state": 0.17415748536586761,
+      "final_contact": false
+    },
+    {
+      "seed": 100092,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 43.66560068851638,
+      "region": "hard",
+      "steps": 159,
+      "num_forward": 8,
+      "final_xy_dist": 0.0030480109700615956,
+      "forward_ms_mean": 21.035551908425987,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.08785500320853636,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 144,
+        "gripper_cmd": 0.18514427542686462,
+        "closed": false,
+        "xy_to_target": 0.0030458278492683007
+      },
+      "final_cube_z_err": -0.00010775542021544335,
+      "final_gripper_state": 0.15521781146526337,
+      "final_contact": false
+    },
+    {
+      "seed": 100093,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 10.760262327624673,
+      "region": "easy",
+      "steps": 168,
+      "num_forward": 9,
+      "final_xy_dist": 0.003900886941897973,
+      "forward_ms_mean": 19.99970209888286,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10356314881083019,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 153,
+        "gripper_cmd": 0.24318012595176697,
+        "closed": false,
+        "xy_to_target": 0.0039019648225056013
+      },
+      "final_cube_z_err": -0.0001077554202142221,
+      "final_gripper_state": 0.15520481765270233,
+      "final_contact": false
+    },
+    {
+      "seed": 100094,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 33.50476651489926,
+      "region": "easy",
+      "steps": 182,
+      "num_forward": 10,
+      "final_xy_dist": 0.008597153678837061,
+      "forward_ms_mean": 20.31334799248725,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.1011637741637559,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 167,
+        "gripper_cmd": 0.1562074621518453,
+        "closed": false,
+        "xy_to_target": 0.008597521555816926
+      },
+      "final_cube_z_err": -0.00010775542021533233,
+      "final_gripper_state": 0.1549755334854126,
+      "final_contact": false
+    },
+    {
+      "seed": 100095,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 40.32375505337123,
+      "region": "hard",
+      "steps": 227,
+      "num_forward": 12,
+      "final_xy_dist": 0.008481089950189697,
+      "forward_ms_mean": 20.223418619328488,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.12154764158219246,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 212,
+        "gripper_cmd": 0.14282135168711343,
+        "closed": false,
+        "xy_to_target": 0.008480132598267898
+      },
+      "final_cube_z_err": -0.00010775542021533233,
+      "final_gripper_state": 0.15475183725357056,
+      "final_contact": false
+    },
+    {
+      "seed": 100096,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 10.78387558199263,
+      "region": "easy",
+      "steps": 195,
+      "num_forward": 10,
+      "final_xy_dist": 0.010917362089970462,
+      "forward_ms_mean": 19.800994242541492,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.10543815667298552,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 181,
+        "gripper_cmd": 0.18616838256518045,
+        "closed": false,
+        "xy_to_target": 0.010912488866601355
+      },
+      "final_cube_z_err": -0.00010775542021644255,
+      "final_gripper_state": 0.17729966342449188,
+      "final_contact": false
+    },
+    {
+      "seed": 100097,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 42.25281762687589,
+      "region": "hard",
+      "steps": 198,
+      "num_forward": 10,
+      "final_xy_dist": 0.014688978521572232,
+      "forward_ms_mean": 19.758139713667333,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.0974054830816068,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 183,
+        "gripper_cmd": 0.3115643858909607,
+        "closed": false,
+        "xy_to_target": 0.014689223870051516
+      },
+      "final_cube_z_err": -0.00010775542021555437,
+      "final_gripper_state": 0.156930074095726,
+      "final_contact": false
+    },
+    {
+      "seed": 100098,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 34.70781482456891,
+      "region": "easy",
+      "steps": 158,
+      "num_forward": 8,
+      "final_xy_dist": 0.012750122184897081,
+      "forward_ms_mean": 20.563849509926513,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09129234386359532,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 143,
+        "gripper_cmd": 0.30337196588516235,
+        "closed": false,
+        "xy_to_target": 0.012750248054320346
+      },
+      "final_cube_z_err": -0.00010775542021555437,
+      "final_gripper_state": 0.1538907140493393,
+      "final_contact": false
+    },
+    {
+      "seed": 100099,
+      "success": true,
+      "success_ref": true,
+      "grasp_yaw_offset_deg": 14.04781566951254,
+      "region": "easy",
+      "steps": 168,
+      "num_forward": 9,
+      "final_xy_dist": 0.002398702547830794,
+      "forward_ms_mean": 20.793087237204116,
+      "failure_type": null,
+      "lifted": true,
+      "max_lift": 0.09375482540405523,
+      "held_at_end": false,
+      "num_releases": 1,
+      "last_release": {
+        "step": 154,
+        "gripper_cmd": 0.0779017706712087,
+        "closed": false,
+        "xy_to_target": 0.0023989226867086734
+      },
+      "final_cube_z_err": -0.0001077554202122237,
+      "final_gripper_state": 0.17723773419857025,
+      "final_contact": false
+    }
+  ],
+  "config": {
+    "seed": 0,
+    "policy": {
+      "name": "spiking_act",
+      "backbone": {
+        "name": "spiking_resnet18_cal",
+        "T": 4,
+        "neuron": {
+          "name": "spiking_lif",
+          "tau": 2.0,
+          "threshold": 1.0,
+          "decay_input": false,
+          "detach_reset": true
+        },
+        "thresholds": {
+          "trunk.act1": 1.07448148727417,
+          "trunk.layer1.0.act1": 0.5869852900505066,
+          "trunk.layer1.0.act2": 1.6284841299057007,
+          "trunk.layer1.1.act1": 0.7479018568992615,
+          "trunk.layer1.1.act2": 2.158535957336426,
+          "trunk.layer2.0.act1": 1.0694912672042847,
+          "trunk.layer2.0.act2": 1.4872921705245972,
+          "trunk.layer2.1.act1": 1.0732272863388062,
+          "trunk.layer2.1.act2": 1.7461936473846436,
+          "trunk.layer3.0.act1": 1.2822102308273315,
+          "trunk.layer3.0.act2": 1.4076532125473022,
+          "trunk.layer3.1.act1": 1.0523642301559448,
+          "trunk.layer3.1.act2": 1.6288752555847168,
+          "trunk.layer4.0.act1": 1.0383307933807373,
+          "trunk.layer4.0.act2": 2.294679641723633,
+          "trunk.layer4.1.act1": 1.2686325311660767,
+          "trunk.layer4.1.act2": 14.756571769714355
+        }
+      },
+      "encoder": "transformer",
+      "decoder": "transformer",
+      "head": "linear",
+      "cvae_encoder": "transformer",
+      "hidden_dim": 256,
+      "nheads": 8,
+      "dim_feedforward": 1024,
+      "enc_layers": 4,
+      "dec_layers": 1,
+      "latent_dim": 32,
+      "chunk_size": 40,
+      "dropout": 0.1,
+      "activation": "relu",
+      "norm": "layernorm",
+      "backbone_norm": "affine_frozen_batchnorm2d",
+      "pretrained_backbone": false
+    },
+    "train": {
+      "log_every": 100,
+      "val_every": 1000,
+      "val_batches": 50,
+      "num_workers": 2,
+      "grad_clip": null,
+      "kl_weight": 10.0,
+      "lr": 1e-05,
+      "lr_backbone": 1e-05,
+      "weight_decay": 0.0001,
+      "batch_size": 8,
+      "num_steps": 30000,
+      "ckpt_every": 5000,
+      "micro_batch_size": 2,
+      "precision": "fp16",
+      "sampler": "epoch permutations indexed by update step",
+      "distill": {
+        "enabled": true,
+        "stages": [
+          "layer1",
+          "layer2",
+          "layer3",
+          "layer4"
+        ],
+        "calib_steps": 100,
+        "weight": 0.3876350019053051
+      }
+    },
+    "data": {
+      "episodes_dir": "data/episodes",
+      "stats": "data/dataset_stats.json",
+      "splits": "data/splits.json",
+      "num_episodes": 200
+    },
+    "calibration": {
+      "source": "train_split",
+      "calib_obs": "/media/dam2/cw_ws/spiking_act_1210_jay/runs/small/calib_obs_train.pt",
+      "calib_obs_sha256": "3c872d52474f0abea83574ddd49acc248e2485ffbfb583181eeeddf70cf16d26",
+      "selection": "numpy default_rng(0): episodes = choice(splits.train, 200, replace=False); frame = integers(num_steps) per episode",
+      "frames": [
+        {
+          "episode": 168,
+          "seed": 168,
+          "frame": 114,
+          "num_steps": 216
+        },
+        {
+          "episode": 192,
+          "seed": 192,
+          "frame": 116,
+          "num_steps": 197
+        },
+        {
+          "episode": 138,
+          "seed": 138,
+          "frame": 171,
+          "num_steps": 178
+        },
+        {
+          "episode": 6,
+          "seed": 6,
+          "frame": 55,
+          "num_steps": 175
+        },
+        {
+          "episode": 166,
+          "seed": 166,
+          "frame": 149,
+          "num_steps": 187
+        },
+        {
+          "episode": 170,
+          "seed": 170,
+          "frame": 35,
+          "num_steps": 191
+        },
+        {
+          "episode": 28,
+          "seed": 28,
+          "frame": 70,
+          "num_steps": 196
+        },
+        {
+          "episode": 116,
+          "seed": 116,
+          "frame": 120,
+          "num_steps": 179
+        },
+        {
+          "episode": 115,
+          "seed": 115,
+          "frame": 106,
+          "num_steps": 184
+        },
+        {
+          "episode": 51,
+          "seed": 51,
+          "frame": 38,
+          "num_steps": 195
+        },
+        {
+          "episode": 5,
+          "seed": 5,
+          "frame": 113,
+          "num_steps": 172
+        },
+        {
+          "episode": 195,
+          "seed": 195,
+          "frame": 109,
+          "num_steps": 189
+        },
+        {
+          "episode": 172,
+          "seed": 172,
+          "frame": 138,
+          "num_steps": 151
+        },
+        {
+          "episode": 93,
+          "seed": 93,
+          "frame": 108,
+          "num_steps": 180
+        },
+        {
+          "episode": 34,
+          "seed": 34,
+          "frame": 161,
+          "num_steps": 183
+        },
+        {
+          "episode": 72,
+          "seed": 72,
+          "frame": 209,
+          "num_steps": 218
+        },
+        {
+          "episode": 41,
+          "seed": 41,
+          "frame": 15,
+          "num_steps": 177
+        },
+        {
+          "episode": 169,
+          "seed": 169,
+          "frame": 12,
+          "num_steps": 170
+        },
+        {
+          "episode": 20,
+          "seed": 20,
+          "frame": 90,
+          "num_steps": 180
+        },
+        {
+          "episode": 107,
+          "seed": 107,
+          "frame": 93,
+          "num_steps": 187
+        },
+        {
+          "episode": 14,
+          "seed": 14,
+          "frame": 97,
+          "num_steps": 175
+        },
+        {
+          "episode": 46,
+          "seed": 46,
+          "frame": 168,
+          "num_steps": 226
+        },
+        {
+          "episode": 48,
+          "seed": 48,
+          "frame": 46,
+          "num_steps": 147
+        },
+        {
+          "episode": 186,
+          "seed": 186,
+          "frame": 30,
+          "num_steps": 170
+        },
+        {
+          "episode": 22,
+          "seed": 22,
+          "frame": 137,
+          "num_steps": 202
+        },
+        {
+          "episode": 91,
+          "seed": 91,
+          "frame": 71,
+          "num_steps": 184
+        },
+        {
+          "episode": 18,
+          "seed": 18,
+          "frame": 174,
+          "num_steps": 188
+        },
+        {
+          "episode": 196,
+          "seed": 196,
+          "frame": 11,
+          "num_steps": 188
+        },
+        {
+          "episode": 71,
+          "seed": 71,
+          "frame": 119,
+          "num_steps": 168
+        },
+        {
+          "episode": 144,
+          "seed": 144,
+          "frame": 141,
+          "num_steps": 195
+        },
+        {
+          "episode": 1,
+          "seed": 1,
+          "frame": 52,
+          "num_steps": 194
+        },
+        {
+          "episode": 193,
+          "seed": 193,
+          "frame": 16,
+          "num_steps": 190
+        },
+        {
+          "episode": 127,
+          "seed": 127,
+          "frame": 67,
+          "num_steps": 211
+        },
+        {
+          "episode": 79,
+          "seed": 79,
+          "frame": 72,
+          "num_steps": 183
+        },
+        {
+          "episode": 57,
+          "seed": 57,
+          "frame": 156,
+          "num_steps": 160
+        },
+        {
+          "episode": 132,
+          "seed": 132,
+          "frame": 144,
+          "num_steps": 165
+        },
+        {
+          "episode": 179,
+          "seed": 179,
+          "frame": 42,
+          "num_steps": 182
+        },
+        {
+          "episode": 56,
+          "seed": 56,
+          "frame": 96,
+          "num_steps": 204
+        },
+        {
+          "episode": 43,
+          "seed": 43,
+          "frame": 108,
+          "num_steps": 181
+        },
+        {
+          "episode": 120,
+          "seed": 120,
+          "frame": 183,
+          "num_steps": 201
+        },
+        {
+          "episode": 39,
+          "seed": 39,
+          "frame": 25,
+          "num_steps": 186
+        },
+        {
+          "episode": 110,
+          "seed": 110,
+          "frame": 131,
+          "num_steps": 172
+        },
+        {
+          "episode": 89,
+          "seed": 89,
+          "frame": 151,
+          "num_steps": 164
+        },
+        {
+          "episode": 187,
+          "seed": 187,
+          "frame": 180,
+          "num_steps": 197
+        },
+        {
+          "episode": 74,
+          "seed": 74,
+          "frame": 47,
+          "num_steps": 173
+        },
+        {
+          "episode": 130,
+          "seed": 130,
+          "frame": 25,
+          "num_steps": 204
+        },
+        {
+          "episode": 12,
+          "seed": 12,
+          "frame": 103,
+          "num_steps": 174
+        },
+        {
+          "episode": 149,
+          "seed": 149,
+          "frame": 15,
+          "num_steps": 209
+        },
+        {
+          "episode": 189,
+          "seed": 189,
+          "frame": 24,
+          "num_steps": 187
+        },
+        {
+          "episode": 140,
+          "seed": 140,
+          "frame": 11,
+          "num_steps": 167
+        },
+        {
+          "episode": 13,
+          "seed": 13,
+          "frame": 39,
+          "num_steps": 185
+        },
+        {
+          "episode": 113,
+          "seed": 113,
+          "frame": 167,
+          "num_steps": 193
+        },
+        {
+          "episode": 99,
+          "seed": 99,
+          "frame": 104,
+          "num_steps": 155
+        },
+        {
+          "episode": 176,
+          "seed": 176,
+          "frame": 116,
+          "num_steps": 184
+        },
+        {
+          "episode": 104,
+          "seed": 104,
+          "frame": 188,
+          "num_steps": 191
+        },
+        {
+          "episode": 63,
+          "seed": 63,
+          "frame": 94,
+          "num_steps": 190
+        },
+        {
+          "episode": 165,
+          "seed": 165,
+          "frame": 6,
+          "num_steps": 161
+        },
+        {
+          "episode": 19,
+          "seed": 19,
+          "frame": 32,
+          "num_steps": 197
+        },
+        {
+          "episode": 78,
+          "seed": 78,
+          "frame": 43,
+          "num_steps": 169
+        },
+        {
+          "episode": 146,
+          "seed": 146,
+          "frame": 121,
+          "num_steps": 181
+        },
+        {
+          "episode": 83,
+          "seed": 83,
+          "frame": 67,
+          "num_steps": 190
+        },
+        {
+          "episode": 69,
+          "seed": 69,
+          "frame": 58,
+          "num_steps": 183
+        },
+        {
+          "episode": 139,
+          "seed": 139,
+          "frame": 21,
+          "num_steps": 189
+        },
+        {
+          "episode": 112,
+          "seed": 112,
+          "frame": 120,
+          "num_steps": 170
+        },
+        {
+          "episode": 76,
+          "seed": 76,
+          "frame": 4,
+          "num_steps": 180
+        },
+        {
+          "episode": 141,
+          "seed": 141,
+          "frame": 79,
+          "num_steps": 172
+        },
+        {
+          "episode": 121,
+          "seed": 121,
+          "frame": 122,
+          "num_steps": 165
+        },
+        {
+          "episode": 152,
+          "seed": 152,
+          "frame": 97,
+          "num_steps": 192
+        },
+        {
+          "episode": 97,
+          "seed": 97,
+          "frame": 109,
+          "num_steps": 160
+        },
+        {
+          "episode": 157,
+          "seed": 157,
+          "frame": 139,
+          "num_steps": 177
+        },
+        {
+          "episode": 49,
+          "seed": 49,
+          "frame": 38,
+          "num_steps": 172
+        },
+        {
+          "episode": 124,
+          "seed": 124,
+          "frame": 18,
+          "num_steps": 201
+        },
+        {
+          "episode": 197,
+          "seed": 197,
+          "frame": 9,
+          "num_steps": 168
+        },
+        {
+          "episode": 36,
+          "seed": 36,
+          "frame": 102,
+          "num_steps": 177
+        },
+        {
+          "episode": 23,
+          "seed": 23,
+          "frame": 44,
+          "num_steps": 167
+        },
+        {
+          "episode": 143,
+          "seed": 143,
+          "frame": 34,
+          "num_steps": 177
+        },
+        {
+          "episode": 137,
+          "seed": 137,
+          "frame": 130,
+          "num_steps": 178
+        },
+        {
+          "episode": 29,
+          "seed": 29,
+          "frame": 136,
+          "num_steps": 169
+        },
+        {
+          "episode": 145,
+          "seed": 145,
+          "frame": 179,
+          "num_steps": 188
+        },
+        {
+          "episode": 105,
+          "seed": 105,
+          "frame": 88,
+          "num_steps": 181
+        },
+        {
+          "episode": 33,
+          "seed": 33,
+          "frame": 85,
+          "num_steps": 164
+        },
+        {
+          "episode": 70,
+          "seed": 70,
+          "frame": 180,
+          "num_steps": 183
+        },
+        {
+          "episode": 3,
+          "seed": 3,
+          "frame": 92,
+          "num_steps": 183
+        },
+        {
+          "episode": 94,
+          "seed": 94,
+          "frame": 29,
+          "num_steps": 163
+        },
+        {
+          "episode": 66,
+          "seed": 66,
+          "frame": 48,
+          "num_steps": 191
+        },
+        {
+          "episode": 102,
+          "seed": 102,
+          "frame": 179,
+          "num_steps": 186
+        },
+        {
+          "episode": 55,
+          "seed": 55,
+          "frame": 7,
+          "num_steps": 180
+        },
+        {
+          "episode": 61,
+          "seed": 61,
+          "frame": 135,
+          "num_steps": 169
+        },
+        {
+          "episode": 84,
+          "seed": 84,
+          "frame": 107,
+          "num_steps": 166
+        },
+        {
+          "episode": 92,
+          "seed": 92,
+          "frame": 93,
+          "num_steps": 194
+        },
+        {
+          "episode": 47,
+          "seed": 47,
+          "frame": 140,
+          "num_steps": 169
+        },
+        {
+          "episode": 60,
+          "seed": 60,
+          "frame": 167,
+          "num_steps": 206
+        },
+        {
+          "episode": 24,
+          "seed": 24,
+          "frame": 77,
+          "num_steps": 176
+        },
+        {
+          "episode": 181,
+          "seed": 181,
+          "frame": 121,
+          "num_steps": 201
+        },
+        {
+          "episode": 159,
+          "seed": 159,
+          "frame": 133,
+          "num_steps": 175
+        },
+        {
+          "episode": 180,
+          "seed": 180,
+          "frame": 125,
+          "num_steps": 192
+        },
+        {
+          "episode": 118,
+          "seed": 118,
+          "frame": 89,
+          "num_steps": 185
+        },
+        {
+          "episode": 0,
+          "seed": 0,
+          "frame": 164,
+          "num_steps": 180
+        },
+        {
+          "episode": 11,
+          "seed": 11,
+          "frame": 160,
+          "num_steps": 182
+        },
+        {
+          "episode": 190,
+          "seed": 190,
+          "frame": 12,
+          "num_steps": 192
+        },
+        {
+          "episode": 167,
+          "seed": 167,
+          "frame": 90,
+          "num_steps": 165
+        },
+        {
+          "episode": 42,
+          "seed": 42,
+          "frame": 151,
+          "num_steps": 181
+        },
+        {
+          "episode": 81,
+          "seed": 81,
+          "frame": 16,
+          "num_steps": 196
+        },
+        {
+          "episode": 151,
+          "seed": 151,
+          "frame": 57,
+          "num_steps": 151
+        },
+        {
+          "episode": 182,
+          "seed": 182,
+          "frame": 95,
+          "num_steps": 187
+        },
+        {
+          "episode": 133,
+          "seed": 133,
+          "frame": 61,
+          "num_steps": 189
+        },
+        {
+          "episode": 160,
+          "seed": 160,
+          "frame": 123,
+          "num_steps": 178
+        },
+        {
+          "episode": 98,
+          "seed": 98,
+          "frame": 197,
+          "num_steps": 199
+        },
+        {
+          "episode": 175,
+          "seed": 175,
+          "frame": 72,
+          "num_steps": 198
+        },
+        {
+          "episode": 119,
+          "seed": 119,
+          "frame": 138,
+          "num_steps": 177
+        },
+        {
+          "episode": 90,
+          "seed": 90,
+          "frame": 20,
+          "num_steps": 178
+        },
+        {
+          "episode": 16,
+          "seed": 16,
+          "frame": 93,
+          "num_steps": 193
+        },
+        {
+          "episode": 106,
+          "seed": 106,
+          "frame": 1,
+          "num_steps": 223
+        },
+        {
+          "episode": 96,
+          "seed": 96,
+          "frame": 70,
+          "num_steps": 166
+        },
+        {
+          "episode": 183,
+          "seed": 183,
+          "frame": 2,
+          "num_steps": 174
+        },
+        {
+          "episode": 68,
+          "seed": 68,
+          "frame": 159,
+          "num_steps": 182
+        },
+        {
+          "episode": 184,
+          "seed": 184,
+          "frame": 157,
+          "num_steps": 162
+        },
+        {
+          "episode": 65,
+          "seed": 65,
+          "frame": 15,
+          "num_steps": 184
+        },
+        {
+          "episode": 9,
+          "seed": 9,
+          "frame": 143,
+          "num_steps": 175
+        },
+        {
+          "episode": 199,
+          "seed": 199,
+          "frame": 129,
+          "num_steps": 183
+        },
+        {
+          "episode": 123,
+          "seed": 123,
+          "frame": 60,
+          "num_steps": 200
+        },
+        {
+          "episode": 161,
+          "seed": 161,
+          "frame": 134,
+          "num_steps": 170
+        },
+        {
+          "episode": 87,
+          "seed": 87,
+          "frame": 209,
+          "num_steps": 218
+        },
+        {
+          "episode": 77,
+          "seed": 77,
+          "frame": 141,
+          "num_steps": 177
+        },
+        {
+          "episode": 173,
+          "seed": 173,
+          "frame": 129,
+          "num_steps": 187
+        },
+        {
+          "episode": 134,
+          "seed": 134,
+          "frame": 52,
+          "num_steps": 163
+        },
+        {
+          "episode": 62,
+          "seed": 62,
+          "frame": 110,
+          "num_steps": 183
+        },
+        {
+          "episode": 52,
+          "seed": 52,
+          "frame": 117,
+          "num_steps": 148
+        },
+        {
+          "episode": 58,
+          "seed": 58,
+          "frame": 135,
+          "num_steps": 189
+        },
+        {
+          "episode": 37,
+          "seed": 37,
+          "frame": 42,
+          "num_steps": 189
+        },
+        {
+          "episode": 59,
+          "seed": 59,
+          "frame": 86,
+          "num_steps": 210
+        },
+        {
+          "episode": 73,
+          "seed": 73,
+          "frame": 72,
+          "num_steps": 199
+        },
+        {
+          "episode": 8,
+          "seed": 8,
+          "frame": 137,
+          "num_steps": 198
+        },
+        {
+          "episode": 108,
+          "seed": 108,
+          "frame": 77,
+          "num_steps": 186
+        },
+        {
+          "episode": 158,
+          "seed": 158,
+          "frame": 70,
+          "num_steps": 169
+        },
+        {
+          "episode": 75,
+          "seed": 75,
+          "frame": 105,
+          "num_steps": 195
+        },
+        {
+          "episode": 117,
+          "seed": 117,
+          "frame": 120,
+          "num_steps": 208
+        },
+        {
+          "episode": 194,
+          "seed": 194,
+          "frame": 20,
+          "num_steps": 183
+        },
+        {
+          "episode": 111,
+          "seed": 111,
+          "frame": 165,
+          "num_steps": 179
+        },
+        {
+          "episode": 153,
+          "seed": 153,
+          "frame": 68,
+          "num_steps": 169
+        },
+        {
+          "episode": 191,
+          "seed": 191,
+          "frame": 31,
+          "num_steps": 181
+        },
+        {
+          "episode": 142,
+          "seed": 142,
+          "frame": 0,
+          "num_steps": 179
+        },
+        {
+          "episode": 17,
+          "seed": 17,
+          "frame": 78,
+          "num_steps": 180
+        },
+        {
+          "episode": 178,
+          "seed": 178,
+          "frame": 148,
+          "num_steps": 200
+        },
+        {
+          "episode": 31,
+          "seed": 31,
+          "frame": 57,
+          "num_steps": 193
+        },
+        {
+          "episode": 129,
+          "seed": 129,
+          "frame": 153,
+          "num_steps": 180
+        },
+        {
+          "episode": 30,
+          "seed": 30,
+          "frame": 35,
+          "num_steps": 180
+        },
+        {
+          "episode": 156,
+          "seed": 156,
+          "frame": 28,
+          "num_steps": 207
+        },
+        {
+          "episode": 40,
+          "seed": 40,
+          "frame": 64,
+          "num_steps": 165
+        },
+        {
+          "episode": 38,
+          "seed": 38,
+          "frame": 135,
+          "num_steps": 192
+        },
+        {
+          "episode": 114,
+          "seed": 114,
+          "frame": 49,
+          "num_steps": 165
+        },
+        {
+          "episode": 85,
+          "seed": 85,
+          "frame": 137,
+          "num_steps": 167
+        },
+        {
+          "episode": 21,
+          "seed": 21,
+          "frame": 3,
+          "num_steps": 178
+        },
+        {
+          "episode": 148,
+          "seed": 148,
+          "frame": 174,
+          "num_steps": 178
+        },
+        {
+          "episode": 135,
+          "seed": 135,
+          "frame": 8,
+          "num_steps": 186
+        },
+        {
+          "episode": 67,
+          "seed": 67,
+          "frame": 165,
+          "num_steps": 196
+        },
+        {
+          "episode": 35,
+          "seed": 35,
+          "frame": 0,
+          "num_steps": 167
+        },
+        {
+          "episode": 54,
+          "seed": 54,
+          "frame": 84,
+          "num_steps": 199
+        },
+        {
+          "episode": 103,
+          "seed": 103,
+          "frame": 57,
+          "num_steps": 186
+        },
+        {
+          "episode": 163,
+          "seed": 163,
+          "frame": 188,
+          "num_steps": 192
+        },
+        {
+          "episode": 100,
+          "seed": 100,
+          "frame": 121,
+          "num_steps": 186
+        },
+        {
+          "episode": 136,
+          "seed": 136,
+          "frame": 207,
+          "num_steps": 213
+        },
+        {
+          "episode": 188,
+          "seed": 188,
+          "frame": 67,
+          "num_steps": 162
+        },
+        {
+          "episode": 10,
+          "seed": 10,
+          "frame": 90,
+          "num_steps": 179
+        },
+        {
+          "episode": 44,
+          "seed": 44,
+          "frame": 89,
+          "num_steps": 178
+        },
+        {
+          "episode": 154,
+          "seed": 154,
+          "frame": 139,
+          "num_steps": 185
+        },
+        {
+          "episode": 150,
+          "seed": 150,
+          "frame": 83,
+          "num_steps": 164
+        },
+        {
+          "episode": 86,
+          "seed": 86,
+          "frame": 185,
+          "num_steps": 203
+        },
+        {
+          "episode": 25,
+          "seed": 25,
+          "frame": 43,
+          "num_steps": 228
+        },
+        {
+          "episode": 128,
+          "seed": 128,
+          "frame": 69,
+          "num_steps": 146
+        },
+        {
+          "episode": 15,
+          "seed": 15,
+          "frame": 39,
+          "num_steps": 160
+        },
+        {
+          "episode": 2,
+          "seed": 2,
+          "frame": 155,
+          "num_steps": 180
+        },
+        {
+          "episode": 53,
+          "seed": 53,
+          "frame": 29,
+          "num_steps": 216
+        },
+        {
+          "episode": 125,
+          "seed": 125,
+          "frame": 110,
+          "num_steps": 158
+        },
+        {
+          "episode": 162,
+          "seed": 162,
+          "frame": 164,
+          "num_steps": 180
+        },
+        {
+          "episode": 4,
+          "seed": 4,
+          "frame": 51,
+          "num_steps": 174
+        },
+        {
+          "episode": 88,
+          "seed": 88,
+          "frame": 43,
+          "num_steps": 157
+        },
+        {
+          "episode": 109,
+          "seed": 109,
+          "frame": 136,
+          "num_steps": 178
+        },
+        {
+          "episode": 32,
+          "seed": 32,
+          "frame": 95,
+          "num_steps": 161
+        },
+        {
+          "episode": 131,
+          "seed": 131,
+          "frame": 85,
+          "num_steps": 150
+        },
+        {
+          "episode": 147,
+          "seed": 147,
+          "frame": 170,
+          "num_steps": 193
+        },
+        {
+          "episode": 7,
+          "seed": 7,
+          "frame": 15,
+          "num_steps": 169
+        },
+        {
+          "episode": 126,
+          "seed": 126,
+          "frame": 46,
+          "num_steps": 170
+        },
+        {
+          "episode": 171,
+          "seed": 171,
+          "frame": 61,
+          "num_steps": 156
+        },
+        {
+          "episode": 27,
+          "seed": 27,
+          "frame": 190,
+          "num_steps": 208
+        },
+        {
+          "episode": 82,
+          "seed": 82,
+          "frame": 13,
+          "num_steps": 187
+        },
+        {
+          "episode": 122,
+          "seed": 122,
+          "frame": 88,
+          "num_steps": 195
+        },
+        {
+          "episode": 101,
+          "seed": 101,
+          "frame": 83,
+          "num_steps": 176
+        },
+        {
+          "episode": 80,
+          "seed": 80,
+          "frame": 2,
+          "num_steps": 193
+        },
+        {
+          "episode": 50,
+          "seed": 50,
+          "frame": 73,
+          "num_steps": 172
+        },
+        {
+          "episode": 185,
+          "seed": 185,
+          "frame": 100,
+          "num_steps": 155
+        },
+        {
+          "episode": 177,
+          "seed": 177,
+          "frame": 71,
+          "num_steps": 168
+        },
+        {
+          "episode": 26,
+          "seed": 26,
+          "frame": 52,
+          "num_steps": 172
+        },
+        {
+          "episode": 155,
+          "seed": 155,
+          "frame": 103,
+          "num_steps": 177
+        },
+        {
+          "episode": 174,
+          "seed": 174,
+          "frame": 174,
+          "num_steps": 178
+        },
+        {
+          "episode": 198,
+          "seed": 198,
+          "frame": 24,
+          "num_steps": 200
+        },
+        {
+          "episode": 64,
+          "seed": 64,
+          "frame": 52,
+          "num_steps": 185
+        },
+        {
+          "episode": 95,
+          "seed": 95,
+          "frame": 171,
+          "num_steps": 184
+        },
+        {
+          "episode": 45,
+          "seed": 45,
+          "frame": 52,
+          "num_steps": 177
+        },
+        {
+          "episode": 164,
+          "seed": 164,
+          "frame": 125,
+          "num_steps": 183
+        }
+      ],
+      "check": {
+        "source": "train_split",
+        "frames": 200,
+        "episodes": 200,
+        "max_seed": 199
+      },
+      "ann": "/media/dam2/cw_ws/spiking_act/runs/act_small_n200_s0/step_080000.pt",
+      "ann_sha256": "dca77c2fc170b7e2b187fb590d17621e97e03616152ede0e2d0ede689d51fdd4",
+      "ann_step": 80000,
+      "method": "theta = p99 of positive ReLU outputs per LIF site; <=200000 values per batch (seed 0)",
+      "thresholds": {
+        "trunk.act1": 1.07448148727417,
+        "trunk.layer1.0.act1": 0.5869852900505066,
+        "trunk.layer1.0.act2": 1.6284841299057007,
+        "trunk.layer1.1.act1": 0.7479018568992615,
+        "trunk.layer1.1.act2": 2.158535957336426,
+        "trunk.layer2.0.act1": 1.0694912672042847,
+        "trunk.layer2.0.act2": 1.4872921705245972,
+        "trunk.layer2.1.act1": 1.0732272863388062,
+        "trunk.layer2.1.act2": 1.7461936473846436,
+        "trunk.layer3.0.act1": 1.2822102308273315,
+        "trunk.layer3.0.act2": 1.4076532125473022,
+        "trunk.layer3.1.act1": 1.0523642301559448,
+        "trunk.layer3.1.act2": 1.6288752555847168,
+        "trunk.layer4.0.act1": 1.0383307933807373,
+        "trunk.layer4.0.act2": 2.294679641723633,
+        "trunk.layer4.1.act1": 1.2686325311660767,
+        "trunk.layer4.1.act2": 14.756571769714355
+      }
+    },
+    "note": "c0: clean calibration (train split), BN affine trainable, distill layer1-4, train seed 0",
+    "meta": {
+      "interface_version": "0.1",
+      "git_commit": "8743607",
+      "config_file": "runs/small/configs/c0.yaml",
+      "trainer": "policy.spiking_act.train_small",
+      "device": "cuda:0",
+      "gpu_mem_cap_gb": 3.2,
+      "lif_cuda_implementation": "torch",
+      "torch_version": "2.15.0+cu132",
+      "spikingjelly_version": "2.1.0",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "init_ann": {
+        "path": "/media/dam2/cw_ws/spiking_act/runs/act_small_n200_s0/step_080000.pt",
+        "step": 80000
+      },
+      "data_guard": {
+        "calibration": {
+          "source": "train_split",
+          "frames": 200,
+          "ann": "dca77c2fc170b7e2b187fb590d17621e97e03616152ede0e2d0ede689d51fdd4"
+        },
+        "datasets": {
+          "train": {
+            "episodes": 200,
+            "max_seed": 199
+          },
+          "val": {
+            "episodes": 20,
+            "max_seed": 219
+          }
+        }
+      }
+    }
+  }
+}

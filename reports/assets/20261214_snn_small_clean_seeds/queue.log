@@ -1,0 +1,261 @@
+[2026-12-14 06:07:29] GPU free 21121 MiB (used 11486/32607)
+[2026-12-14 06:07:29] dev a1/step_080000: start (attempt 0)
+[2026-12-14 06:08:01] dev a1/step_080000: done | 성공률 99.0% (3 cm), 91.0% (1.5 cm), 에피소드당 forward 9.7회, 실패 {'grasp': 0, 'drop': 1, 'place': 0, 'timeout': 0} -> runs/small/a1/eval_step_080000_dev/results.json
+[2026-12-14 06:08:01] GPU free 21108 MiB (used 11499/32607)
+[2026-12-14 06:08:01] dev a2/step_000000: start (attempt 0)
+[2026-12-14 06:09:06] dev a2/step_000000: done | 성공률 0.0% (3 cm), 0.0% (1.5 cm), 에피소드당 forward 15.0회, 실패 {'grasp': 100, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/a2/eval_step_000000_dev/results.json
+[2026-12-14 06:09:06] GPU free 12487 MiB (used 20120/32607)
+[2026-12-14 06:09:06] dev a3/step_000000: start (attempt 0)
+[2026-12-14 06:10:13] dev a3/step_000000: done | 성공률 0.0% (3 cm), 0.0% (1.5 cm), 에피소드당 forward 15.0회, 실패 {'grasp': 100, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/a3/eval_step_000000_dev/results.json
+[2026-12-14 06:10:13] GPU free 12573 MiB (used 20034/32607)
+[2026-12-14 06:10:13] energy a1: start (attempt 0)
+[2026-12-14 06:10:16] energy a1: done | 28.8976 mJ/forward, 200 observations -> runs/small/energy/a1.json
+[2026-12-14 06:10:16] GPU free 12573 MiB (used 20034/32607)
+[2026-12-14 06:10:16] energy a2: start (attempt 0)
+[2026-12-14 06:10:25] energy a2: done | 5.5073 mJ/forward, 200 observations -> runs/small/energy/a2.json
+[2026-12-14 06:10:25] GPU free 12603 MiB (used 20004/32607)
+[2026-12-14 06:10:25] energy a3: start (attempt 0)
+[2026-12-14 06:10:33] energy a3: done | 5.6107 mJ/forward, 200 observations -> runs/small/energy/a3.json
+[2026-12-14 06:10:33] GPU free 12554 MiB (used 20053/32607)
+[2026-12-14 06:10:33] diag backbone A: start (attempt 0)
+[2026-12-14 06:10:39] diag backbone A: done | a3 {'stem': (0.772, 0.937), 'layer1': (0.555, 0.556), 'layer2': (0.229, 0.323), 'layer3': (0.088, 0.083), 'layer4': (0.0, nan), 'tokens': (0.007, 0.0)}
+[2026-12-14 06:10:39] A_DONE
+[2026-12-14 06:10:54] GPU free 12551 MiB (used 20056/32607)
+[2026-12-14 06:10:54] val A: start (attempt 0)
+[2026-12-14 06:11:16] val A: done | runs/small/a3/step_000000.pt {'loss': 0.63662, 'l1': 0.63631, 'kl': 3e-05, 'l1_infer': 0.63631, 'l1_infer_rad': 0.16255}
+[2026-12-14 06:11:29] GPU free 12551 MiB (used 20056/32607)
+[2026-12-14 06:11:29] smoke b2: start (attempt 0)
+[2026-12-14 06:11:30] smoke b2: 실패 (메모리 외 오류)
+    device = _get_device_index(device)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/dam2/cw_ws/spiking_act_1210_jay/.venv/lib/python3.11/site-packages/torch/cuda/_utils.py", line 660, in _get_device_index
+    return _torch_get_device_index(device, optional, allow_cpu)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/dam2/cw_ws/spiking_act_1210_jay/.venv/lib/python3.11/site-packages/torch/_utils.py", line 920, in _get_device_index
+    raise ValueError(
+ValueError: Expected a torch.device with a specified index or an integer, but got:cuda
+[2026-12-14 06:11:35] GPU free 13755 MiB (used 18852/32607)
+[2026-12-14 06:11:35] smoke b2: start (attempt 0)
+[2026-12-14 06:11:52] smoke b2: done | Saved runs/small/smoke_b2/last.pt (step 20)
+[2026-12-14 06:12:00] GPU free 12854 MiB (used 19753/32607)
+[2026-12-14 06:12:00] train b1: start (attempt 0)
+[2026-12-14 08:05:29] train b1: done | Saved runs/small/b1/last.pt (step 30000)
+[2026-12-14 08:05:30] GPU free 29332 MiB (used 3275/32607)
+[2026-12-14 08:05:30] dev b1/step_005000: start (attempt 0)
+[2026-12-14 08:06:28] dev b1/step_005000: done | 성공률 0.0% (3 cm), 0.0% (1.5 cm), 에피소드당 forward 15.0회, 실패 {'grasp': 96, 'drop': 0, 'place': 0, 'timeout': 4} -> runs/small/b1/eval_step_005000_dev/results.json
+[2026-12-14 08:06:28] GPU free 29332 MiB (used 3275/32607)
+[2026-12-14 08:06:28] dev b1/step_010000: start (attempt 0)
+[2026-12-14 08:07:26] dev b1/step_010000: done | 성공률 2.0% (3 cm), 1.0% (1.5 cm), 에피소드당 forward 14.9회, 실패 {'grasp': 87, 'drop': 0, 'place': 3, 'timeout': 8} -> runs/small/b1/eval_step_010000_dev/results.json
+[2026-12-14 08:07:26] GPU free 29333 MiB (used 3274/32607)
+[2026-12-14 08:07:26] dev b1/step_015000: start (attempt 0)
+[2026-12-14 08:08:20] dev b1/step_015000: done | 성공률 8.0% (3 cm), 3.0% (1.5 cm), 에피소드당 forward 14.5회, 실패 {'grasp': 91, 'drop': 0, 'place': 1, 'timeout': 0} -> runs/small/b1/eval_step_015000_dev/results.json
+[2026-12-14 08:08:20] GPU free 29329 MiB (used 3278/32607)
+[2026-12-14 08:08:20] dev b1/step_020000: start (attempt 0)
+[2026-12-14 08:09:10] dev b1/step_020000: done | 성공률 31.0% (3 cm), 17.0% (1.5 cm), 에피소드당 forward 13.3회, 실패 {'grasp': 68, 'drop': 0, 'place': 1, 'timeout': 0} -> runs/small/b1/eval_step_020000_dev/results.json
+[2026-12-14 08:09:10] GPU free 29331 MiB (used 3276/32607)
+[2026-12-14 08:09:10] dev b1/step_025000: start (attempt 0)
+[2026-12-14 08:09:59] dev b1/step_025000: done | 성공률 39.0% (3 cm), 31.0% (1.5 cm), 에피소드당 forward 12.9회, 실패 {'grasp': 61, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/b1/eval_step_025000_dev/results.json
+[2026-12-14 08:09:59] GPU free 29337 MiB (used 3270/32607)
+[2026-12-14 08:09:59] dev b1/step_030000: start (attempt 0)
+[2026-12-14 08:10:43] dev b1/step_030000: done | 성공률 56.0% (3 cm), 43.0% (1.5 cm), 에피소드당 forward 11.7회, 실패 {'grasp': 43, 'drop': 0, 'place': 1, 'timeout': 0} -> runs/small/b1/eval_step_030000_dev/results.json
+[2026-12-14 08:10:45] b1 selected: 선택: step_030000.pt -> runs/small/b1/selected.pt, 그림 runs/small/b1/ckpt_selection.png
+[2026-12-14 08:10:45] GPU free 29336 MiB (used 3271/32607)
+[2026-12-14 08:10:45] b1 official: start (attempt 0)
+[2026-12-14 08:11:47] b1 official: done | 성공률 46.0% (3 cm), 31.0% (1.5 cm), 에피소드당 forward 12.3회, 실패 {'grasp': 52, 'drop': 2, 'place': 0, 'timeout': 0} -> runs/small/b1/eval_official/results.json
+[2026-12-14 08:11:47] GPU free 29336 MiB (used 3271/32607)
+[2026-12-14 08:11:47] b1 official repeat: start (attempt 0)
+[2026-12-14 08:12:34] b1 official repeat: done | 성공률 46.0% (3 cm), 34.0% (1.5 cm), 에피소드당 forward 12.3회, 실패 {'grasp': 54, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/b1/eval_official_repeat/results.json
+[2026-12-14 08:12:34] GPU free 29333 MiB (used 3274/32607)
+[2026-12-14 08:12:34] energy b1: start (attempt 0)
+[2026-12-14 08:12:41] energy b1: done | 6.0847 mJ/forward, 200 observations -> runs/small/energy/b1.json
+[2026-12-14 08:12:41] GPU free 29333 MiB (used 3274/32607)
+[2026-12-14 08:12:41] diag backbone b1: start (attempt 0)
+[2026-12-14 08:12:43] diag backbone b1: 실패 (메모리 외 오류)
+    main()
+  File "tools/snn_v12/diag_backbone.py", line 123, in main
+    drift = weight_drift(bb.trunk, init)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/snn_v12/diag_backbone.py", line 84, in weight_drift
+    d, r = float((p.detach().float().cpu() - q.detach()).norm() ** 2), float(q.norm() ** 2)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+RuntimeError: The size of tensor a (64) must match the size of tensor b (128) at non-singleton dimension 1
+[2026-12-14 08:12:43] b1 실패: diag
+[2026-12-14 08:13:02] train b1: cached
+[2026-12-14 08:13:02] dev b1/step_005000: cached
+[2026-12-14 08:13:02] dev b1/step_010000: cached
+[2026-12-14 08:13:02] dev b1/step_015000: cached
+[2026-12-14 08:13:02] dev b1/step_020000: cached
+[2026-12-14 08:13:02] dev b1/step_025000: cached
+[2026-12-14 08:13:02] dev b1/step_030000: cached
+[2026-12-14 08:13:03] b1 selected: 선택: step_030000.pt -> runs/small/b1/selected.pt, 그림 runs/small/b1/ckpt_selection.png
+[2026-12-14 08:13:03] b1 official: cached
+[2026-12-14 08:13:03] b1 official repeat: cached
+[2026-12-14 08:13:03] energy b1: cached
+[2026-12-14 08:13:03] GPU free 29316 MiB (used 3291/32607)
+[2026-12-14 08:13:03] diag backbone b1: start (attempt 0)
+[2026-12-14 08:13:07] diag backbone b1: done | b1 {'stem': (0.744, 0.924), 'layer1': (0.547, 0.454), 'layer2': (0.28, 0.198), 'layer3': (0.163, 0.151), 'layer4': (0.177, 0.147), 'tokens': (0.065, 0.124)}
+[2026-12-14 08:13:07] b1_DONE
+[2026-12-14 08:13:07] GPU free 29317 MiB (used 3290/32607)
+[2026-12-14 08:13:07] train b2: start (attempt 0)
+[2026-12-14 09:48:59] train b2: done | Saved runs/small/b2/last.pt (step 30000)
+[2026-12-14 09:48:59] GPU free 29594 MiB (used 3013/32607)
+[2026-12-14 09:48:59] dev b2/step_005000: start (attempt 0)
+[2026-12-14 09:49:55] dev b2/step_005000: done | 성공률 3.0% (3 cm), 1.0% (1.5 cm), 에피소드당 forward 14.9회, 실패 {'grasp': 66, 'drop': 0, 'place': 1, 'timeout': 30} -> runs/small/b2/eval_step_005000_dev/results.json
+[2026-12-14 09:49:55] GPU free 29596 MiB (used 3011/32607)
+[2026-12-14 09:49:55] dev b2/step_010000: start (attempt 0)
+[2026-12-14 09:50:41] dev b2/step_010000: done | 성공률 62.0% (3 cm), 23.0% (1.5 cm), 에피소드당 forward 12.0회, 실패 {'grasp': 22, 'drop': 2, 'place': 9, 'timeout': 5} -> runs/small/b2/eval_step_010000_dev/results.json
+[2026-12-14 09:50:41] GPU free 29596 MiB (used 3011/32607)
+[2026-12-14 09:50:41] dev b2/step_015000: start (attempt 0)
+[2026-12-14 09:51:20] dev b2/step_015000: done | 성공률 83.0% (3 cm), 46.0% (1.5 cm), 에피소드당 forward 10.4회, 실패 {'grasp': 15, 'drop': 1, 'place': 1, 'timeout': 0} -> runs/small/b2/eval_step_015000_dev/results.json
+[2026-12-14 09:51:20] GPU free 29588 MiB (used 3019/32607)
+[2026-12-14 09:51:20] dev b2/step_020000: start (attempt 0)
+[2026-12-14 09:51:58] dev b2/step_020000: done | 성공률 96.0% (3 cm), 79.0% (1.5 cm), 에피소드당 forward 10.0회, 실패 {'grasp': 3, 'drop': 0, 'place': 0, 'timeout': 1} -> runs/small/b2/eval_step_020000_dev/results.json
+[2026-12-14 09:51:58] GPU free 29583 MiB (used 3024/32607)
+[2026-12-14 09:51:58] dev b2/step_025000: start (attempt 0)
+[2026-12-14 09:52:35] dev b2/step_025000: done | 성공률 98.0% (3 cm), 77.0% (1.5 cm), 에피소드당 forward 10.0회, 실패 {'grasp': 2, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/b2/eval_step_025000_dev/results.json
+[2026-12-14 09:52:35] GPU free 29585 MiB (used 3022/32607)
+[2026-12-14 09:52:35] dev b2/step_030000: start (attempt 0)
+[2026-12-14 09:53:13] dev b2/step_030000: done | 성공률 96.0% (3 cm), 82.0% (1.5 cm), 에피소드당 forward 9.8회, 실패 {'grasp': 2, 'drop': 0, 'place': 1, 'timeout': 1} -> runs/small/b2/eval_step_030000_dev/results.json
+[2026-12-14 09:53:14] b2 selected: 선택: step_030000.pt -> runs/small/b2/selected.pt, 그림 runs/small/b2/ckpt_selection.png
+[2026-12-14 09:53:14] GPU free 29585 MiB (used 3022/32607)
+[2026-12-14 09:53:14] b2 official: start (attempt 0)
+[2026-12-14 09:54:05] b2 official: done | 성공률 93.0% (3 cm), 86.0% (1.5 cm), 에피소드당 forward 10.1회, 실패 {'grasp': 5, 'drop': 0, 'place': 1, 'timeout': 1} -> runs/small/b2/eval_official/results.json
+[2026-12-14 09:54:05] GPU free 29585 MiB (used 3022/32607)
+[2026-12-14 09:54:05] b2 official repeat: start (attempt 0)
+[2026-12-14 09:54:43] b2 official repeat: done | 성공률 94.0% (3 cm), 85.0% (1.5 cm), 에피소드당 forward 10.1회, 실패 {'grasp': 5, 'drop': 0, 'place': 0, 'timeout': 1} -> runs/small/b2/eval_official_repeat/results.json
+[2026-12-14 09:54:43] GPU free 29583 MiB (used 3024/32607)
+[2026-12-14 09:54:43] energy b2: start (attempt 0)
+[2026-12-14 09:54:50] energy b2: done | 6.7017 mJ/forward, 200 observations -> runs/small/energy/b2.json
+[2026-12-14 09:54:50] GPU free 29588 MiB (used 3019/32607)
+[2026-12-14 09:54:50] diag backbone b2: start (attempt 0)
+[2026-12-14 09:54:53] diag backbone b2: done | b2 {'stem': (0.742, 0.886), 'layer1': (0.89, 0.765), 'layer2': (0.772, 0.778), 'layer3': (0.641, 0.664), 'layer4': (0.846, 0.932), 'tokens': (0.815, 0.897)}
+[2026-12-14 09:54:53] b2_DONE
+[2026-12-14 10:32:35] GPU free 9457 MiB (used 23150/32607)
+[2026-12-14 10:32:35] smoke c0: start (attempt 0)
+[2026-12-14 10:32:59] smoke c0: done | Saved runs/small/smoke_c0/last.pt (step 10)
+[2026-12-14 10:33:08] GPU free 9447 MiB (used 23160/32607)
+[2026-12-14 10:33:08] train c0: start (attempt 0)
+[2026-12-14 13:04:27] train c0: done | Saved runs/small/c0/last.pt (step 30000)
+[2026-12-14 13:04:27] GPU free 20310 MiB (used 12297/32607)
+[2026-12-14 13:04:27] dev c0/step_005000: start (attempt 0)
+[2026-12-14 13:07:08] dev c0/step_005000: done | 성공률 1.0% (3 cm), 0.0% (1.5 cm), 에피소드당 forward 15.0회, 실패 {'grasp': 60, 'drop': 3, 'place': 4, 'timeout': 32} -> runs/small/c0/eval_step_005000_dev/results.json
+[2026-12-14 13:07:08] GPU free 20312 MiB (used 12295/32607)
+[2026-12-14 13:07:08] dev c0/step_010000: start (attempt 0)
+[2026-12-14 13:09:18] dev c0/step_010000: done | 성공률 52.0% (3 cm), 19.0% (1.5 cm), 에피소드당 forward 12.6회, 실패 {'grasp': 35, 'drop': 0, 'place': 13, 'timeout': 0} -> runs/small/c0/eval_step_010000_dev/results.json
+[2026-12-14 13:09:18] GPU free 20310 MiB (used 12297/32607)
+[2026-12-14 13:09:18] dev c0/step_015000: start (attempt 0)
+[2026-12-14 13:11:19] dev c0/step_015000: done | 성공률 61.0% (3 cm), 37.0% (1.5 cm), 에피소드당 forward 11.4회, 실패 {'grasp': 30, 'drop': 1, 'place': 8, 'timeout': 0} -> runs/small/c0/eval_step_015000_dev/results.json
+[2026-12-14 13:11:19] GPU free 20314 MiB (used 12293/32607)
+[2026-12-14 13:11:19] dev c0/step_020000: start (attempt 0)
+[2026-12-14 13:13:06] dev c0/step_020000: done | 성공률 92.0% (3 cm), 71.0% (1.5 cm), 에피소드당 forward 10.4회, 실패 {'grasp': 7, 'drop': 0, 'place': 1, 'timeout': 0} -> runs/small/c0/eval_step_020000_dev/results.json
+[2026-12-14 13:13:06] GPU free 20309 MiB (used 12298/32607)
+[2026-12-14 13:13:06] dev c0/step_025000: start (attempt 0)
+[2026-12-14 13:14:48] dev c0/step_025000: done | 성공률 96.0% (3 cm), 78.0% (1.5 cm), 에피소드당 forward 10.0회, 실패 {'grasp': 4, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/c0/eval_step_025000_dev/results.json
+[2026-12-14 13:14:48] GPU free 20319 MiB (used 12288/32607)
+[2026-12-14 13:14:48] dev c0/step_030000: start (attempt 0)
+[2026-12-14 13:16:26] dev c0/step_030000: done | 성공률 98.0% (3 cm), 85.0% (1.5 cm), 에피소드당 forward 9.6회, 실패 {'grasp': 2, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/c0/eval_step_030000_dev/results.json
+[2026-12-14 13:16:27] c0 selected: 선택: step_030000.pt -> runs/small/c0/selected.pt, 그림 runs/small/c0/ckpt_selection.png
+[2026-12-14 13:16:27] GPU free 20314 MiB (used 12293/32607)
+[2026-12-14 13:16:27] c0 official: start (attempt 0)
+[2026-12-14 13:18:18] c0 official: done | 성공률 99.0% (3 cm), 89.0% (1.5 cm), 에피소드당 forward 9.5회, 실패 {'grasp': 1, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/c0/eval_official/results.json
+[2026-12-14 13:18:18] GPU free 20287 MiB (used 12320/32607)
+[2026-12-14 13:18:18] c0 official repeat: start (attempt 0)
+[2026-12-14 13:19:55] c0 official repeat: done | 성공률 99.0% (3 cm), 90.0% (1.5 cm), 에피소드당 forward 9.5회, 실패 {'grasp': 1, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/c0/eval_official_repeat/results.json
+[2026-12-14 13:19:55] GPU free 20273 MiB (used 12334/32607)
+[2026-12-14 13:19:55] energy c0: start (attempt 0)
+[2026-12-14 13:21:44] energy c0: done | 6.7001 mJ/forward, 200 observations -> runs/small/energy/c0.json
+[2026-12-14 13:21:44] GPU free 20218 MiB (used 12389/32607)
+[2026-12-14 13:21:44] diag backbone c0: start (attempt 0)
+[2026-12-14 13:21:51] diag backbone c0: done | c0 {'stem': (0.748, 0.893), 'layer1': (0.887, 0.761), 'layer2': (0.766, 0.77), 'layer3': (0.605, 0.643), 'layer4': (0.835, 0.927), 'tokens': (0.795, 0.883)}
+[2026-12-14 13:21:51] c0_DONE
+[2026-12-14 13:21:51] GPU free 20220 MiB (used 12387/32607)
+[2026-12-14 13:21:51] train c1: start (attempt 0)
+[2026-12-14 16:39:57] GPU free 8962 MiB (used 23645/32607)
+[2026-12-14 16:39:57] resume test full: start (attempt 0)
+[2026-12-14 16:40:28] resume test full: done | Saved runs/small/resume_test/full/last.pt (step 20)
+[2026-12-14 16:40:28] GPU free 8977 MiB (used 23630/32607)
+[2026-12-14 16:40:28] resume test resumed: start (attempt 0)
+[2026-12-14 16:40:37] resume test resumed: done | Saved runs/small/resume_test/res/last.pt (step 20)
+[2026-12-14 16:41:23] train c0: cached
+[2026-12-14 16:41:23] dev c0/step_005000: cached
+[2026-12-14 16:41:23] dev c0/step_010000: cached
+[2026-12-14 16:41:23] dev c0/step_015000: cached
+[2026-12-14 16:41:23] dev c0/step_020000: cached
+[2026-12-14 16:41:23] dev c0/step_025000: cached
+[2026-12-14 16:41:23] dev c0/step_030000: cached
+[2026-12-14 16:41:25] c0 selected: 선택: step_030000.pt -> runs/small/c0/selected.pt, 그림 runs/small/c0/ckpt_selection.png
+[2026-12-14 16:41:25] c0 official: cached
+[2026-12-14 16:41:25] c0 official repeat: cached
+[2026-12-14 16:41:25] energy c0: cached
+[2026-12-14 16:41:25] diag backbone c0: cached
+[2026-12-14 16:41:25] c0_DONE
+[2026-12-14 16:41:25] GPU free 8971 MiB (used 23636/32607)
+[2026-12-14 16:41:25] train c1: start (attempt 0)
+[2026-12-14 17:25:36] train c1: done | Saved runs/small/c1/last.pt (step 30000)
+[2026-12-14 17:25:36] GPU free 6475 MiB (used 26132/32607)
+[2026-12-14 17:25:36] dev c1/step_005000: start (attempt 0)
+[2026-12-14 17:27:04] dev c1/step_005000: done | 성공률 0.0% (3 cm), 0.0% (1.5 cm), 에피소드당 forward 15.0회, 실패 {'grasp': 89, 'drop': 1, 'place': 3, 'timeout': 7} -> runs/small/c1/eval_step_005000_dev/results.json
+[2026-12-14 17:27:04] GPU free 6475 MiB (used 26132/32607)
+[2026-12-14 17:27:04] dev c1/step_010000: start (attempt 0)
+[2026-12-14 17:28:26] dev c1/step_010000: done | 성공률 32.0% (3 cm), 11.0% (1.5 cm), 에피소드당 forward 13.7회, 실패 {'grasp': 52, 'drop': 2, 'place': 11, 'timeout': 3} -> runs/small/c1/eval_step_010000_dev/results.json
+[2026-12-14 17:28:26] GPU free 6475 MiB (used 26132/32607)
+[2026-12-14 17:28:26] dev c1/step_015000: start (attempt 0)
+[2026-12-14 17:29:32] dev c1/step_015000: done | 성공률 77.0% (3 cm), 49.0% (1.5 cm), 에피소드당 forward 11.2회, 실패 {'grasp': 20, 'drop': 0, 'place': 2, 'timeout': 1} -> runs/small/c1/eval_step_015000_dev/results.json
+[2026-12-14 17:29:32] GPU free 6475 MiB (used 26132/32607)
+[2026-12-14 17:29:32] dev c1/step_020000: start (attempt 0)
+[2026-12-14 17:30:32] dev c1/step_020000: done | 성공률 85.0% (3 cm), 66.0% (1.5 cm), 에피소드당 forward 10.5회, 실패 {'grasp': 8, 'drop': 3, 'place': 1, 'timeout': 3} -> runs/small/c1/eval_step_020000_dev/results.json
+[2026-12-14 17:30:32] GPU free 6457 MiB (used 26150/32607)
+[2026-12-14 17:30:32] dev c1/step_025000: start (attempt 0)
+[2026-12-14 17:31:30] dev c1/step_025000: done | 성공률 93.0% (3 cm), 81.0% (1.5 cm), 에피소드당 forward 10.0회, 실패 {'grasp': 7, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/c1/eval_step_025000_dev/results.json
+[2026-12-14 17:31:30] GPU free 6485 MiB (used 26122/32607)
+[2026-12-14 17:31:30] dev c1/step_030000: start (attempt 0)
+[2026-12-14 17:32:27] dev c1/step_030000: done | 성공률 95.0% (3 cm), 66.0% (1.5 cm), 에피소드당 forward 9.7회, 실패 {'grasp': 5, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/c1/eval_step_030000_dev/results.json
+[2026-12-14 17:32:28] c1 selected: 선택: step_025000.pt -> runs/small/c1/selected.pt, 그림 runs/small/c1/ckpt_selection.png
+[2026-12-14 17:32:28] GPU free 6494 MiB (used 26113/32607)
+[2026-12-14 17:32:28] c1 official: start (attempt 0)
+[2026-12-14 17:33:45] c1 official: done | 성공률 91.0% (3 cm), 83.0% (1.5 cm), 에피소드당 forward 10.3회, 실패 {'grasp': 8, 'drop': 1, 'place': 0, 'timeout': 0} -> runs/small/c1/eval_official/results.json
+[2026-12-14 17:33:45] GPU free 6494 MiB (used 26113/32607)
+[2026-12-14 17:33:45] c1 official repeat: start (attempt 0)
+[2026-12-14 17:34:44] c1 official repeat: done | 성공률 91.0% (3 cm), 83.0% (1.5 cm), 에피소드당 forward 10.3회, 실패 {'grasp': 8, 'drop': 1, 'place': 0, 'timeout': 0} -> runs/small/c1/eval_official_repeat/results.json
+[2026-12-14 17:34:44] GPU free 6494 MiB (used 26113/32607)
+[2026-12-14 17:34:44] energy c1: start (attempt 0)
+[2026-12-14 17:34:58] energy c1: done | 6.6740 mJ/forward, 200 observations -> runs/small/energy/c1.json
+[2026-12-14 17:34:58] GPU free 6494 MiB (used 26113/32607)
+[2026-12-14 17:34:58] diag backbone c1: start (attempt 0)
+[2026-12-14 17:35:03] diag backbone c1: done | c1 {'stem': (0.718, 0.865), 'layer1': (0.867, 0.725), 'layer2': (0.663, 0.687), 'layer3': (0.43, 0.455), 'layer4': (0.818, 0.931), 'tokens': (0.738, 0.805)}
+[2026-12-14 17:35:03] c1_DONE
+[2026-12-14 17:35:03] GPU free 6494 MiB (used 26113/32607)
+[2026-12-14 17:35:03] train c2: start (attempt 0)
+[2026-12-14 19:46:21] train c2: done | Saved runs/small/c2/last.pt (step 30000)
+[2026-12-14 19:46:21] GPU free 7392 MiB (used 25215/32607)
+[2026-12-14 19:46:21] dev c2/step_005000: start (attempt 0)
+[2026-12-14 19:47:49] dev c2/step_005000: done | 성공률 0.0% (3 cm), 0.0% (1.5 cm), 에피소드당 forward 15.0회, 실패 {'grasp': 91, 'drop': 0, 'place': 0, 'timeout': 9} -> runs/small/c2/eval_step_005000_dev/results.json
+[2026-12-14 19:47:49] GPU free 7625 MiB (used 24982/32607)
+[2026-12-14 19:47:49] dev c2/step_010000: start (attempt 0)
+[2026-12-14 19:49:01] dev c2/step_010000: done | 성공률 47.0% (3 cm), 18.0% (1.5 cm), 에피소드당 forward 12.6회, 실패 {'grasp': 46, 'drop': 2, 'place': 4, 'timeout': 1} -> runs/small/c2/eval_step_010000_dev/results.json
+[2026-12-14 19:49:01] GPU free 7561 MiB (used 25046/32607)
+[2026-12-14 19:49:01] dev c2/step_015000: start (attempt 0)
+[2026-12-14 19:50:10] dev c2/step_015000: done | 성공률 57.0% (3 cm), 26.0% (1.5 cm), 에피소드당 forward 11.9회, 실패 {'grasp': 33, 'drop': 2, 'place': 6, 'timeout': 2} -> runs/small/c2/eval_step_015000_dev/results.json
+[2026-12-14 19:50:10] GPU free 7490 MiB (used 25117/32607)
+[2026-12-14 19:50:10] dev c2/step_020000: start (attempt 0)
+[2026-12-14 19:51:07] dev c2/step_020000: done | 성공률 89.0% (3 cm), 72.0% (1.5 cm), 에피소드당 forward 10.0회, 실패 {'grasp': 8, 'drop': 1, 'place': 2, 'timeout': 0} -> runs/small/c2/eval_step_020000_dev/results.json
+[2026-12-14 19:51:07] GPU free 7461 MiB (used 25146/32607)
+[2026-12-14 19:51:07] dev c2/step_025000: start (attempt 0)
+[2026-12-14 19:51:52] dev c2/step_025000: done | 성공률 95.0% (3 cm), 83.0% (1.5 cm), 에피소드당 forward 9.7회, 실패 {'grasp': 5, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/c2/eval_step_025000_dev/results.json
+[2026-12-14 19:51:52] GPU free 7463 MiB (used 25144/32607)
+[2026-12-14 19:51:52] dev c2/step_030000: start (attempt 0)
+[2026-12-14 19:52:35] dev c2/step_030000: done | 성공률 98.0% (3 cm), 83.0% (1.5 cm), 에피소드당 forward 9.9회, 실패 {'grasp': 2, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/c2/eval_step_030000_dev/results.json
+[2026-12-14 19:52:36] c2 selected: 선택: step_030000.pt -> runs/small/c2/selected.pt, 그림 runs/small/c2/ckpt_selection.png
+[2026-12-14 19:52:36] GPU free 7467 MiB (used 25140/32607)
+[2026-12-14 19:52:36] c2 official: start (attempt 0)
+[2026-12-14 19:53:33] c2 official: done | 성공률 97.0% (3 cm), 76.0% (1.5 cm), 에피소드당 forward 10.1회, 실패 {'grasp': 3, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/c2/eval_official/results.json
+[2026-12-14 19:53:33] GPU free 7459 MiB (used 25148/32607)
+[2026-12-14 19:53:33] c2 official repeat: start (attempt 0)
+[2026-12-14 19:54:17] c2 official repeat: done | 성공률 96.0% (3 cm), 78.0% (1.5 cm), 에피소드당 forward 10.2회, 실패 {'grasp': 3, 'drop': 1, 'place': 0, 'timeout': 0} -> runs/small/c2/eval_official_repeat/results.json
+[2026-12-14 19:54:17] GPU free 7459 MiB (used 25148/32607)
+[2026-12-14 19:54:17] energy c2: start (attempt 0)
+[2026-12-14 19:54:25] energy c2: done | 6.7880 mJ/forward, 200 observations -> runs/small/energy/c2.json
+[2026-12-14 19:54:25] GPU free 7454 MiB (used 25153/32607)
+[2026-12-14 19:54:25] diag backbone c2: start (attempt 0)
+[2026-12-14 19:54:28] diag backbone c2: done | c2 {'stem': (0.689, 0.874), 'layer1': (0.879, 0.741), 'layer2': (0.722, 0.723), 'layer3': (0.476, 0.495), 'layer4': (0.846, 0.933), 'tokens': (0.778, 0.839)}
+[2026-12-14 19:54:28] c2_DONE

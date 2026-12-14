@@ -1,5 +1,8 @@
 # 작은 ANN 기반 backbone-only SNN: 임계값 보정, BN affine 학습, backbone 증류 (2026-12-14)
 
+> **참고(보정 데이터 오염):** 이 보고서의 A3/B1/B2 임계값은 공식 평가 시드의 관측(obs_dump)으로 보정했다. 최종 결과는
+> `reports/20261214_1955_snn_small_clean_seeds.md` (C0~C2, 학습 분할로 보정, seed 3회)를 본다. B2 결과와 체크포인트는 참고용으로 남긴다.
+
 - 작업 폴더 `/media/dam2/cw_ws/spiking_act_1210_jay`. 브랜치 `snn/small-backbone`은 `snn/eval-v1.2`(09cbaa0, 이번에 push함)에서 갈라졌다.
 - 이어지는 보고서: `reports/20261213_0430_snn_eval_v12.md` (박사님 SNN 3종 v1.2 재평가와 진단)
 - 원본 저장소(`/media/dam2/cw_ws/spiking_act`, 54acbc1)는 읽기만 했다.

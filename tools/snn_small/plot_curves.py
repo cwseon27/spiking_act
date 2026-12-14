@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from select_ckpt import set_korean_font  # noqa: E402
 
-COLORS = ["#191919", "#257de0", "#f47230", "#2ca02c"]
+COLORS = ["#191919", "#666666", "#aaaaaa", "#257de0", "#f47230", "#2ca02c", "#9467bd"]
 
 
 def load(path, max_step):
@@ -30,12 +30,13 @@ def load(path, max_step):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ann", required=True)
+    ap.add_argument("--ann-label", default="작은 ANN (s0, 같은 30k 구간)")
     ap.add_argument("--run", action="append", default=[])
     ap.add_argument("--max-step", type=int, default=30000)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     set_korean_font()
-    series = [("작은 ANN (s0, 같은 30k 구간)", a.ann)] + [tuple(r.split("=", 1)) for r in a.run]
+    series = [(a.ann_label, a.ann)] + [tuple(r.split("=", 1)) for r in a.run]
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
     summary = {}
     for (name, path), c in zip(series, COLORS):
