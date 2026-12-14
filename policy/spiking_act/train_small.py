@@ -12,7 +12,8 @@ python -m policy.spiking_act.train_small --config CFG --out runs/small/b1 --init
                  theta x 발화율) 사이 MSE(단계마다 원소 평균, 4단계 평균)를 lambda 가중으로 더한다.
                  lambda: 처음 --distill-calib-steps(100) step은 0으로 학습하며 L1과 MSE 평균을 재고,
                  그 뒤 lambda = mean(L1) / mean(MSE)로 고정한다 (out/distill_weight.json, metrics.jsonl에 기록).
---resume은 지원하지 않는다 (30k 학습을 한 번에 돌린다).
+--resume: out/last.pt에서 이어 학습. 모델, optimizer, GradScaler, torch/numpy/python/CUDA 난수 상태, λ, step을 복원하고,
+데이터 순서는 step 인덱스 기반 sampler라 중단이 없었을 때와 같다. 중단 구간의 metrics는 따로 보관한다.
 """
 from __future__ import annotations
 
@@ -37,6 +38,7 @@ from policy.act.backbone import ResNet18Trunk
 from policy.checkpoint import interface_version, save_checkpoint
 from policy.common import resolve_path
 from policy.registry import build_policy
+from policy.spiking_act.data_guard import check_config_calibration, check_datasets
 from policy.spiking_act.small_backbone import STAGES
 from policy.spiking_act.train import StepBatches
 from train import evaluate, git_commit, load_config, seed_everything
@@ -78,14 +80,27 @@ def main():
     ap.add_argument("--distill", action="store_true")
     ap.add_argument("--distill-calib-steps", type=int, default=100)
     ap.add_argument("--steps", type=int)
+    ap.add_argument("--allow-unverified-calibration", action="store_true",
+                    help="보정 기록 없는 임계값 허용 (B2 재현용만. C0~C2에서는 쓰지 않는다)")
+    ap.add_argument("--resume", action="store_true",
+                    help="out/last.pt에서 이어 학습 (모델, optimizer, GradScaler, 난수 상태, λ, step). 데이터 순서는 step 인덱스로 같다")
+    ap.add_argument("--resume-if-exists", action="store_true", help="out/last.pt가 있으면 --resume, 없으면 새로 시작 (큐용)")
     args = ap.parse_args()
+    if args.resume_if_exists and (Path(args.out) / "last.pt").exists():
+        args.resume = True
     cfg = load_config(args.config)
     if args.steps is not None:
         cfg["train"]["num_steps"] = args.steps
     tc, dc = cfg["train"], cfg["data"]
+    if args.allow_unverified_calibration:
+        guard_cal = "unverified (allowed by flag)"
+    else:
+        guard_cal = check_config_calibration(cfg)   # 임계값이 평가 시드 관측으로 보정됐으면 멈춘다
     out = Path(args.out)
-    if (out / "last.pt").exists():
-        ap.error("Output already has last.pt; use a new --out")
+    if (out / "last.pt").exists() and not args.resume:
+        ap.error("Output already has last.pt; use --resume or a new --out")
+    if args.resume and not (out / "last.pt").exists():
+        ap.error("--resume requires out/last.pt")
     out.mkdir(parents=True, exist_ok=True)
     dev = torch.device("cuda", 0)
     total = torch.cuda.get_device_properties(dev).total_memory
@@ -116,8 +131,54 @@ def main():
     opt = torch.optim.AdamW(policy.param_groups(tc["lr"], tc["lr_backbone"], tc["weight_decay"]), foreach=False)
     scaler = torch.amp.GradScaler("cuda", enabled=amp, init_scale=1024.0)
     step, best = 0, math.inf
+    lam = 0.0
+    resume_state = None
+    if args.resume:
+        ck = torch.load(out / "last.pt", map_location="cpu", weights_only=False)
+        old = ck["config"]
+        cmp_new = {k: cfg.get(k) for k in ("data", "seed", "calibration")}
+        cmp_old = {k: old.get(k) for k in ("data", "seed", "calibration")}
+        pol_new = {k: v for k, v in cfg["policy"].items() if k != "pretrained_backbone"}
+        pol_old = {k: v for k, v in old["policy"].items() if k != "pretrained_backbone"}
+        if cmp_new != cmp_old or pol_new != pol_old:
+            ap.error("--resume: config(policy/data/seed/calibration)가 체크포인트와 다르다")
+        for key in ("lr", "lr_backbone", "weight_decay", "batch_size", "kl_weight", "num_steps", "ckpt_every",
+                    "val_every", "micro_batch_size", "precision", "sampler"):
+            if cfg["train"].get(key) != old["train"].get(key):
+                ap.error(f"--resume: train.{key}가 체크포인트와 다르다")
+        if old["train"]["distill"].get("enabled") != args.distill or old["meta"]["init_ann"]["path"] != cfg["meta"]["init_ann"]["path"]:
+            ap.error("--resume: distill 여부 또는 init_ann이 체크포인트와 다르다")
+        policy.load_state_dict(ck["model"], strict=True)
+        opt.load_state_dict(ck["optimizer"])
+        step = int(ck["step"])
+        best = ck["metrics"].get("best_val_l1_infer", math.inf)
+        lam = float(ck["metrics"].get("distill_weight", 0.0))
+        if args.distill and step >= args.distill_calib_steps and lam <= 0:
+            ap.error("--resume: 체크포인트에 증류 가중치가 없다")
+        resume_state = ck["metrics"]["training_state"]
+        cfg["train"]["distill"] = old["train"]["distill"]          # 정해진 weight 포함
+        hist = list(old["meta"].get("resumes", []))
+        hist.append(dict(from_step=step, time=time.strftime("%Y-%m-%d %H:%M:%S"),
+                         reason="previous process stopped without saving (power loss); restarted from last.pt"))
+        cfg["meta"]["resumes"] = hist
+        # 중단된 구간(step > 재개 step)의 기록은 따로 보관하고 metrics.jsonl은 재개 step까지로 자른다
+        mpath = out / "metrics.jsonl"
+        if mpath.exists():
+            rows = mpath.read_text().splitlines()
+            mpath.with_name(f"metrics_interrupted_before_resume_{step:06d}.jsonl").write_text("\n".join(rows) + "\n")
+            keep = [r for r in rows if r.strip() and json.loads(r)["step"] <= step]
+            mpath.write_text("\n".join(keep) + ("\n" if keep else ""))
+        if (out / "best.pt").exists():
+            bstep = torch.load(out / "best.pt", map_location="cpu", weights_only=False)["step"]
+            if bstep > step:
+                (out / "best.pt").rename(out / f"best_interrupted_step{bstep:06d}.pt")
+        del ck
     (out / "config.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False))
     train_ds, val_ds = make_datasets(policy.chunk_size, dc["num_episodes"], dc["episodes_dir"], dc["splits"])
+    # λ 결정(처음 100 step)과 학습은 train_ds 배치만, val은 val_ds만 쓴다. 둘 다 평가 시드가 없어야 한다.
+    cfg["meta"]["data_guard"] = dict(calibration=guard_cal, datasets=check_datasets(train_ds, val_ds, dc))
+    (out / "config.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False))
+    print("data_guard", cfg["meta"]["data_guard"], flush=True)
     batches = StepBatches(len(train_ds), tc["batch_size"], int(cfg["seed"]), step, tc["num_steps"])
     loader = DataLoader(train_ds, batch_sampler=batches, num_workers=args.workers,
                         persistent_workers=args.workers > 0, pin_memory=True,
@@ -127,8 +188,13 @@ def main():
     val_loader = DataLoader(Subset(val_ds, ids), batch_size=args.micro_batch_size, num_workers=args.workers,
                             pin_memory=True, generator=torch.Generator().manual_seed(0))
     norm = Normalizer(load_stats(resolve_path(dc["stats"])))
-    lam = 0.0
     calib = dict(l1=0.0, mse=0.0, n=0)
+    if resume_state is not None:          # 난수 상태는 DataLoader/모델 준비가 끝난 뒤 마지막에 복원한다
+        scaler.load_state_dict(resume_state["scaler"])
+        torch.set_rng_state(resume_state["torch_rng"])
+        np.random.set_state(resume_state["numpy_rng"])
+        random.setstate(resume_state["python_rng"])
+        torch.cuda.set_rng_state_all(resume_state["cuda_rng"])
 
     def save(path):
         policy.reset()
@@ -178,6 +244,8 @@ def main():
         log.write(json.dumps(rec) + "\n")
         print(rec, flush=True)
 
+    if resume_state is not None:
+        record(dict(step=step, split="resume", **cfg["meta"]["resumes"][-1], distill_weight=lam, best_val_l1_infer=best))
     print(f"{out}: train {len(train_ds.ids)} ep; effective batch {tc['batch_size']}; microbatch {args.micro_batch_size}; "
           f"fp16; distill {args.distill}; cap {args.gpu_mem_gb} GB; step {step}/{tc['num_steps']}", flush=True)
     policy.train()

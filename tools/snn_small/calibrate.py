@@ -60,20 +60,8 @@ def make_ckpt(cfg, ann_ck, out, note):
     save_checkpoint(out, pol, cfg, 0, {"note": note})
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--ann", required=True)
-    ap.add_argument("--obs", required=True)
-    ap.add_argument("--out", required=True, type=Path)
-    ap.add_argument("--q", type=float, default=0.99)
-    ap.add_argument("--batch", type=int, default=8)
-    ap.add_argument("--per-batch", type=int, default=200_000)
-    ap.add_argument("--device", default="cpu")
-    args = ap.parse_args()
-    dev = torch.device(args.device)
-    pol, ck = load_policy(args.ann, dev)
-    ck["_path"] = Path(args.ann).resolve()
-    obs = torch.load(args.obs, map_location="cpu", weights_only=True)
+def collect_thresholds(pol, images, q=0.99, per_batch=200_000, batch=8, dev="cpu", verbose=True):
+    """images: uint8 (N, 2, 3, H, W). 반환 (theta dict, 층별 통계 dict). 양수 ReLU 출력의 q 분위수."""
     sites = lif_sites(pol.backbone.trunk)
     g = torch.Generator().manual_seed(0)
     pos = {n: [] for n, _, _ in sites}
@@ -88,14 +76,14 @@ def main():
             s["tot"] += o.numel()
             if p.numel():
                 s["max"] = max(s["max"], float(p.max()))
-                k = min(args.per_batch, p.numel())
+                k = min(per_batch, p.numel())
                 pos[name].append(p[torch.randperm(p.numel(), generator=g)[:k]])
         return f
 
     hs = [getattr(parent, attr).register_forward_hook(hook(n)) for n, parent, attr in sites]
     with torch.no_grad():
-        for i in range(0, len(obs["images"]), args.batch):
-            pol.backbone(images_to_float(obs["images"][i:i + args.batch].to(dev)))
+        for i in range(0, len(images), batch):
+            pol.backbone(images_to_float(images[i:i + batch].to(dev)))
     for h in hs:
         h.remove()
     rows, thr = {}, {}
@@ -103,9 +91,28 @@ def main():
         v = torch.cat(pos[n])
         qs = torch.quantile(v[torch.randperm(v.numel(), generator=g)[:16_000_000]], torch.tensor(QS))
         rows[n] = dict(positive_fraction=stat[n]["pos"] / stat[n]["tot"], max=stat[n]["max"], samples=int(v.numel()),
-                       **{f"p{q * 100:g}": float(x) for q, x in zip(QS, qs)})
-        thr[n] = rows[n][f"p{args.q * 100:g}"]
-        print(f"{n:24s} pos {rows[n]['positive_fraction']:.3f}  p50 {rows[n]['p50']:.3f}  p99 {rows[n]['p99']:.3f}  max {rows[n]['max']:.2f}")
+                       **{f"p{x * 100:g}": float(y) for x, y in zip(QS, qs)})
+        thr[n] = rows[n][f"p{q * 100:g}"]
+        if verbose:
+            print(f"{n:24s} pos {rows[n]['positive_fraction']:.3f}  p50 {rows[n]['p50']:.3f}  p99 {rows[n]['p99']:.3f}  max {rows[n]['max']:.2f}")
+    return thr, rows
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ann", required=True)
+    ap.add_argument("--obs", required=True)
+    ap.add_argument("--out", required=True, type=Path)
+    ap.add_argument("--q", type=float, default=0.99)
+    ap.add_argument("--batch", type=int, default=8)
+    ap.add_argument("--per-batch", type=int, default=200_000)
+    ap.add_argument("--device", default="cpu")
+    args = ap.parse_args()
+    dev = torch.device(args.device)
+    pol, ck = load_policy(args.ann, dev)
+    ck["_path"] = Path(args.ann).resolve()
+    obs = torch.load(args.obs, map_location="cpu", weights_only=True)
+    thr, rows = collect_thresholds(pol, obs["images"], args.q, args.per_batch, args.batch, dev)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "calibration.json").write_text(json.dumps(dict(
         ann=str(ck["_path"]), ann_step=ck["step"], obs=str(Path(args.obs).resolve()), images=2 * len(obs["images"]),
