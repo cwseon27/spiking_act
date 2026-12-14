@@ -1,0 +1,72 @@
+[2026-12-14 21:36:18] train ctrl_s0: start (attempt 0)
+[2026-12-14 21:43:09] train ctrl_s0: done | 완료: runs/small/ctrl_s0
+[2026-12-14 21:43:09] dev ctrl_s0/step_005000: start (attempt 0)
+[2026-12-14 21:43:35] dev ctrl_s0/step_005000: done | 성공률 99.0% (3 cm), 93.0% (1.5 cm), 에피소드당 forward 9.6회, 실패 {'grasp': 1, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/ctrl_s0/eval_step_005000_dev/results.json
+[2026-12-14 21:43:35] dev ctrl_s0/step_010000: start (attempt 0)
+[2026-12-14 21:44:02] dev ctrl_s0/step_010000: done | 성공률 98.0% (3 cm), 90.0% (1.5 cm), 에피소드당 forward 9.7회, 실패 {'grasp': 1, 'drop': 1, 'place': 0, 'timeout': 0} -> runs/small/ctrl_s0/eval_step_010000_dev/results.json
+[2026-12-14 21:44:02] dev ctrl_s0/step_015000: start (attempt 0)
+[2026-12-14 21:44:29] dev ctrl_s0/step_015000: done | 성공률 98.0% (3 cm), 90.0% (1.5 cm), 에피소드당 forward 9.7회, 실패 {'grasp': 0, 'drop': 1, 'place': 0, 'timeout': 1} -> runs/small/ctrl_s0/eval_step_015000_dev/results.json
+[2026-12-14 21:44:29] dev ctrl_s0/step_020000: start (attempt 0)
+[2026-12-14 21:44:57] dev ctrl_s0/step_020000: done | 성공률 99.0% (3 cm), 87.0% (1.5 cm), 에피소드당 forward 9.8회, 실패 {'grasp': 0, 'drop': 0, 'place': 1, 'timeout': 0} -> runs/small/ctrl_s0/eval_step_020000_dev/results.json
+[2026-12-14 21:44:57] dev ctrl_s0/step_025000: start (attempt 0)
+[2026-12-14 21:45:24] dev ctrl_s0/step_025000: done | 성공률 98.0% (3 cm), 89.0% (1.5 cm), 에피소드당 forward 9.7회, 실패 {'grasp': 0, 'drop': 2, 'place': 0, 'timeout': 0} -> runs/small/ctrl_s0/eval_step_025000_dev/results.json
+[2026-12-14 21:45:24] dev ctrl_s0/step_030000: start (attempt 0)
+[2026-12-14 21:45:50] dev ctrl_s0/step_030000: done | 성공률 99.0% (3 cm), 90.0% (1.5 cm), 에피소드당 forward 9.6회, 실패 {'grasp': 1, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/ctrl_s0/eval_step_030000_dev/results.json
+[2026-12-14 21:45:51] ctrl_s0 selected: 선택: step_005000.pt -> runs/small/ctrl_s0/selected.pt, 그림 runs/small/ctrl_s0/ckpt_selection.png
+[2026-12-14 21:45:51] ctrl_s0 official: start (attempt 0)
+[2026-12-14 21:46:18] ctrl_s0 official: done | 성공률 100.0% (3 cm), 94.0% (1.5 cm), 에피소드당 forward 9.5회, 실패 {'grasp': 0, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/ctrl_s0/eval_official/results.json
+[2026-12-14 21:46:18] ctrl_s0 official repeat: start (attempt 0)
+[2026-12-14 21:46:45] ctrl_s0 official repeat: done | 성공률 100.0% (3 cm), 93.0% (1.5 cm), 에피소드당 forward 9.5회, 실패 {'grasp': 0, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/ctrl_s0/eval_official_repeat/results.json
+[2026-12-14 21:46:45] energy ctrl_s0: start (attempt 0)
+[2026-12-14 21:46:47] energy ctrl_s0: done | 28.8976 mJ/forward, 200 observations -> runs/small/energy/ctrl_s0.json
+[2026-12-14 21:46:47] ctrl_s0_DONE
+[2026-12-14 21:46:48] train ctrl_s1: start (attempt 0)
+[2026-12-14 21:53:36] train ctrl_s1: done | 완료: runs/small/ctrl_s1
+[2026-12-14 21:53:36] dev ctrl_s1/step_005000: start (attempt 0)
+[2026-12-14 21:54:03] dev ctrl_s1/step_005000: done | 성공률 98.0% (3 cm), 92.0% (1.5 cm), 에피소드당 forward 9.7회, 실패 {'grasp': 1, 'drop': 0, 'place': 1, 'timeout': 0} -> runs/small/ctrl_s1/eval_step_005000_dev/results.json
+[2026-12-14 21:54:03] dev ctrl_s1/step_010000: start (attempt 0)
+[2026-12-14 21:54:30] dev ctrl_s1/step_010000: done | 성공률 98.0% (3 cm), 91.0% (1.5 cm), 에피소드당 forward 9.7회, 실패 {'grasp': 0, 'drop': 0, 'place': 2, 'timeout': 0} -> runs/small/ctrl_s1/eval_step_010000_dev/results.json
+[2026-12-14 21:54:30] dev ctrl_s1/step_015000: start (attempt 0)
+[2026-12-14 21:54:57] dev ctrl_s1/step_015000: done | 성공률 99.0% (3 cm), 91.0% (1.5 cm), 에피소드당 forward 9.8회, 실패 {'grasp': 1, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/ctrl_s1/eval_step_015000_dev/results.json
+[2026-12-14 21:54:57] dev ctrl_s1/step_020000: start (attempt 0)
+[2026-12-14 21:55:24] dev ctrl_s1/step_020000: done | 성공률 98.0% (3 cm), 82.0% (1.5 cm), 에피소드당 forward 9.7회, 실패 {'grasp': 1, 'drop': 0, 'place': 1, 'timeout': 0} -> runs/small/ctrl_s1/eval_step_020000_dev/results.json
+[2026-12-14 21:55:24] dev ctrl_s1/step_025000: start (attempt 0)
+[2026-12-14 21:55:51] dev ctrl_s1/step_025000: done | 성공률 99.0% (3 cm), 86.0% (1.5 cm), 에피소드당 forward 9.8회, 실패 {'grasp': 1, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/ctrl_s1/eval_step_025000_dev/results.json
+[2026-12-14 21:55:51] dev ctrl_s1/step_030000: start (attempt 0)
+[2026-12-14 21:56:19] dev ctrl_s1/step_030000: done | 성공률 98.0% (3 cm), 87.0% (1.5 cm), 에피소드당 forward 9.9회, 실패 {'grasp': 2, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/ctrl_s1/eval_step_030000_dev/results.json
+[2026-12-14 21:56:20] ctrl_s1 selected: 선택: step_005000.pt -> runs/small/ctrl_s1/selected.pt, 그림 runs/small/ctrl_s1/ckpt_selection.png
+[2026-12-14 21:56:20] ctrl_s1 official: start (attempt 0)
+[2026-12-14 21:56:48] ctrl_s1 official: done | 성공률 96.0% (3 cm), 94.0% (1.5 cm), 에피소드당 forward 9.8회, 실패 {'grasp': 2, 'drop': 1, 'place': 0, 'timeout': 1} -> runs/small/ctrl_s1/eval_official/results.json
+[2026-12-14 21:56:48] ctrl_s1 official repeat: start (attempt 0)
+[2026-12-14 21:57:15] ctrl_s1 official repeat: done | 성공률 96.0% (3 cm), 95.0% (1.5 cm), 에피소드당 forward 9.8회, 실패 {'grasp': 2, 'drop': 1, 'place': 0, 'timeout': 1} -> runs/small/ctrl_s1/eval_official_repeat/results.json
+[2026-12-14 21:57:15] energy ctrl_s1: start (attempt 0)
+[2026-12-14 21:57:17] energy ctrl_s1: done | 28.8976 mJ/forward, 200 observations -> runs/small/energy/ctrl_s1.json
+[2026-12-14 21:57:17] ctrl_s1_DONE
+[2026-12-14 21:57:19] train ctrl_s2: start (attempt 0)
+[2026-12-14 22:04:07] train ctrl_s2: done | 완료: runs/small/ctrl_s2
+[2026-12-14 22:04:07] dev ctrl_s2/step_005000: start (attempt 0)
+[2026-12-14 22:04:34] dev ctrl_s2/step_005000: done | 성공률 97.0% (3 cm), 86.0% (1.5 cm), 에피소드당 forward 9.7회, 실패 {'grasp': 1, 'drop': 1, 'place': 1, 'timeout': 0} -> runs/small/ctrl_s2/eval_step_005000_dev/results.json
+[2026-12-14 22:04:34] dev ctrl_s2/step_010000: start (attempt 0)
+[2026-12-14 22:05:01] dev ctrl_s2/step_010000: done | 성공률 98.0% (3 cm), 92.0% (1.5 cm), 에피소드당 forward 9.8회, 실패 {'grasp': 1, 'drop': 0, 'place': 0, 'timeout': 1} -> runs/small/ctrl_s2/eval_step_010000_dev/results.json
+[2026-12-14 22:05:01] dev ctrl_s2/step_015000: start (attempt 0)
+[2026-12-14 22:05:27] dev ctrl_s2/step_015000: done | 성공률 99.0% (3 cm), 89.0% (1.5 cm), 에피소드당 forward 9.8회, 실패 {'grasp': 1, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/ctrl_s2/eval_step_015000_dev/results.json
+[2026-12-14 22:05:27] dev ctrl_s2/step_020000: start (attempt 0)
+[2026-12-14 22:05:54] dev ctrl_s2/step_020000: done | 성공률 99.0% (3 cm), 95.0% (1.5 cm), 에피소드당 forward 9.6회, 실패 {'grasp': 1, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/ctrl_s2/eval_step_020000_dev/results.json
+[2026-12-14 22:05:54] dev ctrl_s2/step_025000: start (attempt 0)
+[2026-12-14 22:06:21] dev ctrl_s2/step_025000: done | 성공률 99.0% (3 cm), 90.0% (1.5 cm), 에피소드당 forward 9.9회, 실패 {'grasp': 0, 'drop': 1, 'place': 0, 'timeout': 0} -> runs/small/ctrl_s2/eval_step_025000_dev/results.json
+[2026-12-14 22:06:21] dev ctrl_s2/step_030000: start (attempt 0)
+[2026-12-14 22:06:48] dev ctrl_s2/step_030000: done | 성공률 99.0% (3 cm), 89.0% (1.5 cm), 에피소드당 forward 9.7회, 실패 {'grasp': 1, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/ctrl_s2/eval_step_030000_dev/results.json
+[2026-12-14 22:06:49] ctrl_s2 selected: 선택: step_020000.pt -> runs/small/ctrl_s2/selected.pt, 그림 runs/small/ctrl_s2/ckpt_selection.png
+[2026-12-14 22:06:49] ctrl_s2 official: start (attempt 0)
+[2026-12-14 22:07:16] ctrl_s2 official: done | 성공률 99.0% (3 cm), 92.0% (1.5 cm), 에피소드당 forward 9.8회, 실패 {'grasp': 1, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/ctrl_s2/eval_official/results.json
+[2026-12-14 22:07:16] ctrl_s2 official repeat: start (attempt 0)
+[2026-12-14 22:07:43] ctrl_s2 official repeat: done | 성공률 98.0% (3 cm), 94.0% (1.5 cm), 에피소드당 forward 9.8회, 실패 {'grasp': 1, 'drop': 0, 'place': 0, 'timeout': 1} -> runs/small/ctrl_s2/eval_official_repeat/results.json
+[2026-12-14 22:07:43] energy ctrl_s2: start (attempt 0)
+[2026-12-14 22:07:45] energy ctrl_s2: done | 28.8976 mJ/forward, 200 observations -> runs/small/energy/ctrl_s2.json
+[2026-12-14 22:07:45] ctrl_s2_DONE
+[2026-12-14 22:08:02] a2 official: start (attempt 0)
+[2026-12-14 22:08:56] a2 official: done | 성공률 0.0% (3 cm), 0.0% (1.5 cm), 에피소드당 forward 15.0회, 실패 {'grasp': 100, 'drop': 0, 'place': 0, 'timeout': 0} -> runs/small/a2/eval_official/results.json
+[2026-12-14 22:08:56] latency cuda: start (attempt 0)
+[2026-12-14 22:09:03] latency cuda: done | DONE runs/small/latency_cuda.json
+[2026-12-14 22:09:03] latency cpu: start
+[2026-12-14 22:09:48] latency cpu: done | round 0 small_ann_s0: mean 20.31 ms, median 20.27, p90 20.58 | gpu None round 0 c0: mean 94.42 ms, median 94.35, p90 96.65 | gpu None round 1 small_ann_s0: mean 18.70 ms, median 18.64, p90 19.00 | gpu None round 1 c0: mean 94.97 ms, median 95.31, p90 96.97 | gpu None round 2 small_ann_s0: mean 19.05

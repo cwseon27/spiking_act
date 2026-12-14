@@ -15,6 +15,8 @@
   - **작은 ANN (D 256, ff 1024) seed 3개: 3 cm 96.0% [95, 97], 288 mJ/에피소드 → SNN의 비교 기준** (판정 기준은 13.1절).
 - **체크포인트 선택 규칙은 v1.2에서 고정했다. SNN 결과를 본 뒤에는 바꾸지 않는다** (9절, 변경 이력 포함).
 - SNN 교체의 주 목표는 **backbone**이다 (작은 ANN에서 연산의 90%, 8.0절).
+- **SNN 최종 결과 (2026-12-14, 8.4절):** 작은 ANN 위 backbone-only SNN(C0~C2, seed 3개)이 3 cm 95.7% [91, 99], 66.8 mJ/에피소드로 **판정 기준 통과**.
+  같은 학습량 ANN 대조군 대비 3 cm −2.7%p, 1.5 cm −10.7%p. B2는 참고(보정 데이터 오염).
 - 팀원에게 줄 파일: 본 ANN / 작은 ANN 대표 체크포인트, 각각의 `obs_dump.pt` (200개), 공식 results.json, 선택 곡선 (14절).
 - `v0.1-interface` 이후 바뀐 것
   - v1.0: 공식 평가 100개 + dev 시드 (1절), 실패 유형 분류와 영상 옵션 (9절), 13~14절 추가
@@ -370,6 +372,53 @@ uv run python tools/profile_modules.py --ckpt runs/spiking_act/best.pt   # 참�
    `train.py --num-episodes 1 --steps 10000` 후 `eval.py --seeds 0`
    - ANN 결과(아래 9절)와 비교해서 학습이 되는지 먼저 본다.
 
+### 8.4 SNN 결과 (최종, 2026-12-14)
+브랜치는 `snn/small-backbone`이다. 절차는 13.1절 판정 기준과 9절 v1.2 선택 규칙 그대로이고, 결과를 본 뒤 바꾸지 않았다.
+값이 세 개인 행은 seed 3개 평균 [최소, 최대]다. 에너지는 10절 규칙이고, 입력은 `small_ann/obs_dump.pt` 200개다.
+
+| 모델 | 3 cm | 1.5 cm | mJ/에피소드 | 판정 |
+|---|---|---|---:|---|
+| 작은 ANN s0~s2 (기준) | 96.0% [95, 97] | 90.0% [88, 92] | 287.9 | 기준 |
+| 대조군 ANN: 작은 ANN 선택 체크포인트 + `train.py` 30k (같은 학습량) | 98.3% [96, 100] | 93.3% [92, 94] | 280.4 | 비교용 |
+| **backbone-only SNN C0~C2** | **95.7% [91, 99]** | 82.7% [76, 89] | **66.8** [63.4, 68.6] | **통과** |
+| B1 (C0와 같은 시작, 증류 없음) | 46% | 31% | 75.1 | 불통과 |
+| **B2 (참고, 보정 데이터 오염)**: 임계값을 공식 시드 관측(obs_dump)으로 보정 | 93% | 86% | 67.8 | 판정에 쓰지 않음 |
+| 박사님 encoder-only / encoder+backbone / backbone-only (D 512) | 99% / 46% / 76% | 90% / 23% / 53% | 329.8 / 134.8 / 196.8 | 모두 불통과 |
+
+**C0~C2 구성** (`policy/spiking_act/small_backbone.py`, `train_small.py`)
+- backbone ResNet18의 ReLU 17곳을 LIF로 바꿨다 (tau 2, hard reset, ATan, T 4, T 평균 출력).
+  - stem conv는 한 번만 계산한다.
+  - 나머지 conv 입력은 이진 스파이크이고, 임계값은 다음 층 가중치에 곱한다.
+- encoder, decoder, head는 ANN 그대로다.
+- 시작점: 작은 ANN s0/s1/s2의 v1.2 선택 체크포인트 (80k / 100k / 80k)
+- 임계값: 층별 p99. 보정 입력은 **학습 분할 200프레임**이다 (`tools/snn_small/calib_obs.py`).
+  - `policy/spiking_act/data_guard.py`가 보정, λ 결정, 학습 데이터에 평가 시드(100000 이상)가 들어가면 멈춘다.
+- 학습: BN affine(통계 고정) + layer1~4 증류(교사 = 시작 ANN) 30k, lr 1e-5, effective batch 8 (micro 2 × 4), FP16
+  - 증류 가중치 λ = 처음 100 step의 평균 L1 / 평균 MSE
+- 재현: `tools/snn_small/make_clean_config.py`, `run_C_chain.sh`(이어 학습 지원), `collect_c.py`
+
+**같은 seed 짝 (공식)**
+- SNN − 작은 ANN: 3 cm −0.3%p [−4, +3], 1.5 cm −7.3%p [−14, −3]
+- SNN − 대조군: 3 cm **−2.7%p [−5, −1]**, 1.5 cm **−10.7%p [−16, −5]**
+- 대조군 − 작은 ANN: 3 cm +2.3%p, 1.5 cm +3.3%p. 추가 30k가 ANN에도 이득이다.
+
+**지연** (`tools/snn_small/latency.py`, batch 1, 워밍업 20 + 100회, FP32, 최적화 없음, s0 / C0)
+- GPU(RTX 5090): 1.92 ms 대 11.0 ms (5.7배)
+- CPU(4 스레드): 20.3 ms 대 94.4 ms (4.9배)
+- 공유 GPU다. 측정 순간 다른 compute 프로세스는 nvidia-smi에 보이지 않았다. 다른 작업이 GPU를 쓰면 값이 달라진다.
+
+**한계**
+1. 최저 seed C1이 정확히 기준선(91.0%)이다.
+2. 1.5 cm 정밀도 손실이 크다. 실패는 손목 재배치가 필요한 hard 영역에 몰린다 (hard 3 cm: SNN 88.1%, 대조군 95.2%).
+3. SNN은 학습이 끝난 ANN에 30k를 더 학습했다. 같은 학습량 대조군과의 비교는 위 짝 차이다.
+4. 에너지는 45 nm 이론 연산 에너지다. 뉴로모픽 하드웨어를 가정하고, 메모리 접근과 뉴런 갱신은 빠져 있다.
+5. GPU/CPU에서는 SNN이 5~6배 느리다.
+
+**B2를 뺀 이유**: B2는 임계값 보정 입력으로 공식 평가 시드의 관측(obs_dump)을 썼다. 결과와 체크포인트(`runs/small/b2/`, `NOTE_CONTAMINATED.txt`)는 남겼지만, 결과에는 쓰지 않는다.
+학습 분할로 다시 보정한 C0(같은 seed)는 99%였다. 차이(+6%p)는 seed 간 폭 안이어서, 오염의 영향은 구분하지 못했다.
+
+상세: `reports/20261214_2220_snn_final_summary.md`(대조군, 지연, 그림), `reports/20261214_1955_snn_small_clean_seeds.md`(C0~C2), `reports/20261214_0957_snn_small_backbone.md`(A, B1, B2).
+
 ## 9. 학습과 평가 도구
 
 ### train.py
@@ -564,6 +613,7 @@ README 6절, PLAN 6-2와 같은 내용이다. 작은 ANN seed 1, 2의 결과와 
 - **참고 지표** (판정에 쓰지 않음): 1.5 cm 성공률, xy 거리 중앙값, 영역별 3 cm / 1.5 cm 성공률.
 - 절차는 ANN과 같다: dev 100개로 선택 (`tools/select_ckpt.py`, v1.2 규칙 고정), 공식 100개는 선택된 체크포인트 하나에만 쓴다.
   SNN seed 수가 3개보다 적으면 함께 적는다.
+- **결과 (2026-12-14)**: 작은 backbone-only SNN C0~C2 (seed 3개) 3 cm 95.7%, 66.8 mJ/에피소드 → 통과. 8.4절.
 
 ### 13.2 영역별 성공률의 정의 (SNN도 같은 방식으로 보고)
 - 시드마다 파지 yaw = `sim.ik.grasp_yaw(큐브 yaw, yaw_ref)`를 구한다. 스크립트 전문가와 같은 함수다.

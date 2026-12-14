@@ -1,0 +1,15 @@
+{
+ "ann": "/media/dam2/cw_ws/spiking_act/runs/act_small_n200_s0/step_080000.pt",
+ "ann_sha256": "dca77c2fc170b7e2b187fb590d17621e97e03616152ede0e2d0ede689d51fdd4",
+ "ann_step": 80000,
+ "seed": 0,
+ "steps": 30000,
+ "optimizer": "AdamW, 새로 만듦 (상태 없음)",
+ "lr": 1e-05,
+ "lr_backbone": 1e-05,
+ "weight_decay": 0.0001,
+ "batch_size": 8,
+ "kl_weight": 10.0,
+ "trainer": "train.py (수정 없음) --resume",
+ "init_last_sha256": "9bc7b06882dbdc3331787d1a902516ee2a81bf89842470bfd3715452b599b086"
+}

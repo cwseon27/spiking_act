@@ -1,0 +1,7 @@
+step   5000: dev  98.0% (1.5 cm  92.0%) xy 중앙    6.1 mm  val l1_infer 0.0594  실패 {'grasp': 1, 'drop': 0, 'place': 1, 'timeout': 0}  <- 선택
+step  10000: dev  98.0% (1.5 cm  91.0%) xy 중앙    5.5 mm  val l1_infer 0.0620  실패 {'grasp': 0, 'drop': 0, 'place': 2, 'timeout': 0}  (후보)
+step  15000: dev  99.0% (1.5 cm  91.0%) xy 중앙    7.1 mm  val l1_infer 0.0571  실패 {'grasp': 1, 'drop': 0, 'place': 0, 'timeout': 0}  (후보)
+step  20000: dev  98.0% (1.5 cm  82.0%) xy 중앙    7.1 mm  val l1_infer 0.0602  실패 {'grasp': 1, 'drop': 0, 'place': 1, 'timeout': 0}  (후보)
+step  25000: dev  99.0% (1.5 cm  86.0%) xy 중앙    7.6 mm  val l1_infer 0.0584  실패 {'grasp': 1, 'drop': 0, 'place': 0, 'timeout': 0}  (후보)
+step  30000: dev  98.0% (1.5 cm  87.0%) xy 중앙    7.3 mm  val l1_infer 0.0566  실패 {'grasp': 2, 'drop': 0, 'place': 0, 'timeout': 0}  (후보)
+선택: step_005000.pt -> runs/small/ctrl_s1/selected.pt, 그림 runs/small/ctrl_s1/ckpt_selection.png

@@ -1,0 +1,308 @@
+{
+ "device": "cuda:0",
+ "torch": "2.15.0+cu132",
+ "threads": 4,
+ "warmup": 20,
+ "iters": 100,
+ "rounds": 3,
+ "obs": "/media/dam2/cw_ws/spiking_act_1210_jay/runs/v12/ref/snn-act_act_baseline_v1.2/small_ann/obs_dump.pt",
+ "env": {
+  "SJ_LIF_CUDA_IMPLEMENTATION": "torch",
+  "OMP_NUM_THREADS": "4",
+  "MUJOCO_GL": "egl"
+ },
+ "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+ "loadavg_before": [
+  0.96435546875,
+  1.6142578125,
+  2.1015625
+ ],
+ "gpu_before": {
+  "name": "NVIDIA GeForce RTX 5090",
+  "util_pct": 0,
+  "mem_used_mib": 1424,
+  "mem_total_mib": 32607,
+  "compute_procs": 1
+ },
+ "rounds_detail": [
+  {
+   "round": 0,
+   "model": "small_ann_s0",
+   "n": 100,
+   "mean_ms": 1.9164872100373032,
+   "median_ms": 1.9148299998050788,
+   "p90_ms": 1.9270999982836656,
+   "std_ms": 0.013418443808508497,
+   "min_ms": 1.898369002446998,
+   "max_ms": 2.005668997298926,
+   "loadavg": [
+    0.96435546875,
+    1.6142578125,
+    2.1015625
+   ],
+   "gpu": {
+    "name": "NVIDIA GeForce RTX 5090",
+    "util_pct": 0,
+    "mem_used_mib": 1424,
+    "mem_total_mib": 32607,
+    "compute_procs": 1
+   }
+  },
+  {
+   "round": 0,
+   "model": "c0",
+   "n": 100,
+   "mean_ms": 11.011864510037412,
+   "median_ms": 10.991885001203627,
+   "p90_ms": 11.093679000623524,
+   "std_ms": 0.08388634162211189,
+   "min_ms": 10.865028998523485,
+   "max_ms": 11.488389001897303,
+   "loadavg": [
+    0.96728515625,
+    1.60400390625,
+    2.09521484375
+   ],
+   "gpu": {
+    "name": "NVIDIA GeForce RTX 5090",
+    "util_pct": 0,
+    "mem_used_mib": 1730,
+    "mem_total_mib": 32607,
+    "compute_procs": 1
+   }
+  },
+  {
+   "round": 1,
+   "model": "small_ann_s0",
+   "n": 100,
+   "mean_ms": 1.9216176099871518,
+   "median_ms": 1.9169749994034646,
+   "p90_ms": 1.9317199985380284,
+   "std_ms": 0.026326494274926716,
+   "min_ms": 1.8938799985335208,
+   "max_ms": 2.138129999366356,
+   "loadavg": [
+    0.96728515625,
+    1.60400390625,
+    2.09521484375
+   ],
+   "gpu": {
+    "name": "NVIDIA GeForce RTX 5090",
+    "util_pct": 53,
+    "mem_used_mib": 1792,
+    "mem_total_mib": 32607,
+    "compute_procs": 1
+   }
+  },
+  {
+   "round": 1,
+   "model": "c0",
+   "n": 100,
+   "mean_ms": 11.03199442015466,
+   "median_ms": 11.029389501345577,
+   "p90_ms": 11.084350000601262,
+   "std_ms": 0.04513026068522655,
+   "min_ms": 10.927858998911688,
+   "max_ms": 11.239870000281371,
+   "loadavg": [
+    0.96728515625,
+    1.60400390625,
+    2.09521484375
+   ],
+   "gpu": {
+    "name": "NVIDIA GeForce RTX 5090",
+    "util_pct": 53,
+    "mem_used_mib": 1792,
+    "mem_total_mib": 32607,
+    "compute_procs": 1
+   }
+  },
+  {
+   "round": 2,
+   "model": "small_ann_s0",
+   "n": 100,
+   "mean_ms": 1.9413170198822627,
+   "median_ms": 1.917075000164914,
+   "p90_ms": 2.032240001426544,
+   "std_ms": 0.0712333945850044,
+   "min_ms": 1.8902000010712072,
+   "max_ms": 2.4290799992741086,
+   "loadavg": [
+    0.96728515625,
+    1.60400390625,
+    2.09521484375
+   ],
+   "gpu": {
+    "name": "NVIDIA GeForce RTX 5090",
+    "util_pct": 53,
+    "mem_used_mib": 1792,
+    "mem_total_mib": 32607,
+    "compute_procs": 1
+   }
+  },
+  {
+   "round": 2,
+   "model": "c0",
+   "n": 100,
+   "mean_ms": 11.068690010069986,
+   "median_ms": 11.055349999878672,
+   "p90_ms": 11.151508999319049,
+   "std_ms": 0.06544034740084788,
+   "min_ms": 10.958119000861188,
+   "max_ms": 11.328759999742033,
+   "loadavg": [
+    0.96728515625,
+    1.60400390625,
+    2.09521484375
+   ],
+   "gpu": {
+    "name": "NVIDIA GeForce RTX 5090",
+    "util_pct": 72,
+    "mem_used_mib": 1792,
+    "mem_total_mib": 32607,
+    "compute_procs": 1
+   }
+  }
+ ],
+ "models": {
+  "small_ann_s0": {
+   "ckpt": "/media/dam2/cw_ws/spiking_act/runs/act_small_n200_s0/step_080000.pt",
+   "step": 80000,
+   "policy": {
+    "name": "act",
+    "backbone": "resnet18",
+    "hidden_dim": 256,
+    "dim_feedforward": 1024,
+    "T": null
+   },
+   "first_round": {
+    "round": 0,
+    "model": "small_ann_s0",
+    "n": 100,
+    "mean_ms": 1.9164872100373032,
+    "median_ms": 1.9148299998050788,
+    "p90_ms": 1.9270999982836656,
+    "std_ms": 0.013418443808508497,
+    "min_ms": 1.898369002446998,
+    "max_ms": 2.005668997298926,
+    "loadavg": [
+     0.96435546875,
+     1.6142578125,
+     2.1015625
+    ],
+    "gpu": {
+     "name": "NVIDIA GeForce RTX 5090",
+     "util_pct": 0,
+     "mem_used_mib": 1424,
+     "mem_total_mib": 32607,
+     "compute_procs": 1
+    }
+   },
+   "round_means_ms": [
+    1.9164872100373032,
+    1.9216176099871518,
+    1.9413170198822627
+   ],
+   "all": {
+    "n": 300,
+    "mean_ms": 1.9264739466355725,
+    "median_ms": 1.9160400006512646,
+    "p90_ms": 1.9419400014157873,
+    "std_ms": 0.04579290766077719,
+    "min_ms": 1.8902000010712072,
+    "max_ms": 2.4290799992741086
+   }
+  },
+  "c0": {
+   "ckpt": "/media/dam2/cw_ws/spiking_act_1210_jay/runs/small/c0/step_030000.pt",
+   "step": 30000,
+   "policy": {
+    "name": "spiking_act",
+    "backbone": {
+     "name": "spiking_resnet18_cal",
+     "T": 4,
+     "neuron": {
+      "name": "spiking_lif",
+      "tau": 2.0,
+      "threshold": 1.0,
+      "decay_input": false,
+      "detach_reset": true
+     },
+     "thresholds": {
+      "trunk.act1": 1.07448148727417,
+      "trunk.layer1.0.act1": 0.5869852900505066,
+      "trunk.layer1.0.act2": 1.6284841299057007,
+      "trunk.layer1.1.act1": 0.7479018568992615,
+      "trunk.layer1.1.act2": 2.158535957336426,
+      "trunk.layer2.0.act1": 1.0694912672042847,
+      "trunk.layer2.0.act2": 1.4872921705245972,
+      "trunk.layer2.1.act1": 1.0732272863388062,
+      "trunk.layer2.1.act2": 1.7461936473846436,
+      "trunk.layer3.0.act1": 1.2822102308273315,
+      "trunk.layer3.0.act2": 1.4076532125473022,
+      "trunk.layer3.1.act1": 1.0523642301559448,
+      "trunk.layer3.1.act2": 1.6288752555847168,
+      "trunk.layer4.0.act1": 1.0383307933807373,
+      "trunk.layer4.0.act2": 2.294679641723633,
+      "trunk.layer4.1.act1": 1.2686325311660767,
+      "trunk.layer4.1.act2": 14.756571769714355
+     }
+    },
+    "hidden_dim": 256,
+    "dim_feedforward": 1024,
+    "T": null
+   },
+   "first_round": {
+    "round": 0,
+    "model": "c0",
+    "n": 100,
+    "mean_ms": 11.011864510037412,
+    "median_ms": 10.991885001203627,
+    "p90_ms": 11.093679000623524,
+    "std_ms": 0.08388634162211189,
+    "min_ms": 10.865028998523485,
+    "max_ms": 11.488389001897303,
+    "loadavg": [
+     0.96728515625,
+     1.60400390625,
+     2.09521484375
+    ],
+    "gpu": {
+     "name": "NVIDIA GeForce RTX 5090",
+     "util_pct": 0,
+     "mem_used_mib": 1730,
+     "mem_total_mib": 32607,
+     "compute_procs": 1
+    }
+   },
+   "round_means_ms": [
+    11.011864510037412,
+    11.03199442015466,
+    11.068690010069986
+   ],
+   "all": {
+    "n": 300,
+    "mean_ms": 11.037516313420687,
+    "median_ms": 11.028574001102243,
+    "p90_ms": 11.105608999059768,
+    "std_ms": 0.07074933095806137,
+    "min_ms": 10.865028998523485,
+    "max_ms": 11.488389001897303
+   }
+  }
+ },
+ "cuda_device": "NVIDIA GeForce RTX 5090",
+ "cudnn_benchmark": false,
+ "loadavg_after": [
+  0.96728515625,
+  1.60400390625,
+  2.09521484375
+ ],
+ "gpu_after": {
+  "name": "NVIDIA GeForce RTX 5090",
+  "util_pct": 53,
+  "mem_used_mib": 1792,
+  "mem_total_mib": 32607,
+  "compute_procs": 1
+ }
+}
