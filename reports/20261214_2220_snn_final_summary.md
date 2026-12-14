@@ -174,7 +174,7 @@
   - 머리말 "지금 상태"에 SNN 최종 결과 한 줄을 더했다.
   - 8.4절 "SNN 결과 (최종)"를 새로 썼다: 판정, 같은 학습량 비교, 지연, 한계, 재현.
   - B2는 표와 본문에 "참고(보정 데이터 오염)"로 표시했다.
-- PR: `snn/small-backbone` → `cwseon27/spiking_act` `master`. 병합하지 않았다. PR 설명에는 판정 결과와 한계 다섯 가지를 적었다.
+- PR: `snn/small-backbone` → `cwseon27/spiking_act` `master`, https://github.com/cwseon27/spiking_act/pull/1 (병합하지 않았다). PR 설명에는 판정 결과와 한계 다섯 가지를 적었다.
   - 다섯 가지: 최저 seed 경계, 1.5 cm 손실, 추가 학습량, 이론 에너지, GPU 지연
 
 ## 6. 실행으로 확인한 것 / 확인하지 못한 것
