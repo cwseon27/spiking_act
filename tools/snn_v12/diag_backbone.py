@@ -79,8 +79,10 @@ def cka(a):
 def weight_drift(trunk, init):
     num = den = 0.0
     per = {}
-    for (n, p), (_, q) in zip(trunk.named_parameters(), init.named_parameters()):
-        if p.dim() == 4:
+    ref = dict(init.named_parameters())       # 이름으로 짝 (affine BN이 파라미터가 되면 순서가 달라진다)
+    for n, p in trunk.named_parameters():
+        q = ref.get(n)
+        if p.dim() == 4 and q is not None:
             d, r = float((p.detach().float().cpu() - q.detach()).norm() ** 2), float(q.norm() ** 2)
             num, den = num + d, den + r
             stage = n.split(".")[0] if n.startswith("layer") else "stem"
